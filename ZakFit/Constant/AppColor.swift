@@ -1,0 +1,16 @@
+//
+//  AppColor.swift
+//  ZakFit
+//  
+//  Created by Mathieu Nivelles on 20/11/2026.
+//  Copyright © 2026 Mathieu Nivelles. All rights reserved.
+//  
+
+import SwiftUI
+
+enum AppColor {
+  
+  static let accent: Color = .accentColor
+  static let success: Color = .green
+  static let destructive: Color = .red
+}

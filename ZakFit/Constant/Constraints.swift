@@ -1,0 +1,82 @@
+//
+//  Constraints.swift
+//  ZakFit
+//  
+//  Created by Mathieu Nivelles on 20/11/2026.
+//  Copyright © 2026 Mathieu Nivelles. All rights reserved.
+//  
+
+import Foundation
+
+enum Constraints {
+  enum User {
+    enum Email {}
+    
+    enum FirstName {
+      static let length = 1...50
+    }
+    
+    enum LastName {
+      static let length = 1...50
+    }
+    
+    enum Password {
+      static let length = 8...20
+    }
+    
+    enum BirthYear {
+      static let min: Int = 1900
+      static let max: Int = 2020
+      static let range = min...max
+    }
+    
+    enum Mass {
+      static let min: Int = 40
+      static let max: Int = 240
+      static let range = min...max
+    }
+    
+    enum Height {
+      static let min: Int = 75
+      static let max: Int = 250
+      static let range = min...max
+    }
+  }
+  
+  static func isEmail(_ email: String) -> Bool {
+    let regex = #/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/#
+    
+    let trimmedEmail = email.trimmed
+    
+    // RFC 5321
+    guard email.trimmed.count <= 254 else {
+      return false
+    }
+    
+    guard trimmedEmail.wholeMatch(of: regex) != nil else {
+      return false
+    }
+    
+    return true
+  }
+  
+  static func hasUppercaseLetter(_ text: String) -> Bool {
+    text.contains { $0.isUppercase }
+  }
+  
+  static func hasLowercaseLetter(_ text: String) -> Bool {
+    text.contains { $0.isLowercase }
+  }
+  
+  static func hasAtLeastOneNumber(_ text: String) -> Bool {
+    text.contains { $0.isNumber }
+  }
+  
+  static func hasAtLeastXcharacters(_ text: String, minLength: Int) -> Bool {
+    text.count >= minLength
+  }
+  
+  static func hasAtMostXcharacters(_ text: String, maxLength: Int) -> Bool {
+    text.count <= maxLength
+  }
+}

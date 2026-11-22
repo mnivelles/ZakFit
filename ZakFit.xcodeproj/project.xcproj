@@ -10,7 +10,17 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/exyte/PopupView.git",
+      "version": {
+        "up-to-next-major-version": "5.0.9",
+      },
+    },
+  ],
   "files": [
+    { "path": "BUG.md", "target-membership": [ "ZakFit/resources" ] },
     { "path": "TODO.md", "target-membership": [ "ZakFit/resources" ] },
     { "path": "README.md", "target-membership": [ "ZakFit/resources" ] },
     { "kind": "folder", "path": "ZakFit", "target-membership": [ "ZakFit" ] },
@@ -32,6 +42,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "PopupView",
+          "product-name": "PopupView",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
