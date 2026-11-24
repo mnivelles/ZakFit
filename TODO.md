@@ -12,3 +12,4 @@
   - [ ] .textContentType(...)
   - [ ] .keyboardType(...)
 - [ ] Ajouter Forgot Password dans Log in
+- [ ] 

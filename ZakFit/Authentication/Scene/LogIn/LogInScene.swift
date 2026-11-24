@@ -6,24 +6,29 @@
 //  Copyright © 2026 Mathieu Nivelles. All rights reserved.
 //  
 
+import PopupView
 import SwiftUI
 
 struct LogInScene: View {
   @Environment(\.dismiss) private var dismiss
   
-  private let onOpenSignUp: () -> Void
   private let isFullscreen: Bool?
+  private let onOpenSignUp: () -> Void
+  private let onAuthenticated: (AuthAPI.AuthResponse) -> Void
   
   init(isFullscreen: Bool? = nil,
-       onOpenSignUp: @escaping () -> Void) {
+       onOpenSignUp: @escaping () -> Void,
+       onAuthenticated: @escaping (AuthAPI.AuthResponse) -> Void) {
     self.isFullscreen = isFullscreen
     self.onOpenSignUp = onOpenSignUp
+    self.onAuthenticated = onAuthenticated
   }
   
   var body: some View {
     LogInSceneInternal(isFullscreen: isFullscreen,
                        close: { dismiss() },
-                       onOpenSignUp: onOpenSignUp)
+                       onOpenSignUp: onOpenSignUp,
+                       onAuthenticated: onAuthenticated)
   }
 }
 
@@ -39,27 +44,17 @@ struct LogInSceneInternal: View {
   
   init(isFullscreen: Bool?,
        close: @escaping () -> Void,
-       onOpenSignUp: @escaping () -> Void) {
+       onOpenSignUp: @escaping () -> Void,
+       onAuthenticated: @escaping (AuthAPI.AuthResponse) -> Void) {
     self._vm = State(initialValue: .init(isFullscreen: isFullscreen,
                                          close: close,
-                                         onOpenSignUp: onOpenSignUp))
+                                         onOpenSignUp: onOpenSignUp,
+                                         onAuthenticated: onAuthenticated))
   }
   
   var body: some View {
-    Form {
-      emailSection
-      
-      passwordSection
-    }
-    .onSubmit {
-      switch focusedField {
-      case .email:
-        focusedField = .password
-      case .password:
-        focusedField = nil
-      case nil:
-        break
-      }
+    ZStack {
+      formView
     }
     .scrollBounceBehavior(.basedOnSize)
     .navigationBarBackButtonHidden()
@@ -73,18 +68,36 @@ struct LogInSceneInternal: View {
       }
     }
     .safeAreaInset(edge: .bottom) {
-      VStack(spacing: Styles.actionsVerticalSpacing) {
-        Button("Se connecter_PLC",
-               action: {})
-        .buttonStyle(.glassProminent)
-        .buttonSizing(.flexible)
-        .controlSize(.large)
-        
-        AuthMessageWithAction(message: "Tu n’as pas de compte ?_PLC",
-                              actionMessage: "Créer un compte_PLC",
-                              action: vm.openSignUp)
+      footerView
+    }
+    .popup(item: $vm.errorMessage) { message in
+      Toast.error(message)
+        .padding(.horizontal)
+    } customize: {
+      $0
+        .type(.floater())
+        .position(.top)
+        .autohideIn(4)
+    }
+    .interactiveDismissDisabled(vm.isLoading)
+  }
+  
+  private var formView: some View {
+    Form {
+      emailSection
+      
+      passwordSection
+    }
+    .disabled(vm.isLoading)
+    .onSubmit {
+      switch focusedField {
+      case .email:
+        focusedField = .password
+      case .password:
+        focusedField = nil
+      case nil:
+        break
       }
-      .padding(.horizontal)
     }
   }
   
@@ -120,6 +133,24 @@ struct LogInSceneInternal: View {
       }
     }
   }
+  
+  private var footerView: some View {
+    VStack(spacing: Styles.actionsVerticalSpacing) {
+      Button("Se connecter_PLC") {
+        hideKeyboard()
+        vm.actionButtonPerform()
+      }
+      .buttonStyle(.glassProminent)
+      .buttonSizing(.flexible)
+      .controlSize(.large)
+      .disabled(vm.isActionButtonDisabled)
+      
+      AuthMessageWithAction(message: "Tu n’as pas de compte ?_PLC",
+                            actionMessage: "Créer un compte_PLC",
+                            action: vm.openSignUp)
+    }
+    .padding(.horizontal)
+  }
 }
 
 fileprivate enum Styles {
@@ -130,6 +161,7 @@ fileprivate enum Styles {
 #Preview {
   NavigationStack {
     LogInScene(isFullscreen: true,
-               onOpenSignUp: {})
+               onOpenSignUp: {},
+               onAuthenticated: { _ in })
   }
 }

@@ -13,19 +13,32 @@ final class LogInViewModel {
   var email: String
   var password: String
   
+  var isLoading: Bool
+  var errorMessage: String?
+  
+  private let isFullscreen: Bool
   private let close: () -> Void
   private let onOpenSignUp: () -> Void
-  private let isFullscreen: Bool
+  private let onAuthenticated: (AuthAPI.AuthResponse) -> Void
+  
+  private let authClient: AuthAPI.Client
   
   init(isFullscreen: Bool?,
        close: @escaping () -> Void,
-       onOpenSignUp: @escaping () -> Void) {
+       onOpenSignUp: @escaping () -> Void,
+       onAuthenticated: @escaping (AuthAPI.AuthResponse) -> Void) {
     self.email = ""
     self.password = ""
     
+    self.isLoading = false
+    self.errorMessage = nil
+    
+    self.isFullscreen = (isFullscreen == true)
     self.close = close
     self.onOpenSignUp = onOpenSignUp
-    self.isFullscreen = (isFullscreen == true)
+    self.onAuthenticated = onAuthenticated
+    
+    self.authClient = .init()
   }
   
   func goBack() {
@@ -34,6 +47,20 @@ final class LogInViewModel {
   
   func openSignUp() {
     onOpenSignUp()
+  }
+  
+  var isActionButtonDisabled: Bool {
+    if isLoading {
+      return true
+    }
+    
+    return !isValid
+  }
+  
+  func actionButtonPerform() {
+    Task {
+      await logInUser(onSuccess: onAuthenticated)
+    }
   }
   
   var topActionButtonIconName: String {
@@ -79,5 +106,33 @@ final class LogInViewModel {
   
   private var isPasswordValid: Bool {
     password.isNotEmpty
+  }
+  
+  private func logInUser(onSuccess: (AuthAPI.AuthResponse) -> Void) async {
+    guard isValid else {
+      return
+    }
+    
+    isLoading = true
+    errorMessage = nil
+    
+    defer {
+      isLoading = false
+    }
+    
+    let logInRequest: AuthAPI.LogInRequest = .init(
+      email: email.trimmed,
+      password: password
+    )
+    
+    do {
+      let response = try await authClient.logIn(logInRequest)
+      
+      print("Log in \(response.user.firstName) \(response.user.lastName)")
+      
+      onSuccess(response)
+    } catch {
+      errorMessage = error.localizedDescription
+    }
   }
 }

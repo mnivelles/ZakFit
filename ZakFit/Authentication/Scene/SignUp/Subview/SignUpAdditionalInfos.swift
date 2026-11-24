@@ -24,7 +24,7 @@ struct SignUpAdditionalInfos: View {
   private var genderSection: some View {
     Section {
       Picker("Genre_PLC",
-             selection: $vm.gender) {
+             selection: $vm.personGender) {
         ForEach(PersonGender.allCases) { current in
           Text(current.name)
             .tag(current)
@@ -48,8 +48,8 @@ struct SignUpAdditionalInfos: View {
   private var massHeightSection: some View {
     Section {
       Picker("Masse_PLC",
-             selection: $vm.mass) {
-        ForEach(Constraints.User.Mass.range, id: \.self) { current in
+             selection: $vm.massInKilograms) {
+        ForEach(Constraints.User.MassInKilograms.range, id: \.self) { current in
           let measurement = Measurement(value: Double(current), unit: UnitMass.kilograms)
           Text(measurement.formatted(.measurement(width: .narrow, usage: .personWeight)))
             .tag(current)
@@ -57,8 +57,8 @@ struct SignUpAdditionalInfos: View {
       }
       
       Picker("Taille_PLC",
-             selection: $vm.height) {
-        ForEach(Constraints.User.Height.range, id: \.self) { current in
+             selection: $vm.heightInCentimeters) {
+        ForEach(Constraints.User.HeightInCentimeters.range, id: \.self) { current in
           let measurement = Measurement(value: Double(current), unit: UnitLength.centimeters)
           Text(measurement.formatted(.measurement(width: .narrow, usage: .personHeight)))
             .tag(current)
@@ -71,7 +71,8 @@ struct SignUpAdditionalInfos: View {
 #Preview {
   @Previewable @State var vm: SignUpViewModel = .init(isFullscreen: false,
                                                       close: {},
-                                                      onOpenLogIn: {})
+                                                      onOpenLogIn: {},
+                                                      onAuthenticated: { _ in })
   
   SignUpAdditionalInfos(vm: $vm)
 }

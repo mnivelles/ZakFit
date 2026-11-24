@@ -9,6 +9,7 @@
 import SwiftUI
 
 @Observable
+@MainActor
 final class SignUpViewModel {
   
   // Step
@@ -23,19 +24,25 @@ final class SignUpViewModel {
   var confirmPassword: String
   
   // Additional
-  var gender: PersonGender
-  var birthYear: Int
-  var mass: Int
-  var height: Int
+  var personGender: PersonGender
+  var birthYear: UInt16
+  var massInKilograms: UInt8
+  var heightInCentimeters: UInt8
   
   // Food
   var dietaryPreferences: Set<DietaryPreference>
   var allergens: Set<Allergen>
   
+  var isLoading: Bool
+  var errorMessage: String?
+  
   //
-  private var close: () -> Void
-  private let onOpenLogIn: () -> Void
   private let isFullscreen: Bool
+  private let close: () -> Void
+  private let onOpenLogIn: () -> Void
+  private let onAuthenticated: (AuthAPI.AuthResponse) -> Void
+  
+  private let authClient: AuthAPI.Client
   
   enum Step: CaseIterable {
     case main
@@ -90,7 +97,8 @@ final class SignUpViewModel {
   
   init(isFullscreen: Bool?,
        close: @escaping () -> Void,
-       onOpenLogIn: @escaping () -> Void) {
+       onOpenLogIn: @escaping () -> Void,
+       onAuthenticated: @escaping (AuthAPI.AuthResponse) -> Void) {
     // Step
     self.step = .main
     
@@ -102,19 +110,25 @@ final class SignUpViewModel {
     self.confirmPassword = ""
     
     // Additional
-    self.gender = .other
+    self.personGender = .other
     self.birthYear = 2001
-    self.mass = 70
-    self.height = 175
+    self.massInKilograms = 70
+    self.heightInCentimeters = 175
     
     // Food
     self.dietaryPreferences = []
     self.allergens = []
     
+    self.isLoading = false
+    self.errorMessage = nil
+    
     //
+    self.isFullscreen = (isFullscreen == true)
     self.close = close
     self.onOpenLogIn = onOpenLogIn
-    self.isFullscreen = (isFullscreen == true)
+    self.onAuthenticated = onAuthenticated
+    
+    self.authClient = .init()
   }
   
   //
@@ -146,19 +160,23 @@ final class SignUpViewModel {
   }
   
   var isActionButtonDisabled: Bool {
+    if isLoading {
+      return true
+    }
+    
     switch step {
     case .main:
-      !isMainFormValid
-    case .additional:
-      false
-    case .food:
-      false
+      return !isMainFormValid
+    case .additional, .food:
+      return false
     }
   }
   
   func actionButtonPerform() {
     if step.isLast {
-      return
+      Task {
+        await registerUser(onSuccess: onAuthenticated)
+      }
     } else {
       goToNext()
     }
@@ -174,6 +192,10 @@ final class SignUpViewModel {
     }
   }
   
+  var isTopActionButtonDisabled: Bool {
+    isLoading
+  }
+  
   func topActionButtonPerform() {
     if step.isFirst {
       close()
@@ -185,37 +207,35 @@ final class SignUpViewModel {
   // Form
   
   var firstNameErrorMessages: [String] {
-    var messages: [String] = []
+    let trimmed = firstName.trimmed
     
     if firstName.trimmed.isEmpty {
-      messages.append("Le prénom est requis_PLC")
-      return messages
+      return ["Le prénom est requis_PLC"]
     }
     
     if !Constraints.User.FirstName.length.contains(firstName.count) {
       let min = Constraints.User.FirstName.length.lowerBound
       let max = Constraints.User.FirstName.length.upperBound
-      messages.append("Le prénom doit faire entre \(min) et \(max) caractères_PLC")
+      return ["Le prénom doit faire entre \(min) et \(max) caractères_PLC"]
     }
     
-    return messages
+    return []
   }
   
   var lastNameErrorMessages: [String] {
-    var messages: [String] = []
+    let trimmed = lastName.trimmed
     
     if lastName.trimmed.isEmpty {
-      messages.append("Le nom est requis_PLC")
-      return messages
+      return ["Le nom est requis_PLC"]
     }
     
     if !Constraints.User.LastName.length.contains(lastName.count) {
       let min = Constraints.User.LastName.length.lowerBound
       let max = Constraints.User.LastName.length.upperBound
-      messages.append("Le nom doit faire entre \(min) et \(max) caractères_PLC")
+      return ["Le nom doit faire entre \(min) et \(max) caractères_PLC"]
     }
     
-    return messages
+    return []
   }
   
   var emailErrorMessages: [String] {
@@ -266,13 +286,13 @@ final class SignUpViewModel {
   }
   
   private var isFirstNameValid: Bool {
-    var trimmed = firstName.trimmed
+    let trimmed = firstName.trimmed
     
     return Constraints.User.FirstName.length.contains(trimmed.count)
   }
   
   private var isLastNameValid: Bool {
-    var trimmed = lastName.trimmed
+    let trimmed = lastName.trimmed
     
     return Constraints.User.LastName.length.contains(trimmed.count)
   }
@@ -317,6 +337,40 @@ final class SignUpViewModel {
       withAnimation(.smooth) {
         step = newStep
       }
+    }
+  }
+  
+  private func registerUser(onSuccess: (AuthAPI.AuthResponse) -> Void) async {
+    guard isMainFormValid else {
+      return
+    }
+    
+    isLoading = true
+    errorMessage = nil
+    
+    defer {
+      isLoading = false
+    }
+    
+    let registerRequest: AuthAPI.RegisterRequest = .init(
+      firstName: firstName.trimmed,
+      lastName: lastName.trimmed,
+      email: email.trimmed,
+      password: password,
+      personGender: personGender,
+      birthYear: birthYear,
+      massInKilograms: massInKilograms,
+      heightInCentimeters: heightInCentimeters,
+      dietaryPreferences: dietaryPreferences,
+      allergens: allergens
+    )
+    
+    do {
+      let response = try await authClient.register(registerRequest)
+      
+      onSuccess(response)
+    } catch {
+      errorMessage = error.localizedDescription
     }
   }
 }

@@ -53,3 +53,14 @@ var body: some View {
 Le `ZStack` conserve toujours le même type et la même identité entre les étapes : seul son enfant interne change, tandis que `headerView` et `footerView` restent en place et s'animent normalement.
 
 > **Attention :** Évite d'utiliser `Group { formView }` à la place du `ZStack`. `Group` étant transparent en SwiftUI, il redistribue les modificateurs à chaque branche du `switch` et reproduit exactement le même problème.
+
+
+## Le formulaire reste figé après avoir lancé une requete si le serveur ne fonctionne pas
+Solution
+```swift
+let configuration = URLSessionConfiguration.default
+configuration.timeoutIntervalForRequest = 20   // Échoue après 20s sans réponse
+configuration.timeoutIntervalForResource = 30  // Échoue après 30s au total
+configuration.waitsForConnectivity = false     // Échoue immédiatement si le réseau est coupé
+self.session = URLSession(configuration: configuration)
+```

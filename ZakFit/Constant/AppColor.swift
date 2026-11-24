@@ -12,5 +12,7 @@ enum AppColor {
   
   static let accent: Color = .accentColor
   static let success: Color = .green
+  static let warning: Color = .orange
   static let destructive: Color = .red
+  static let info: Color = .blue
 }

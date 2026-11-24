@@ -6,7 +6,7 @@
 //  Copyright © 2026 Mathieu Nivelles. All rights reserved.
 //  
 
-enum PersonGender: String, Identifiable, CaseIterable {
+enum PersonGender: String, Codable, Identifiable, CaseIterable {
   case man
   case woman
   case other

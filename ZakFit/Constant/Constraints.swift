@@ -21,24 +21,24 @@ enum Constraints {
     }
     
     enum Password {
-      static let length = 8...20
+      static let length = 8...100
     }
     
     enum BirthYear {
-      static let min: Int = 1900
-      static let max: Int = 2020
+      static let min: UInt16 = 1900
+      static let max: UInt16 = 2020
       static let range = min...max
     }
     
-    enum Mass {
-      static let min: Int = 40
-      static let max: Int = 240
+    enum MassInKilograms {
+      static let min: UInt8 = 40
+      static let max: UInt8 = 240
       static let range = min...max
     }
     
-    enum Height {
-      static let min: Int = 75
-      static let max: Int = 250
+    enum HeightInCentimeters {
+      static let min: UInt8 = 75
+      static let max: UInt8 = 250
       static let range = min...max
     }
   }

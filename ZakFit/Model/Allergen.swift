@@ -8,7 +8,7 @@
 
 import Foundation
 
-enum Allergen: String, Identifiable, Codable, CaseIterable {
+enum Allergen: String, Codable, Identifiable, CaseIterable {
   case cerealsContainingGluten = "cereals_containing_gluten"
   case crustaceans
   case eggs

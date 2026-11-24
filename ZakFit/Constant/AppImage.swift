@@ -15,6 +15,10 @@ enum AppImage {
     case back
     case formBack
     case passwordRuleIsValid
+    case toastSuccess
+    case toastWarning
+    case toastError
+    case toastInfo
     
     var systemName: String {
       switch self {
@@ -26,6 +30,14 @@ enum AppImage {
         "arrow.left"
       case .passwordRuleIsValid:
         "checkmark"
+      case .toastSuccess:
+        "checkmark.circle.fill"
+      case .toastWarning:
+        "exclamationmark.triangle.fill"
+      case .toastError:
+        "exclamationmark.octagon.fill"
+      case .toastInfo:
+        "info.circle.fill"
       }
     }
     

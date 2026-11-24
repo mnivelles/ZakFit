@@ -36,9 +36,9 @@ struct OnboardingScene: View {
       .navigationDestination(for: OnboardingViewModel.Route.self) { route in
         switch route {
         case .signUp:
-          SignUpScene(onOpenLogIn: vm.openLogIn)
+          SignUpScene(onOpenLogIn: vm.openLogIn, onAuthenticated: { _ in })
         case .logIn:
-          LogInScene(onOpenSignUp: vm.openSignUp)
+          LogInScene(onOpenSignUp: vm.openSignUp, onAuthenticated: { _ in })
         }
       }
     }

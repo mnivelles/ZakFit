@@ -147,7 +147,8 @@ fileprivate enum Styles {
 #Preview {
   @Previewable @State var vm: SignUpViewModel = .init(isFullscreen: false,
                                                       close: {},
-                                                      onOpenLogIn: {})
+                                                      onOpenLogIn: {},
+                                                      onAuthenticated: { _ in })
   
   SignUpMainInfos(vm: $vm)
 }

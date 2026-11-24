@@ -8,7 +8,7 @@
 
 import Foundation
 
-enum DietaryPreference: String, Identifiable, Codable, CaseIterable {
+enum DietaryPreference: String, Codable, Identifiable, CaseIterable {
   case vegetarianDiet
   case lowAddedSugars
   case lowSalt
