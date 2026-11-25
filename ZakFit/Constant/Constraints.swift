@@ -43,6 +43,21 @@ enum Constraints {
     }
   }
   
+  enum Workout {
+    enum DurationInMinutes {
+      static let min: UInt16 = 1
+      static let max: UInt16 = 720 // 12 h
+      static let range = min...max
+    }
+    
+    enum KilocaloriesBurned {
+      static let min: UInt16 = 0
+      static let max: UInt16 = 5000
+      static let range = min...max
+      static let step: UInt16.Stride = 10
+    }
+  }
+  
   static func isEmail(_ email: String) -> Bool {
     let regex = #/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/#
     

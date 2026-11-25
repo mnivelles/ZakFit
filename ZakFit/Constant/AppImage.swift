@@ -19,6 +19,7 @@ enum AppImage {
     case toastWarning
     case toastError
     case toastInfo
+    case pickerIsOn
     
     var systemName: String {
       switch self {
@@ -38,6 +39,8 @@ enum AppImage {
         "exclamationmark.octagon.fill"
       case .toastInfo:
         "info.circle.fill"
+      case .pickerIsOn:
+        "checkmark"
       }
     }
     
