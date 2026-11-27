@@ -124,8 +124,7 @@ extension Toast {
 }
 
 fileprivate enum Styles {
-  static let cornerRadius = AppToken.Primitive.radiusFull
-  static let shape = RoundedRectangle(cornerRadius: cornerRadius)
+  static let shape = Capsule()
   
   static let spacing = AppToken.Primitive.spacing3
   static let horizontalPadding = AppToken.Primitive.padding5
