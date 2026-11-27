@@ -61,15 +61,6 @@ struct Toast: View {
         Color.primary
       }
     }
-    
-    var border: Color {
-      switch self {
-      case .success, .warning, .error:
-          .clear
-      case .info:
-        Color(uiColor: .systemGray4)
-      }
-    }
   }
   
   var body: some View {
@@ -85,12 +76,8 @@ struct Toast: View {
     .foregroundStyle(kind.foreground)
     .padding(.horizontal, Styles.horizontalPadding)
     .padding(.vertical, Styles.verticalPadding)
-    .background(kind.background, in: Styles.shape)
-    .overlay {
-      Styles.shape
-        .strokeBorder(kind.border,
-                      lineWidth: Styles.borderWidth)
-    }
+    .glassEffect(.regular.tint(kind.background),
+                 in: Styles.shape)
   }
 }
 
@@ -137,14 +124,12 @@ extension Toast {
 }
 
 fileprivate enum Styles {
-  static let cornerRadius = AppToken.Primitive.radius2xl
+  static let cornerRadius = AppToken.Primitive.radiusFull
   static let shape = RoundedRectangle(cornerRadius: cornerRadius)
   
   static let spacing = AppToken.Primitive.spacing3
   static let horizontalPadding = AppToken.Primitive.padding5
   static let verticalPadding = AppToken.Primitive.padding3
-  
-  static let borderWidth: Double = 1
   
   static let iconFont: Font = .system(size: 24,
                                       weight: .medium)
