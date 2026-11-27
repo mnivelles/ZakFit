@@ -15,6 +15,9 @@ enum AppToken {
     /// padding 0 -> 0
     static let padding0: Double = 0
     
+    /// padding 0.5 -> 2
+    static let padding05: Double = 2
+    
     /// padding 1 -> 4
     static let padding1: Double = 4
     

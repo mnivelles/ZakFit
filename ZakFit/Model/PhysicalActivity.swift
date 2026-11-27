@@ -6,7 +6,7 @@
 //  Copyright © 2026 Mathieu Nivelles. All rights reserved.
 //  
 
-import Foundation
+import SwiftUI
 
 enum ActivityCategory: String, CaseIterable, Identifiable, Codable {
   case cardio = "cardio"
@@ -48,7 +48,6 @@ enum ActivityCategory: String, CaseIterable, Identifiable, Codable {
   }
 }
 
-// MARK: - Physical Activities
 enum PhysicalActivity: String, CaseIterable, Identifiable, Codable {
   // Cardio
   case running = "running"
@@ -152,8 +151,75 @@ enum PhysicalActivity: String, CaseIterable, Identifiable, Codable {
       return "Jardinage actif_PLC"
     }
   }
+
+  var iconName: String {
+    switch self {
+      // Cardio
+    case .running:
+      "figure.run"
+    case .cycling:
+      "figure.outdoor.cycle"
+    case .swimming:
+      "figure.pool.swim"
+    case .briskWalking:
+      "figure.walk.motion"
+    case .hiking:
+      "figure.hiking"
+    case .jumpRope:
+      "figure.jumprope"
+    case .rowing:
+      "figure.rower"
+    case .elliptical:
+      "figure.elliptical"
+    case .hiit:
+      "figure.highintensity.intervaltraining"
+      
+      // Strength Training
+    case .weightlifting:
+      "figure.strengthtraining.traditional"
+    case .freeWeights:
+      "dumbbell.fill"
+    case .resistanceTraining:
+      "figure.strengthtraining.functional"
+    case .bodyweightTraining:
+      "figure.gymnastics"
+    case .crossTraining:
+      "figure.cross.training"
+    case .coreTraining:
+      "figure.core.training"
+      
+      // Mobility & Wellness
+    case .yoga:
+      "figure.yoga"
+    case .pilates:
+      "figure.pilates"
+    case .stretching:
+      "figure.flexibility"
+    case .taiChiQiGong:
+      "figure.taichi"
+      
+      // Combat & Expression
+    case .boxing:
+      "figure.boxing"
+    case .martialArts:
+      "figure.martial.arts"
+    case .dance:
+      "figure.dance"
+      
+      // Other
+    case .walking:
+      "figure.walk"
+    case .climbing:
+      "figure.climbing"
+    case .activeGardening:
+      "leaf.fill"
+    }
+  }
   
-  /// Associated category for each activity
+  var icon: Image {
+    Image(systemName: iconName)
+  }
+  
   var category: ActivityCategory {
     switch self {
     case .running, .cycling, .swimming, .briskWalking, .hiking, .jumpRope, .rowing, .elliptical, .hiit:

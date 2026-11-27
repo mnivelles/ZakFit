@@ -44,13 +44,19 @@ enum Constraints {
   }
   
   enum Workout {
+    enum DateTime {
+      static let min: Date = Date.from(year: 2001, month: 1, day: 1)
+      static let max: Date = .now.addingTimeInterval(3600 * 24 * 365)
+      static let range = min...max
+    }
+    
     enum DurationInMinutes {
       static let min: UInt16 = 1
       static let max: UInt16 = 720 // 12 h
       static let range = min...max
     }
     
-    enum KilocaloriesBurned {
+    enum EnergyBurnedInKilocalories {
       static let min: UInt16 = 0
       static let max: UInt16 = 5000
       static let range = min...max

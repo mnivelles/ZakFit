@@ -11,8 +11,11 @@ import SwiftUI
 enum AppColor {
   
   static let accent: Color = .accentColor
+  static let accentSecondary: Color = .orange
   static let success: Color = .green
   static let warning: Color = .orange
   static let destructive: Color = .red
   static let info: Color = .blue
+  
+  static let calories: Color = .orange
 }

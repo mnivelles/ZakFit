@@ -20,6 +20,8 @@ enum AppImage {
     case toastError
     case toastInfo
     case pickerIsOn
+    case filter
+    case reset
     
     var systemName: String {
       switch self {
@@ -41,6 +43,10 @@ enum AppImage {
         "info.circle.fill"
       case .pickerIsOn:
         "checkmark"
+      case .filter:
+        "line.3.horizontal.decrease"
+      case .reset:
+        "arrow.counterclockwise"
       }
     }
     

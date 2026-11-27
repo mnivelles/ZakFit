@@ -10,13 +10,16 @@ import SwiftUI
 
 struct WorkoutFormScene: View {
   @State private var activityType: PhysicalActivity = ActivityCategory.allCases.first?.activities.first ?? .cycling
+  @State private var dateTime: Date = .now
   @State private var durationInMinutes: UInt16 = 1
-  @State private var kilocaloriesBurned: UInt16 = 0
+  @State private var energyBurnedInKilocalories: UInt16 = 0
   
   var body: some View {
     NavigationStack {
       Form {
         activityTypeSection
+        
+        dateTimeSection
         
         durationInMinutesSection
         
@@ -46,6 +49,14 @@ struct WorkoutFormScene: View {
     }
   }
   
+  private var dateTimeSection: some View {
+    Section {
+      DatePicker("Date",
+                 selection: $dateTime,
+                 in: Constraints.Workout.DateTime.range)
+    }
+  }
+  
   private var durationInMinutesSection: some View {
     Section("Durée de l'activité_PLC") {
       Stepper(durationString,
@@ -62,19 +73,19 @@ struct WorkoutFormScene: View {
   
   private var caloriesBurnedSection: some View {
     Section("Calories brûlées_PLC") {
-      Stepper(caloriesString,
-              value: $kilocaloriesBurned,
-              in: Constraints.Workout.KilocaloriesBurned.range,
-              step: Constraints.Workout.KilocaloriesBurned.step)
+      Stepper(energyBurnedString,
+              value: $energyBurnedInKilocalories,
+              in: Constraints.Workout.EnergyBurnedInKilocalories.range,
+              step: Constraints.Workout.EnergyBurnedInKilocalories.step)
     }
   }
   
-  private var caloriesString: String {
-    if kilocaloriesBurned < 1 {
+  private var energyBurnedString: String {
+    if energyBurnedInKilocalories < 1 {
       return "Non renseigné"
     }
     
-    let kilocalories = Measurement(value: Double(kilocaloriesBurned),
+    let kilocalories = Measurement(value: Double(energyBurnedInKilocalories),
                                    unit: UnitEnergy.kilocalories)
     
     return kilocalories.formatted(.measurement(width: .abbreviated, usage: .workout))
