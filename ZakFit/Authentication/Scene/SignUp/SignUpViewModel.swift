@@ -209,11 +209,11 @@ final class SignUpViewModel {
   var firstNameErrorMessages: [String] {
     let trimmed = firstName.trimmed
     
-    if firstName.trimmed.isEmpty {
+    if trimmed.isEmpty {
       return ["Le prénom est requis_PLC"]
     }
     
-    if !Constraints.User.FirstName.length.contains(firstName.count) {
+    if !Constraints.User.FirstName.length.contains(trimmed.count) {
       let min = Constraints.User.FirstName.length.lowerBound
       let max = Constraints.User.FirstName.length.upperBound
       return ["Le prénom doit faire entre \(min) et \(max) caractères_PLC"]
@@ -225,11 +225,11 @@ final class SignUpViewModel {
   var lastNameErrorMessages: [String] {
     let trimmed = lastName.trimmed
     
-    if lastName.trimmed.isEmpty {
+    if trimmed.isEmpty {
       return ["Le nom est requis_PLC"]
     }
     
-    if !Constraints.User.LastName.length.contains(lastName.count) {
+    if !Constraints.User.LastName.length.contains(trimmed.count) {
       let min = Constraints.User.LastName.length.lowerBound
       let max = Constraints.User.LastName.length.upperBound
       return ["Le nom doit faire entre \(min) et \(max) caractères_PLC"]
