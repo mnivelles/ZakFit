@@ -57,7 +57,7 @@ fileprivate enum Styles {
   
   static let sectionIconWidth: Double = 32
   static let sectionIconHeight: Double = 36
-  static let sectionIconColor = AppColor.accentSecondary
+  static let sectionIconColor = AppColor.accent
   
   static let sectionLabelFont: Font = .system(.title3,
                                               weight: .semibold)
