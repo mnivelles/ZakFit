@@ -8,7 +8,7 @@
 
 import Foundation
 
-enum UserAPI {
+extension UserAPI {
   struct UserResponse: Decodable, Identifiable {
     let id: UUID
     let firstName: String
@@ -20,5 +20,22 @@ enum UserAPI {
     let heightInCentimeters: UInt8
     let dietaryPreferences: Set<DietaryPreference>
     let allergens: Set<Allergen>
+  }
+}
+
+extension UserAPI.UserResponse {
+  func toModel() -> User {
+    User(
+      id: id,
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      personGender: personGender,
+      birthYear: birthYear,
+      massInKilograms: massInKilograms,
+      heightInCentimeters: heightInCentimeters,
+      dietaryPreferences: dietaryPreferences,
+      allergens: allergens
+    )
   }
 }

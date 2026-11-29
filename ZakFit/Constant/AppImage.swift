@@ -22,6 +22,10 @@ enum AppImage {
     case pickerIsOn
     case filter
     case reset
+    case editProfile
+    case notLoggedIn
+    case tabWorkout
+    case tabProfile
     
     var systemName: String {
       switch self {
@@ -47,6 +51,14 @@ enum AppImage {
         "line.3.horizontal.decrease"
       case .reset:
         "arrow.counterclockwise"
+      case .editProfile:
+        "pencil.line"
+      case .notLoggedIn:
+        "person.fill.xmark"
+      case .tabWorkout:
+        "figure.run"
+      case .tabProfile:
+        "person.crop.circle"
       }
     }
     

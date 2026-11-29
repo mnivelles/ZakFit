@@ -1,0 +1,226 @@
+//
+//  ProfileScene.swift
+//  ZakFit
+//  
+//  Created by Mathieu Nivelles on 27/11/2026.
+//  Copyright © 2026 Mathieu Nivelles. All rights reserved.
+//  
+
+import PopupView
+import SwiftUI
+
+struct ProfileScene: View {
+  @Environment(UserStore.self) private var userStore
+  
+  var body: some View {
+    ProfileSceneInternal(store: userStore)
+  }
+}
+
+struct ProfileSceneInternal: View {
+  @State private var vm: ProfileViewModel
+  
+  init(store: UserStore) {
+    self._vm = State(initialValue: .init(store: store))
+  }
+  
+  var body: some View {
+    NavigationStack {
+      VStack {
+        if vm.isLoading {
+          ProgressView()
+            .progressViewStyle(.circular)
+            .controlSize(.extraLarge)
+        } else if let user = vm.user {
+          UserProfileView(user: user,
+                          logUserOut: vm.logOutUser)
+            .background(Styles.background)
+        } else {
+          emptyView
+        }
+      }
+      .navigationTitle("Profil_PLC")
+      .toolbar {
+        if !vm.isLoading && vm.hasUser {
+          ToolbarItem(placement: .primaryAction) {
+            Button("",
+                   systemImage: AppImage.Icon.editProfile.systemName,
+                   action: {})
+          }
+        }
+      }
+    }
+    .fullScreenCover(isPresented: $vm.isSignUpPresented) {
+      SignUpScene(isFullscreen: true,
+                  onOpenLogIn: {
+        vm.isSignUpPresented = false
+        Task {
+          try? await Task.sleep(for: .seconds(1))
+          vm.showLogInUser()
+        }
+      },
+                  onAuthenticated: { response in
+        vm.isSignUpPresented = false
+        
+        vm.logInUser(response: response)
+      })
+    }
+    .fullScreenCover(isPresented: $vm.isLogInPresented) {
+      NavigationStack {
+        LogInScene(isFullscreen: true,
+                   onOpenSignUp: {
+          vm.isLogInPresented = false
+          Task {
+            try? await Task.sleep(for: .seconds(1))
+            vm.showSignUpUser()
+          }
+        },
+                   onAuthenticated: { response in
+          vm.isLogInPresented = false
+          
+          vm.logInUser(response: response)
+        })
+      }
+    }
+    .popup(item: $vm.infoMessage) { message in
+      Toast.info(message)
+        .padding(.horizontal)
+    } customize: {
+      $0
+        .type(.floater())
+        .position(.top)
+        .autohideIn(3.2)
+    }
+    .popup(item: $vm.successMessage) { message in
+      Toast.success(message)
+        .padding(.horizontal)
+    } customize: {
+      $0
+        .type(.floater())
+        .position(.top)
+        .autohideIn(3.2)
+    }
+    .popup(item: $vm.errorMessage) { message in
+      Toast.error(message)
+        .padding(.horizontal)
+    } customize: {
+      $0
+        .type(.floater())
+        .position(.top)
+        .autohideIn(3.2)
+    }
+    .task {
+      await vm.fetchUser()
+    }
+  }
+  
+  private var emptyView: some View {
+    VStack(alignment: .center,
+           spacing: .zero) {
+      ContentUnavailableView("Non connecté_PLC",
+                             systemImage: AppImage.Icon.notLoggedIn.systemName,
+                             description: Text("Connecte-toi pour retrouver ton historique d’activités, tes repas, tes objectifs et tes paramètres._PLC"))
+      
+      VStack(alignment: .center,
+             spacing: Styles.actionsSpacing) {
+        Button("Créer un compte_PLC", action: vm.showSignUpUser)
+          .buttonStyle(.glassProminent)
+        
+        Button("Se connecter_PLC", action: vm.showLogInUser)
+          .buttonStyle(.glass)
+      }
+      .buttonSizing(.flexible)
+      .controlSize(.large)
+      .padding(.horizontal)
+      .padding(.bottom, Styles.actionsBottomPadding)
+    }
+  }
+}
+
+fileprivate struct UserProfileView: View {
+  let user: User
+  let logUserOut: () -> Void
+  
+  var body: some View {
+    ScrollView {
+      VStack(alignment: .center,
+             spacing: 24) {
+        ProfileHeader(firstName: user.firstName,
+                      lastName: user.lastName,
+                      email: user.email)
+        
+        ProfileSection(title: "Informations personnelles_PLC") {
+          ProfileLabelValueSection(items: [
+            .init(label: "Genre_PLC",
+                  value: user.personGender.name),
+            .init(label: "Année de naissance_PLC",
+                  value: "\(user.birthYear)")
+          ])
+        }
+        
+        ProfileSection(title: "Mesures physiques_PLC") {
+          ProfileLabelValueSection(items: [
+            .init(label: "Masse_PLC",
+                  value: massString),
+            .init(label: "Taille_PLC",
+                  value: heightString)
+          ])
+        }
+        
+        ProfileSection(title: "Préférences alimentaires_PLC") {
+          ProfileChipSection(items: dietaryPreferencesList)
+        }
+        
+        ProfileSection(title: "Allergènes_PLC") {
+          ProfileChipSection(items: allergensList)
+        }
+        
+        Button("Se déconnecter_PLC",
+               role: .destructive,
+               action: logUserOut)
+        .buttonStyle(.glass)
+        .controlSize(.large)
+        .buttonSizing(.flexible)
+        .tint(.red)
+      }
+             .padding(.horizontal)
+    }
+  }
+  
+  private var massString: String {
+    let measurement = Measurement(value: Double(user.massInKilograms),
+                                  unit: UnitMass.kilograms)
+    return measurement.formatted(.measurement(width: .abbreviated,
+                                              usage: .personWeight))
+  }
+  
+  private var heightString: String {
+    let measurement = Measurement(value: Double(user.heightInCentimeters),
+                                  unit: UnitLength.centimeters)
+    return measurement.formatted(.measurement(width: .narrow,
+                                              usage: .personHeight))
+  }
+  
+  private var dietaryPreferencesList: [String] {
+    user.dietaryPreferences.map(\.name)
+  }
+  
+  private var allergensList: [String] {
+    user.allergens.map(\.name)
+  }
+}
+
+fileprivate enum Styles {
+  
+  static let background: Color = .init(uiColor: .systemGroupedBackground)
+  
+  static let actionsSpacing = AppToken.Primitive.spacing3
+  static let actionsBottomPadding = AppToken.Primitive.padding2
+}
+
+#Preview {
+  @Previewable @State var store = UserStore()
+  
+  ProfileScene()
+    .environment(store)
+}

@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "5.0.9",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/tevelee/SwiftUI-Flow.git",
+      "version": {
+        "up-to-next-major-version": "3.5.5",
+      },
     },
   ],
   "files": [
@@ -47,6 +53,10 @@
         {
           "package": "PopupView",
           "product-name": "PopupView",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "SwiftUI-Flow",
+          "product-name": "Flow",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
