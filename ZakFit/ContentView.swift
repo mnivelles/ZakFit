@@ -10,17 +10,20 @@ import SwiftUI
 
 struct ContentView: View {
   var body: some View {
-    VStack {
-      Image(systemName: "globe")
-        .imageScale(.large)
-        .foregroundStyle(.tint)
-      Text("Hello, world!")
+    TabView {
+      ForEach(AppTab.allCases) { tab in
+        Tab(tab.name,
+            systemImage: tab.iconName) {
+          tab.rootView
+        }
+      }
     }
-    .padding()
-//    OnboardingScene()
   }
 }
 
 #Preview {
+  @Previewable @State var userStore: UserStore = .init()
+  
   ContentView()
+    .environment(userStore)
 }
