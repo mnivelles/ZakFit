@@ -24,6 +24,7 @@ final class WorkoutListViewModel {
     self.filter = .init()
     self.isFilterPresented = false
     self.source = []
+    self.errorMessage = nil
     self.workoutClient = .init()
   }
   
@@ -32,6 +33,7 @@ final class WorkoutListViewModel {
   }
   
   func fetchWorkouts(filter newFilter: WorkoutListScene.Filter? = nil) async {
+    errorMessage = nil
     do {
       source = try await workoutClient.fetchAll(
         filter: newFilter,

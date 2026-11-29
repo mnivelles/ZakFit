@@ -26,6 +26,7 @@ struct WorkoutDateTimeList: View {
           }
         }
       }
+                 .padding(.bottom)
                  .background(alignment: .leading) {
                    Rectangle()
                      .fill(Styles.lineColor)

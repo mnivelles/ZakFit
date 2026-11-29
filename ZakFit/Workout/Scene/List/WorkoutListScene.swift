@@ -13,36 +13,38 @@ struct WorkoutListScene: View {
   @State private var vm: WorkoutListViewModel = .init()
   
   var body: some View {
-    ZStack {
-      mainView
-    }
-    .navigationTitle("Activités")
-    .toolbar {
-      ToolbarItem(placement: .primaryAction) {
-        Button("",
-               systemImage: AppImage.Icon.filter.systemName,
-               action: vm.openFilter)
-        .badge(vm.filter.totalActiveFilters)
+    NavigationStack {
+      ZStack {
+        mainView
       }
-    }
-    .sheet(isPresented: $vm.isFilterPresented) {
-      WorkoutFilterPicker(filter: vm.filter) { filter in
-        vm.refetchWorkouts(filter: filter)
-        vm.isFilterPresented = false
+      .navigationTitle("Activités_PLC")
+      .toolbar {
+        ToolbarItem(placement: .primaryAction) {
+          Button("",
+                 systemImage: AppImage.Icon.filter.systemName,
+                 action: vm.openFilter)
+          .badge(vm.filter.totalActiveFilters)
+        }
       }
-      .presentationDragIndicator(.visible)
-    }
-    .popup(item: $vm.errorMessage) { message in
-      Toast.warning(message)
-        .padding(.horizontal)
-    } customize: {
-      $0
-        .type(.floater())
-        .position(.top)
-        .autohideIn(4)
-    }
-    .task {
-      await vm.fetchWorkouts()
+      .sheet(isPresented: $vm.isFilterPresented) {
+        WorkoutFilterPicker(filter: vm.filter) { filter in
+          vm.refetchWorkouts(filter: filter)
+          vm.isFilterPresented = false
+        }
+        .presentationDragIndicator(.visible)
+      }
+      .popup(item: $vm.errorMessage) { message in
+        Toast.warning(message)
+          .padding(.horizontal)
+      } customize: {
+        $0
+          .type(.floater())
+          .position(.top)
+          .autohideIn(4)
+      }
+      .task {
+        await vm.fetchWorkouts()
+      }
     }
   }
   
@@ -69,9 +71,7 @@ fileprivate enum Styles {
 }
 
 #Preview {
-  NavigationStack {
-    WorkoutListScene()
-  }
+  WorkoutListScene()
 }
 
 extension WorkoutListScene {
