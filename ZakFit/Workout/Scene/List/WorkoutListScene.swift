@@ -10,7 +10,19 @@ import PopupView
 import SwiftUI
 
 struct WorkoutListScene: View {
-  @State private var vm: WorkoutListViewModel = .init()
+  @Environment(UserStore.self) private var userStore
+  
+  var body: some View {
+    WorkoutListSceneInternal(userStore: userStore)
+  }
+}
+
+struct WorkoutListSceneInternal: View {
+  @State private var vm: WorkoutListViewModel
+  
+  init(userStore: UserStore) {
+    self._vm = State(initialValue: .init(userStore: userStore))
+  }
   
   var body: some View {
     NavigationStack {
@@ -19,11 +31,17 @@ struct WorkoutListScene: View {
       }
       .navigationTitle("Activités_PLC")
       .toolbar {
-        ToolbarItem(placement: .primaryAction) {
+        ToolbarItem(placement: .topBarLeading) {
           Button("",
                  systemImage: AppImage.Icon.filter.systemName,
                  action: vm.openFilter)
           .badge(vm.filter.totalActiveFilters)
+        }
+        
+        ToolbarItem(placement: .primaryAction) {
+          Button("",
+                 systemImage: AppImage.Icon.addWorkout.systemName,
+                 action: vm.openCreateWorkout)
         }
       }
       .sheet(isPresented: $vm.isFilterPresented) {
@@ -33,7 +51,12 @@ struct WorkoutListScene: View {
         }
         .presentationDragIndicator(.visible)
       }
-      .popup(item: $vm.errorMessage) { message in
+      .fullScreenCover(isPresented: $vm.isCreateWorkoutPresented, onDismiss: {
+        vm.refetchWorkouts()
+      }) {
+        WorkoutFormScene()
+      }
+      .popup(item: $vm.warningMessage) { message in
         Toast.warning(message)
           .padding(.horizontal)
       } customize: {
@@ -71,7 +94,10 @@ fileprivate enum Styles {
 }
 
 #Preview {
+  @Previewable @State var userStore: UserStore = .init()
+  
   WorkoutListScene()
+    .environment(userStore)
 }
 
 extension WorkoutListScene {

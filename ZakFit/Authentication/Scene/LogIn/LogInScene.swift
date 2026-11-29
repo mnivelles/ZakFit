@@ -65,6 +65,7 @@ struct LogInSceneInternal: View {
         Button("",
                systemImage: vm.topActionButtonIconName,
                action: vm.goBack)
+        .disabled(vm.isLoading)
       }
     }
     .safeAreaInset(edge: .bottom) {

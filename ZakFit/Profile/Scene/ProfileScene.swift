@@ -184,6 +184,7 @@ fileprivate struct UserProfileView: View {
         .tint(.red)
       }
              .padding(.horizontal)
+             .padding(.bottom)
     }
   }
   

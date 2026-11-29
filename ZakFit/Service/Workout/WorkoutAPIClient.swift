@@ -16,6 +16,14 @@ enum WorkoutAPI {
       self.baseClient = baseClient
     }
     
+    func create(_ payload: WorkoutAPI.WorkoutRequest,
+                token: String) async throws {
+      _ = try await baseClient.perform(path: "workouts",
+                                       method: .post,
+                                       body: payload,
+                                       authenticationToken: token)
+    }
+    
     func fetchAll(filter: WorkoutListScene.Filter?,
                   token: String) async throws -> [WorkoutAPI.WorkoutResponse] {
       let dateFormatter = ISO8601DateFormatter()

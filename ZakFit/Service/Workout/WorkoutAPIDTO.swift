@@ -9,6 +9,13 @@
 import Foundation
 
 extension WorkoutAPI {
+  struct WorkoutRequest: Encodable {
+    let physicalActivity: PhysicalActivity
+    let dateTime: Date
+    let durationInMinutes: UInt16
+    let energyBurnedInKilocalories: UInt16?
+  }
+  
   struct WorkoutResponse: Decodable {
     let id: UUID
     let physicalActivity: PhysicalActivity

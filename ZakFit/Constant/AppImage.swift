@@ -22,6 +22,7 @@ enum AppImage {
     case pickerIsOn
     case filter
     case reset
+    case addWorkout
     case editProfile
     case notLoggedIn
     case tabWorkout
@@ -51,6 +52,8 @@ enum AppImage {
         "line.3.horizontal.decrease"
       case .reset:
         "arrow.counterclockwise"
+      case .addWorkout:
+        "plus"
       case .editProfile:
         "pencil.line"
       case .notLoggedIn:

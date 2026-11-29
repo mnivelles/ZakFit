@@ -6,18 +6,32 @@
 //  Copyright © 2026 Mathieu Nivelles. All rights reserved.
 //  
 
+import PopupView
 import SwiftUI
 
 struct WorkoutFormScene: View {
-  @State private var activityType: PhysicalActivity = ActivityCategory.allCases.first?.activities.first ?? .cycling
-  @State private var dateTime: Date = .now
-  @State private var durationInMinutes: UInt16 = 1
-  @State private var energyBurnedInKilocalories: UInt16 = 0
+  @Environment(UserStore.self) private var userStore
+  @Environment(\.dismiss) private var dismiss
+  
+  var body: some View {
+    WorkoutFormSceneInternal(userStore: userStore,
+                             close: { dismiss() })
+  }
+}
+
+struct WorkoutFormSceneInternal: View {
+  @State private var vm: WorkoutFormViewModel
+  
+  init(userStore: UserStore,
+       close: @escaping () -> Void) {
+    self._vm = State(initialValue: .init(userStore: userStore,
+                                         close: close))
+  }
   
   var body: some View {
     NavigationStack {
       Form {
-        activityTypeSection
+        physicalActivitySection
         
         dateTimeSection
         
@@ -29,22 +43,34 @@ struct WorkoutFormScene: View {
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button(role: .cancel, action: {})
+          Button(role: .cancel, action: vm.closeForm)
+            .disabled(vm.isLoading)
         }
         
         ToolbarItem(placement: .confirmationAction) {
-          Button(role: .confirm, action: {})
+          Button(role: .confirm, action: vm.createWorkout)
+            .disabled(vm.isLoading)
         }
       }
     }
+    .popup(item: $vm.warningMessage) { message in
+      Toast.warning(message)
+        .padding(.horizontal)
+    } customize: {
+      $0
+        .type(.floater())
+        .position(.top)
+        .autohideIn(3.2)
+    }
   }
   
-  private var activityTypeSection: some View {
+  private var physicalActivitySection: some View {
     Section {
       NavigationLink {
-        PhysicalActivityPicker(selection: $activityType)
+        PhysicalActivityPicker(selection: $vm.physicalActivity)
       } label: {
-        LabeledContent("Type d'activité_PLC", value: activityType.name)
+        LabeledContent("Type d'activité_PLC",
+                       value: vm.physicalActivity.name)
       }
     }
   }
@@ -52,7 +78,7 @@ struct WorkoutFormScene: View {
   private var dateTimeSection: some View {
     Section {
       DatePicker("Date",
-                 selection: $dateTime,
+                 selection: $vm.dateTime,
                  in: Constraints.Workout.DateTime.range)
     }
   }
@@ -60,13 +86,13 @@ struct WorkoutFormScene: View {
   private var durationInMinutesSection: some View {
     Section("Durée de l'activité_PLC") {
       Stepper(durationString,
-              value: $durationInMinutes,
+              value: $vm.durationInMinutes,
               in: Constraints.Workout.DurationInMinutes.range)
     }
   }
   
   private var durationString: String {
-    let duration = Duration.seconds(60 * durationInMinutes)
+    let duration = Duration.seconds(60 * vm.durationInMinutes)
     
     return duration.formatted(.units(allowed: [.hours, .minutes]))
   }
@@ -74,18 +100,18 @@ struct WorkoutFormScene: View {
   private var caloriesBurnedSection: some View {
     Section("Calories brûlées_PLC") {
       Stepper(energyBurnedString,
-              value: $energyBurnedInKilocalories,
+              value: $vm.energyBurnedInKilocalories,
               in: Constraints.Workout.EnergyBurnedInKilocalories.range,
               step: Constraints.Workout.EnergyBurnedInKilocalories.step)
     }
   }
   
   private var energyBurnedString: String {
-    if energyBurnedInKilocalories < 1 {
+    if vm.energyBurnedInKilocalories < 1 {
       return "Non renseigné"
     }
     
-    let kilocalories = Measurement(value: Double(energyBurnedInKilocalories),
+    let kilocalories = Measurement(value: Double(vm.energyBurnedInKilocalories),
                                    unit: UnitEnergy.kilocalories)
     
     return kilocalories.formatted(.measurement(width: .abbreviated, usage: .workout))
@@ -93,5 +119,8 @@ struct WorkoutFormScene: View {
 }
 
 #Preview {
+  @Previewable @State var userStore: UserStore = .init()
+  
   WorkoutFormScene()
+    .environment(userStore)
 }

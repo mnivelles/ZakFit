@@ -15,17 +15,26 @@ final class WorkoutListViewModel {
   var isFilterPresented: Bool
   private(set) var filter: WorkoutListScene.Filter
   
+  var isCreateWorkoutPresented: Bool
+  
   private var source: [WorkoutAPI.WorkoutResponse]
   
-  var errorMessage: String?
+  var warningMessage: String?
   private let workoutClient: WorkoutAPI.Client
   
-  init() {
+  private let userStore: UserStore
+  
+  init(userStore: UserStore) {
     self.filter = .init()
     self.isFilterPresented = false
+    
+    self.isCreateWorkoutPresented = false
+    
     self.source = []
-    self.errorMessage = nil
+    self.warningMessage = nil
     self.workoutClient = .init()
+    
+    self.userStore = userStore
   }
   
   var workouts: [Workout] {
@@ -33,13 +42,19 @@ final class WorkoutListViewModel {
   }
   
   func fetchWorkouts(filter newFilter: WorkoutListScene.Filter? = nil) async {
-    errorMessage = nil
+    warningMessage = nil
+    
+    guard let token = userStore.token else {
+      warningMessage = "Tu n'es pas connecté. Tu ne peux pas créer d'activité._PLC"
+      return
+    }
+    
     do {
       source = try await workoutClient.fetchAll(
         filter: newFilter,
-        token: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJqZWN0IjoiMjg4MjhEREQtNDEwNi00MTM1LUE3NkItOEZBNDI0QjdBMUFFIiwiZXhwaXJhdGlvbiI6MTc5ODAzMDI2Ni41MTYzODV9.tR3xFBA3RRAjDaQGOYpH3NEY86VugfuhPgexcHizWls")
+        token: token)
     } catch {
-      errorMessage = error.localizedDescription
+      warningMessage = error.localizedDescription
     }
   }
   
@@ -47,11 +62,17 @@ final class WorkoutListViewModel {
     isFilterPresented = true
   }
   
-  func refetchWorkouts(filter newFilter: WorkoutListScene.Filter) {
-    self.filter = newFilter
+  func refetchWorkouts(filter newFilter: WorkoutListScene.Filter? = nil) {
+    if let newFilter {
+      self.filter = newFilter
+    }
     
     Task {
-      await fetchWorkouts(filter: newFilter)
+      await fetchWorkouts(filter: filter)
     }
+  }
+  
+  func openCreateWorkout() {
+    isCreateWorkoutPresented = true
   }
 }
