@@ -31,17 +31,19 @@ struct WorkoutListSceneInternal: View {
       }
       .navigationTitle("Activités_PLC")
       .toolbar {
-        ToolbarItem(placement: .topBarLeading) {
-          Button("",
-                 systemImage: AppImage.Icon.filter.systemName,
-                 action: vm.openFilter)
-          .badge(vm.filter.totalActiveFilters)
-        }
-        
-        ToolbarItem(placement: .primaryAction) {
-          Button("",
-                 systemImage: AppImage.Icon.addWorkout.systemName,
-                 action: vm.openCreateWorkout)
+        if vm.isLoggedIn {
+          ToolbarItem(placement: .topBarLeading) {
+            Button("",
+                   systemImage: AppImage.Icon.filter.systemName,
+                   action: vm.openFilter)
+            .badge(vm.filter.totalActiveFilters)
+          }
+          
+          ToolbarItem(placement: .primaryAction) {
+            Button("",
+                   systemImage: AppImage.Icon.addWorkout.systemName,
+                   action: vm.openCreateWorkout)
+          }
         }
       }
       .sheet(isPresented: $vm.isFilterPresented) {

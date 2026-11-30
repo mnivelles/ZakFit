@@ -37,12 +37,17 @@ final class WorkoutListViewModel {
     self.userStore = userStore
   }
   
+  var isLoggedIn: Bool {
+    userStore.hasToken
+  }
+  
   var workouts: [Workout] {
     source.map { $0.toModel() }
   }
   
   func fetchWorkouts(filter newFilter: WorkoutListScene.Filter? = nil) async {
     warningMessage = nil
+    source = []
     
     guard let token = userStore.token else {
       warningMessage = "Tu n'es pas connecté. Tu ne peux pas créer d'activité._PLC"
