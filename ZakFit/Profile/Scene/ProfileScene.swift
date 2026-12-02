@@ -17,7 +17,7 @@ struct ProfileScene: View {
   }
 }
 
-struct ProfileSceneInternal: View {
+fileprivate struct ProfileSceneInternal: View {
   @State private var vm: ProfileViewModel
   
   init(store: UserStore) {
@@ -90,6 +90,7 @@ struct ProfileSceneInternal: View {
         .type(.floater())
         .position(.top)
         .autohideIn(3.2)
+        .closeOnTapOutside(true)
     }
     .popup(item: $vm.successMessage) { message in
       Toast.success(message)
@@ -99,6 +100,7 @@ struct ProfileSceneInternal: View {
         .type(.floater())
         .position(.top)
         .autohideIn(3.2)
+        .closeOnTapOutside(true)
     }
     .popup(item: $vm.errorMessage) { message in
       Toast.error(message)
@@ -108,6 +110,7 @@ struct ProfileSceneInternal: View {
         .type(.floater())
         .position(.top)
         .autohideIn(3.2)
+        .closeOnTapOutside(true)
     }
     .task {
       await vm.fetchUser()

@@ -19,7 +19,7 @@ struct WorkoutFormScene: View {
   }
 }
 
-struct WorkoutFormSceneInternal: View {
+fileprivate struct WorkoutFormSceneInternal: View {
   @State private var vm: WorkoutFormViewModel
   
   init(userStore: UserStore,
@@ -30,14 +30,16 @@ struct WorkoutFormSceneInternal: View {
   
   var body: some View {
     NavigationStack {
-      Form {
-        physicalActivitySection
-        
-        dateTimeSection
-        
-        durationInMinutesSection
-        
-        caloriesBurnedSection
+      VStack {
+        Form {
+          physicalActivitySection
+          
+          dateTimeSection
+          
+          durationInMinutesSection
+          
+          caloriesBurnedSection
+        }
       }
       .navigationTitle("Nouvelle activité physique_PLC")
       .toolbarTitleDisplayMode(.inline)
@@ -61,6 +63,7 @@ struct WorkoutFormSceneInternal: View {
         .type(.floater())
         .position(.top)
         .autohideIn(3.2)
+        .closeOnTapOutside(true)
     }
   }
   

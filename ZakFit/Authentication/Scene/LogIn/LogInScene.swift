@@ -32,7 +32,7 @@ struct LogInScene: View {
   }
 }
 
-struct LogInSceneInternal: View {
+fileprivate struct LogInSceneInternal: View {
   @State private var vm: LogInViewModel
   
   @FocusState private var focusedField: Field?
@@ -79,6 +79,7 @@ struct LogInSceneInternal: View {
         .type(.floater())
         .position(.top)
         .autohideIn(4)
+        .closeOnTapOutside(true)
     }
     .interactiveDismissDisabled(vm.isLoading)
   }

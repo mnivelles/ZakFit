@@ -32,7 +32,7 @@ struct SignUpScene: View {
   }
 }
 
-struct SignUpSceneInternal: View {
+fileprivate struct SignUpSceneInternal: View {
   @State private var vm: SignUpViewModel
   @State private var hasAppeared = false
   
@@ -81,6 +81,7 @@ struct SignUpSceneInternal: View {
         .type(.floater())
         .position(.top)
         .autohideIn(4)
+        .closeOnTapOutside(true)
     }
     .interactiveDismissDisabled(vm.isLoading)
     .onAppear {

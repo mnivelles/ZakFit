@@ -13,6 +13,7 @@ enum AppImage {
   enum Icon {
     case close
     case back
+    case pickerIndicator
     case formBack
     case passwordRuleIsValid
     case toastSuccess

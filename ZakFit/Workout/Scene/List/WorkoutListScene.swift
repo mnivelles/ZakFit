@@ -17,7 +17,7 @@ struct WorkoutListScene: View {
   }
 }
 
-struct WorkoutListSceneInternal: View {
+fileprivate struct WorkoutListSceneInternal: View {
   @State private var vm: WorkoutListViewModel
   
   init(userStore: UserStore) {
@@ -65,7 +65,8 @@ struct WorkoutListSceneInternal: View {
         $0
           .type(.floater())
           .position(.top)
-          .autohideIn(4)
+          .autohideIn(3.2)
+          .closeOnTapOutside(true)
       }
       .task {
         await vm.fetchWorkouts()
