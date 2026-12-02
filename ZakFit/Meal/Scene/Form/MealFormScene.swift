@@ -36,6 +36,10 @@ struct MealFormSceneInternal: View {
           
           dateTimeSection
           
+          if vm.foodItems.isNotEmpty {
+            mealSummarySection
+          }
+          
           foodItemsSection
         }
       }
@@ -88,6 +92,15 @@ struct MealFormSceneInternal: View {
       DatePicker("Date",
                  selection: $vm.dateTime,
                  in: Constraints.Meal.DateTime.range)
+    }
+  }
+  
+  private var mealSummarySection: some View {
+    Section {
+      NutritionSummary(kilocalories: vm.totalKilocalories,
+                  carbohydrates: vm.totalCarbohydrates,
+                  fat: vm.totalFat,
+                  proteins: vm.totalProteins)
     }
   }
   
@@ -216,7 +229,8 @@ fileprivate struct CiqualFoodItemView: View {
       return "Non disponible_PLC"
     }
     
-    let value: Double = (kcalPer100g * Double(selection.quantityInGrams)) / 100;
+    let value: Double = NutritionUtils.getKilocalories(quantityInGrams: Double(selection.quantityInGrams),
+                                                      kcalPer100g: kcalPer100g)
     let measurement = Measurement(value: value,
                                   unit: UnitEnergy.kilocalories)
     

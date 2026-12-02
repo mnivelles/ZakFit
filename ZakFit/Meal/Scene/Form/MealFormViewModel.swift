@@ -40,6 +40,74 @@ final class MealFormViewModel {
     self.mealClient = .init()
   }
   
+  var totalKilocalories: UInt16 {
+    foodItems.reduce(0) { partialResult, item in
+      var kcal: UInt16 = 0
+      
+      switch item {
+      case .ciqual(let ciqual):
+        if let kcalPer100g = ciqual.kilocaloriesPer100g {
+          let kcalDouble = NutritionUtils.getKilocalories(quantityInGrams: Double(ciqual.quantityInGrams),
+                                                         kcalPer100g: kcalPer100g)
+          
+          let rounded = kcalDouble.rounded(.up)
+          if rounded < Double(UInt16.max) {
+            kcal = UInt16(rounded)
+          }
+        }
+      case .custom(let customFoodItem):
+        kcal = customFoodItem.energyInKilocalories
+      }
+      
+      return partialResult + kcal
+    }
+  }
+  
+  var totalCarbohydrates: Double {
+    foodItems.reduce(0) { partialResult, item in
+      var carb: Double = 0
+      
+      if case .ciqual(let ciqual) = item {
+        if let carbohydratesPer100g = ciqual.carbohydratesPer100g {
+          carb = NutritionUtils.getCarbohydrates(quantityInGrams: Double(ciqual.quantityInGrams),
+                                                 carbohydratesPer100g: carbohydratesPer100g)
+        }
+      }
+      
+      return partialResult + carb
+    }
+  }
+  
+  var totalFat: Double {
+    foodItems.reduce(0) { partialResult, item in
+      var fat: Double = 0
+      
+      if case .ciqual(let ciqual) = item {
+        if let fatPer100g = ciqual.fatPer100g {
+          fat = NutritionUtils.getFat(quantityInGrams: Double(ciqual.quantityInGrams),
+                                      fatPer100g: fatPer100g)
+        }
+      }
+      
+      return partialResult + fat
+    }
+  }
+  
+  var totalProteins: Double {
+    foodItems.reduce(0) { partialResult, item in
+      var proteins: Double = 0
+      
+      if case .ciqual(let ciqual) = item {
+        if let proteinsPer100g = ciqual.proteinsPer100g {
+          proteins = NutritionUtils.getProteins(quantityInGrams: Double(ciqual.quantityInGrams),
+                                                proteinsPer100g: proteinsPer100g)
+        }
+      }
+      
+      return partialResult + proteins
+    }
+  }
+  
   func closeForm() {
     close()
   }
@@ -147,6 +215,9 @@ extension MealFormViewModel {
     let name: String
     let category: String
     let kilocaloriesPer100g: Double?
+    let proteinsPer100g: Double?
+    let carbohydratesPer100g: Double?
+    let fatPer100g: Double?
     var quantityInGrams: UInt16
     
     init(food: CiqualFoodAPI.FoodResponse) {
@@ -155,6 +226,9 @@ extension MealFormViewModel {
       self.name = food.name
       self.category = food.category
       self.kilocaloriesPer100g = food.kilocaloriesPer100g
+      self.proteinsPer100g = food.proteinsPer100g
+      self.carbohydratesPer100g = food.carbohydratesPer100g
+      self.fatPer100g = food.fatPer100g
       self.quantityInGrams = 100
     }
   }
