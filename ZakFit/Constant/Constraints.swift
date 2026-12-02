@@ -64,6 +64,41 @@ enum Constraints {
     }
   }
   
+  enum Meal {
+    enum DateTime {
+      static let min: Date = Date.from(year: 2001, month: 1, day: 1)
+      static let max: Date = .now.addingTimeInterval(3600 * 24 * 30)
+      static let range = min...max
+    }
+    
+    enum Food {
+      enum Name {
+        static let length = 1...70
+      }
+      
+      enum QuantityInGrams {
+        static let min: UInt16 = 10
+        static let max: UInt16 = 2_000
+        static let range = min...max
+        static let step: UInt16.Stride = 5
+      }
+      
+      enum QuantityInUnit {
+        static let min: UInt16 = 1
+        static let max: UInt16 = 200
+        static let range = min...max
+        static let step: UInt16.Stride = 1
+      }
+      
+      enum EnergyInKilocalories {
+        static let min: UInt16 = 0
+        static let max: UInt16 = 5000
+        static let range = min...max
+        static let step: UInt16.Stride = 10
+      }
+    }
+  }
+  
   static func isEmail(_ email: String) -> Bool {
     let regex = #/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/#
     

@@ -26,6 +26,7 @@ enum AppImage {
     case addWorkout
     case editProfile
     case notLoggedIn
+    case addSearchFoodItem
     case tabWorkout
     case tabProfile
     
@@ -35,6 +36,8 @@ enum AppImage {
         "xmark"
       case .back:
         "chevron.left"
+      case .pickerIndicator:
+        "chevron.up.chevron.down"
       case .formBack:
         "arrow.left"
       case .passwordRuleIsValid:
@@ -59,6 +62,8 @@ enum AppImage {
         "pencil.line"
       case .notLoggedIn:
         "person.fill.xmark"
+      case .addSearchFoodItem:
+        "plus.circle.fill"
       case .tabWorkout:
         "figure.run"
       case .tabProfile:
