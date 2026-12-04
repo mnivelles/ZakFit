@@ -57,4 +57,47 @@ extension MealAPI {
       let quantity: UInt16
     }
   }
+  
+  struct DayMealSummaryResponse: Decodable {
+    let date: Date
+    let mealCount: UInt16
+    let kilocalories: UInt16
+    let carbohydrates: Double
+    let fat: Double
+    let proteins: Double
+  }
+  
+  struct MealSummaryResponse: Decodable {
+    let id: UUID
+    let dateTime: Date
+    let category: Meal.Category
+    let kilocalories: UInt16
+    let carbohydrates: Double
+    let fat: Double
+    let proteins: Double
+  }
+  
+  struct MealFoodItemsResponse: Decodable {
+    let ciqualItems: [MealFoodItemsResponse.CiqualMealFoodItem]
+    let customItems: [MealFoodItemsResponse.CustomMealFoodItem]
+    
+    struct CiqualMealFoodItem: Decodable {
+      let id: UUID
+      let name: String
+      let category: String
+      let quantityInGrams: UInt16
+      let kilocalories: UInt16
+      let carbohydrates: Double
+      let fat: Double
+      let proteins: Double
+    }
+    
+    struct CustomMealFoodItem: Decodable {
+      let id: UUID
+      let name: String
+      let quantity: UInt16
+      let quantityUnit: Meal.QuantityUnit
+      let kilocalories: UInt16
+    }
+  }
 }

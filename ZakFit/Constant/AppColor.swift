@@ -18,4 +18,8 @@ enum AppColor {
   static let info: Color = .blue
   
   static let calories: Color = .orange
+  
+  static let carbohydrates: Color = .cyan
+  static let fat: Color = .orange
+  static let proteins: Color = .green
 }

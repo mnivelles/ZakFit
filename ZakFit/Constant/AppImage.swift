@@ -24,10 +24,12 @@ enum AppImage {
     case filter
     case reset
     case addWorkout
+    case addMeal
     case editProfile
     case notLoggedIn
     case addSearchFoodItem
     case tabWorkout
+    case tabMeal
     case tabProfile
     
     var systemName: String {
@@ -58,6 +60,8 @@ enum AppImage {
         "arrow.counterclockwise"
       case .addWorkout:
         "plus"
+      case .addMeal:
+        "plus"
       case .editProfile:
         "pencil.line"
       case .notLoggedIn:
@@ -66,6 +70,8 @@ enum AppImage {
         "plus.circle.fill"
       case .tabWorkout:
         "figure.run"
+      case .tabMeal:
+        "fork.knife"
       case .tabProfile:
         "person.crop.circle"
       }

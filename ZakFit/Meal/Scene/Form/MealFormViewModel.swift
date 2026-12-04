@@ -141,7 +141,7 @@ final class MealFormViewModel {
     }
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté. Tu ne peux pas créer d'activité._PLC"
+      warningMessage = "Tu n'es pas connecté._PLC"
       return
     }
     

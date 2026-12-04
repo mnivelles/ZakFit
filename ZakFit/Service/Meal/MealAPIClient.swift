@@ -23,5 +23,52 @@ enum MealAPI {
                                        body: payload,
                                        authenticationToken: token)
     }
+    
+    func fetchDayMealSummaries(token: String) async throws -> [MealAPI.DayMealSummaryResponse] {
+      try await baseClient.request(path: "meals/days",
+                                   method: .get,
+                                   authenticationToken: token)
+    }
+    
+    func fetchDayMealSummary(date: Date,
+                             token: String) async throws -> MealAPI.DayMealSummaryResponse {
+      let dateString = convertToDateString(date: date)
+      
+      return try await baseClient.request(path: "meals/days/\(dateString)",
+                                          method: .get,
+                                          authenticationToken: token)
+    }
+    
+    func fetchMealSummaries(date: Date,
+                            token: String) async throws -> [MealAPI.MealSummaryResponse] {
+      let dateString = convertToDateString(date: date)
+      
+      return try await baseClient.request(path: "meals/days/\(dateString)/meals",
+                                          method: .get,
+                                          authenticationToken: token)
+    }
+    
+    func fetchMealSummary(id: UUID,
+                          token: String) async throws -> MealAPI.MealSummaryResponse {
+      try await baseClient.request(path: "meals/\(id.uuidString)",
+                                   method: .get,
+                                   authenticationToken: token)
+    }
+    
+    func fetchMealFoodItems(id: UUID,
+                            token: String) async throws -> MealAPI.MealFoodItemsResponse {
+      try await baseClient.request(path: "meals/\(id.uuidString)/items",
+                                   method: .get,
+                                   authenticationToken: token)
+    }
+    
+    private func convertToDateString(date: Date,
+                                     timeZone: TimeZone = .current) -> String {
+      let formatter = DateFormatter()
+      formatter.dateFormat = "yyyy-MM-dd"
+      formatter.timeZone = timeZone
+      formatter.locale = Locale(identifier: "en_US_POSIX")
+      return formatter.string(from: date)
+    }
   }
 }

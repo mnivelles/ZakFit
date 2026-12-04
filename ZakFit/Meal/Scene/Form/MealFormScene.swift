@@ -97,7 +97,7 @@ struct MealFormSceneInternal: View {
   
   private var mealSummarySection: some View {
     Section {
-      NutritionSummary(kilocalories: vm.totalKilocalories,
+      FormNutritionSummaryCell(kilocalories: vm.totalKilocalories,
                   carbohydrates: vm.totalCarbohydrates,
                   fat: vm.totalFat,
                   proteins: vm.totalProteins)

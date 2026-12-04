@@ -33,7 +33,7 @@ enum AppTab: String, Identifiable, CaseIterable {
     case .workout:
       AppImage.Icon.tabWorkout.systemName
     case .meal:
-      "square"
+      AppImage.Icon.tabMeal.systemName
     case .profile:
       AppImage.Icon.tabProfile.systemName
     }
@@ -45,7 +45,7 @@ enum AppTab: String, Identifiable, CaseIterable {
     case .workout:
       WorkoutListScene()
     case .meal:
-      MealListScene()
+      DailyMealSummaryScene()
     case .profile:
       ProfileScene()
     }
