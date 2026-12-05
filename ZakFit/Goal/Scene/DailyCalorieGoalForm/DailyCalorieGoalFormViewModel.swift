@@ -11,6 +11,8 @@ import SwiftUI
 @Observable
 final class DailyCalorieGoalFormViewModel {
   
+  private let goal: DailyCalorieGoalAPI.DailyCalorieGoalResponse?
+  
   var category: DailyCalorieGoal.Category
   var activityLevel: PhysicalActivityLevel
   
@@ -26,12 +28,13 @@ final class DailyCalorieGoalFormViewModel {
   private let userClient: UserAPI.Client
   private let goalClient: DailyCalorieGoalAPI.Client
   
-  init(userStore: UserStore,
+  init(goal: DailyCalorieGoalAPI.DailyCalorieGoalResponse?,
+       userStore: UserStore,
        close: @escaping () -> Void) {
+    self.goal = goal
+    
     self.category = .automatic
-    
     self.activityLevel = .sedentary
-    
     self.customKilocalories = Constraints.CalorieGoal.EnergyInKilocalories.min
     
     self.warningMessage = nil
@@ -44,9 +47,17 @@ final class DailyCalorieGoalFormViewModel {
     self.userClient = .init()
     self.goalClient = .init()
     
+    if let goal {
+      self.setGoalData(goal)
+    }
+    
     Task {
       await fetchUser()
     }
+  }
+  
+  var isExisting: Bool {
+    goal != nil
   }
   
   func closeForm() {
@@ -102,8 +113,37 @@ final class DailyCalorieGoalFormViewModel {
     
     Task {
       do {
-        try await goalClient.create(payload,
-                                    token: token)
+        if isExisting {
+          try await goalClient.update(payload,
+                                      token: token)
+        } else {
+          try await goalClient.create(payload,
+                                      token: token)
+        }
+        
+        close()
+      } catch {
+        warningMessage = error.localizedDescription
+      }
+    }
+  }
+  
+  func deleteCalorieGoal() {
+    warningMessage = nil
+    isLoading = true
+    
+    defer {
+      isLoading = false
+    }
+    
+    guard let token = userStore.token else {
+      warningMessage = "Tu n'es pas connecté._PLC"
+      return
+    }
+    
+    Task {
+      do {
+        try await goalClient.delete(token: token)
         
         close()
       } catch {
@@ -127,5 +167,11 @@ final class DailyCalorieGoalFormViewModel {
       user = nil
       warningMessage = error.localizedDescription
     }
+  }
+  
+  private func setGoalData(_ goal: DailyCalorieGoalAPI.DailyCalorieGoalResponse) {
+    category = goal.category
+    activityLevel = goal.physicalActivityLevel ?? .sedentary
+    customKilocalories = goal.customEnergyInKilocalories ?? Constraints.CalorieGoal.EnergyInKilocalories.min
   }
 }

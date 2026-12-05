@@ -6,6 +6,7 @@
 //  Copyright © 2026 Mathieu Nivelles. All rights reserved.
 //  
 
+import PopupView
 import SwiftUI
 
 struct GoalListScene: View {
@@ -39,7 +40,17 @@ fileprivate struct GoalListSceneInternal: View {
         await vm.fetchDailyCalorieGoal()
       }
     }) {
-      DailyCalorieGoalFormScene()
+      DailyCalorieGoalFormScene(goal: vm.dailyCalorieGoal)
+    }
+    .popup(item: $vm.warningMessage) { message in
+      Toast.warning(message)
+        .padding(.horizontal)
+    } customize: {
+      $0
+        .type(.floater())
+        .position(.top)
+        .autohideIn(3.2)
+        .closeOnTapOutside(true)
     }
   }
   
@@ -49,6 +60,14 @@ fileprivate struct GoalListSceneInternal: View {
        let kilocalories = vm.getDailyGoalKilocalories() {
       Section {
         DailyCalorieGoalCell(kilocalories: kilocalories)
+          .onTapGesture(perform: vm.openCreateDailyCalorieGoal)
+          .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            Button(role: .destructive,
+                   action: vm.deleteDailyCalorieGoal) {
+              Label("Supprimer",
+                    systemImage: AppImage.Icon.delete.systemName)
+            }
+          }
       }
     } else if vm.hasUser {
       Button("Ajouter un objectif calorique_PLC",

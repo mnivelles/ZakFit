@@ -13,8 +13,15 @@ struct DailyCalorieGoalFormScene: View {
   @Environment(UserStore.self) private var userStore
   @Environment(\.dismiss) private var dismiss
   
+  private let goal: DailyCalorieGoalAPI.DailyCalorieGoalResponse?
+  
+  init(goal: DailyCalorieGoalAPI.DailyCalorieGoalResponse? = nil) {
+    self.goal = goal
+  }
+  
   var body: some View {
-    DailyCalorieGoalFormSceneInternal(userStore: userStore,
+    DailyCalorieGoalFormSceneInternal(goal: goal,
+                                      userStore: userStore,
                                       close: { dismiss() })
   }
 }
@@ -22,9 +29,11 @@ struct DailyCalorieGoalFormScene: View {
 fileprivate struct DailyCalorieGoalFormSceneInternal: View {
   @State private var vm: DailyCalorieGoalFormViewModel
   
-  init(userStore: UserStore,
+  init(goal: DailyCalorieGoalAPI.DailyCalorieGoalResponse?,
+       userStore: UserStore,
        close: @escaping () -> Void) {
-    self._vm = State(initialValue: .init(userStore: userStore,
+    self._vm = State(initialValue: .init(goal: goal,
+                                         userStore: userStore,
                                          close: close))
   }
   
@@ -47,6 +56,18 @@ fileprivate struct DailyCalorieGoalFormSceneInternal: View {
             automaticSubview
           } else if vm.category == .custom {
             customSubview
+          }
+          
+          if true || vm.isExisting {
+            Button("Supprimer_PLC",
+                   role: .destructive,
+                   action: vm.deleteCalorieGoal)
+              .buttonStyle(.glass)
+              .buttonSizing(.flexible)
+              .controlSize(.large)
+              .tint(.red)
+              .listRowInsets(EdgeInsets())
+              .listRowBackground(Color.clear)
           }
         }
       }
@@ -212,6 +233,6 @@ fileprivate enum Styles {
 #Preview {
   @Previewable @State var userStore = UserStore()
   
-  DailyCalorieGoalFormScene()
+  DailyCalorieGoalFormScene(goal: nil)
     .environment(userStore)
 }

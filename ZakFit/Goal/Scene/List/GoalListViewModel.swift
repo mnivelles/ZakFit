@@ -15,6 +15,8 @@ final class GoalListViewModel {
   
   var isCreateDailyCalorieGoalPresented: Bool
   
+  var warningMessage: String?
+  
   private var user: User?
   
   private let userStore: UserStore
@@ -26,6 +28,7 @@ final class GoalListViewModel {
     self.dailyCalorieGoal = nil
     
     self.isCreateDailyCalorieGoalPresented = false
+    self.warningMessage = nil
     
     self.user = nil
     self.userStore = userStore
@@ -101,6 +104,21 @@ final class GoalListViewModel {
       return UInt16(kcal)
     case .custom:
       return dailyCalorieGoal.customEnergyInKilocalories
+    }
+  }
+  
+  func deleteDailyCalorieGoal() {
+    Task {
+      guard let token = userStore.token else {
+        return
+      }
+      
+      do {
+        try await dailyGoalCalorieClient.delete(token: token)
+        dailyCalorieGoal = nil
+      } catch {
+        warningMessage = "L'objectif de calorie quotiden n'a pas pu être supprimé_PLC"
+      }
     }
   }
 }

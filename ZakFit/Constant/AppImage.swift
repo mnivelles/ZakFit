@@ -11,6 +11,7 @@ import SwiftUI
 enum AppImage {
   
   enum Icon {
+    case delete
     case close
     case back
     case pickerIndicator
@@ -35,6 +36,8 @@ enum AppImage {
     
     var systemName: String {
       switch self {
+      case .delete:
+        "trash"
       case .close:
         "xmark"
       case .back:

@@ -29,5 +29,19 @@ enum DailyCalorieGoalAPI {
                                    method: .get,
                                    authenticationToken: token)
     }
+    
+    func update(_ payload: DailyCalorieGoalAPI.DailyCalorieGoalRequest,
+                token: String) async throws {
+      _ = try await baseClient.perform(path: "daily-calorie-goals",
+                                       method: .put,
+                                       body: payload,
+                                       authenticationToken: token)
+    }
+    
+    func delete(token: String) async throws {
+      _ = try await baseClient.perform(path: "daily-calorie-goals",
+                                       method: .delete,
+                                       authenticationToken: token)
+    }
   }
 }
