@@ -19,4 +19,8 @@ struct User: Identifiable {
   let heightInCentimeters: UInt8
   let dietaryPreferences: Set<DietaryPreference>
   let allergens: Set<Allergen>
+  
+  var age: Int {
+    Calendar.current.component(.year, from: Date.now) - Int(birthYear)
+  }
 }

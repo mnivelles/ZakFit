@@ -58,7 +58,7 @@ enum Constraints {
     
     enum EnergyBurnedInKilocalories {
       static let min: UInt16 = 0
-      static let max: UInt16 = 5000
+      static let max: UInt16 = 8_000
       static let range = min...max
       static let step: UInt16.Stride = 10
     }
@@ -92,10 +92,19 @@ enum Constraints {
       
       enum EnergyInKilocalories {
         static let min: UInt16 = 0
-        static let max: UInt16 = 5000
+        static let max: UInt16 = 8_000
         static let range = min...max
         static let step: UInt16.Stride = 10
       }
+    }
+  }
+  
+  enum CalorieGoal {
+    enum EnergyInKilocalories {
+      static let min: UInt16 = 500
+      static let max: UInt16 = 8_000
+      static let range = min...max
+      static let step: UInt16.Stride = 10
     }
   }
   

@@ -7,8 +7,8 @@
 //  
 
 enum PersonGender: String, Codable, Identifiable, CaseIterable {
-  case man
-  case woman
+  case male
+  case female
   case other
   
   var id: String {
@@ -17,9 +17,9 @@ enum PersonGender: String, Codable, Identifiable, CaseIterable {
   
   var name: String {
     switch self {
-    case .man:
+    case .male:
       "Homme_PLC"
-    case .woman:
+    case .female:
       "Femme_PLC"
     case .other:
       "Autre_PLC"

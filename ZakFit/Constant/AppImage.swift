@@ -30,6 +30,7 @@ enum AppImage {
     case addSearchFoodItem
     case tabWorkout
     case tabMeal
+    case tabGoal
     case tabProfile
     
     var systemName: String {
@@ -72,6 +73,8 @@ enum AppImage {
         "figure.run"
       case .tabMeal:
         "fork.knife"
+      case .tabGoal:
+        "dot.scope"
       case .tabProfile:
         "person.crop.circle"
       }
