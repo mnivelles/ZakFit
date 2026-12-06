@@ -1,5 +1,5 @@
 //
-//  AuthFieldErrorMessages.swift
+//  FormFieldErrorMessages.swift
 //  ZakFit
 //  
 //  Created by Mathieu Nivelles on 20/11/2026.
@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct AuthFieldErrorMessages: View {
+struct FormFieldErrorMessages: View {
   private let messages: [String]
   
   init(_ messages: [String]) {

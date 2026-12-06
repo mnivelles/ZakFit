@@ -23,6 +23,24 @@ final class ProfileViewModel {
   
   var isSignUpPresented: Bool
   var isLogInPresented: Bool
+  var selectedEditForm: EditForm?
+  
+  enum EditForm: Identifiable {
+    case updateEmail(currentEmail: String)
+    case updatePassword
+    case updateProfile(user: User)
+    
+    var id: String {
+      switch self {
+      case .updateEmail(let currentEmail):
+        "update_email_\(currentEmail)"
+      case .updatePassword:
+        "update_password"
+      case .updateProfile(let user):
+        "update_user_\(user.firstName)_\(user.lastName)"
+      }
+    }
+  }
   
   init(store: UserStore) {
     self.store = store
@@ -36,6 +54,7 @@ final class ProfileViewModel {
     
     self.isSignUpPresented = false
     self.isLogInPresented = false
+    self.selectedEditForm = nil
   }
   
   var hasUser: Bool {
@@ -92,5 +111,25 @@ final class ProfileViewModel {
   
   func showLogInUser() {
     isLogInPresented = true
+  }
+  
+  func openEditEmail() {
+    guard let currentEmail = user?.email else {
+      return
+    }
+    
+    selectedEditForm = .updateEmail(currentEmail: currentEmail)
+  }
+  
+  func openEditPassword() {
+    selectedEditForm = .updatePassword
+  }
+  
+  func openEditProfile() {
+    guard let user else {
+      return
+    }
+    
+    selectedEditForm = .updateProfile(user: user)
   }
 }

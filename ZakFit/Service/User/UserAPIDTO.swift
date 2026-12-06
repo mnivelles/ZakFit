@@ -21,6 +21,27 @@ extension UserAPI {
     let dietaryPreferences: Set<DietaryPreference>
     let allergens: Set<Allergen>
   }
+  
+  struct UpdateUserEmailRequest: Encodable {
+    let currentPassword: String
+    let newEmail: String
+  }
+  
+  struct UpdateUserPasswordRequest: Encodable {
+    let currentPassword: String
+    let newPassword: String
+  }
+  
+  struct UpdateUserProfileRequest: Encodable {
+    let firstName: String
+    let lastName: String
+    let personGender: PersonGender
+    let birthYear: UInt16
+    let massInKilograms: UInt8
+    let heightInCentimeters: UInt8
+    let dietaryPreferences: Set<DietaryPreference>
+    let allergens: Set<Allergen>
+  }
 }
 
 extension UserAPI.UserResponse {

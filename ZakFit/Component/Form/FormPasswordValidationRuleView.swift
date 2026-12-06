@@ -1,5 +1,5 @@
 //
-//  PasswordValidationRuleView.swift
+//  FormPasswordValidationRuleView.swift
 //  ZakFit
 //  
 //  Created by Mathieu Nivelles on 20/11/2026.
@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct PasswordValidationRuleView: View {
+struct FormPasswordValidationRuleView: View {
   let label: String
   let isValid: Bool
   
@@ -62,10 +62,10 @@ fileprivate enum Styles {
 
 #Preview {
   VStack(alignment: .leading, spacing: 12) {
-    PasswordValidationRuleView(label: "Fugiat Facere",
+    FormPasswordValidationRuleView(label: "Fugiat Facere",
                                isValid: false)
     
-    PasswordValidationRuleView(label: "Possimus Quia",
+    FormPasswordValidationRuleView(label: "Possimus Quia",
                                isValid: true)
   }
   .padding()

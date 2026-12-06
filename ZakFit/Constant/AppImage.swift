@@ -28,6 +28,9 @@ enum AppImage {
     case addMeal
     case editProfile
     case notLoggedIn
+    case editEmail
+    case editPassword
+    case editUserProfile
     case addSearchFoodItem
     case tabWorkout
     case tabMeal
@@ -70,6 +73,12 @@ enum AppImage {
         "pencil.line"
       case .notLoggedIn:
         "person.fill.xmark"
+      case .editEmail:
+        "envelope"
+      case .editPassword:
+        "lock"
+      case .editUserProfile:
+        "person.crop.circle"
       case .addSearchFoodItem:
         "plus.circle.fill"
       case .tabWorkout:

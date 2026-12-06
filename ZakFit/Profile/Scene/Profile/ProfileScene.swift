@@ -41,11 +41,35 @@ fileprivate struct ProfileSceneInternal: View {
       }
       .navigationTitle("Profil_PLC")
       .toolbar {
-        if !vm.isLoading && vm.hasUser {
+        if true || !vm.isLoading && vm.hasUser {
           ToolbarItem(placement: .primaryAction) {
-            Button("",
-                   systemImage: AppImage.Icon.editProfile.systemName,
-                   action: {})
+            editUserButton
+          }
+        }
+      }
+    }
+    .fullScreenCover(item: $vm.selectedEditForm) { form in
+      switch form {
+      case .updateEmail(let currentEmail):
+        UpdateEmailScene(currentEmail: currentEmail) {
+          Task {
+            vm.selectedEditForm = nil
+            
+            await vm.fetchUser(withMessage: false)
+          }
+        }
+      case .updatePassword:
+        UpdatePasswordScene { response in
+          vm.selectedEditForm = nil
+          
+          vm.logInUser(response: response)
+        }
+      case .updateProfile(let user):
+        UpdateProfileScene(user: user) {
+          Task {
+            vm.selectedEditForm = nil
+            
+            await vm.fetchUser(withMessage: false)
           }
         }
       }
@@ -136,6 +160,23 @@ fileprivate struct ProfileSceneInternal: View {
       .controlSize(.large)
       .padding(.horizontal)
       .padding(.bottom, Styles.actionsBottomPadding)
+    }
+  }
+  
+  private var editUserButton: some View {
+    Menu("",
+         systemImage: AppImage.Icon.editProfile.systemName) {
+      Button("Modifier le courriel_PLC",
+             systemImage: AppImage.Icon.editEmail.systemName,
+             action: vm.openEditEmail)
+      
+      Button("Modifier le mot de passe_PLC",
+             systemImage: AppImage.Icon.editPassword.systemName,
+             action: vm.openEditPassword)
+      
+      Button("Modifier le profil_PLC",
+             systemImage: AppImage.Icon.editUserProfile.systemName,
+             action: vm.openEditProfile)
     }
   }
 }

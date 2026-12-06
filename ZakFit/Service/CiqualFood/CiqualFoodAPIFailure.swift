@@ -20,7 +20,7 @@ extension CiqualFoodAPI {
       case .invalidResponse:
         return "La communication avec le serveur a échoué."
         
-      case .badStatus(let code, let reason):
+      case .badStatus(_, let reason):
         if reason == "The search term must be at least 2 characters long, excluding spaces" {
           return "Le terme recherché doit comporter au moins 2 caractères, espaces non compris."
         } else {

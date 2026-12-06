@@ -115,7 +115,7 @@ fileprivate struct LogInSceneInternal: View {
       .submitLabel(.next)
     } footer: {
       if vm.emailErrorMessages.isNotEmpty {
-        AuthFieldErrorMessages(vm.emailErrorMessages)
+        FormFieldErrorMessages(vm.emailErrorMessages)
       }
     }
   }
@@ -131,7 +131,7 @@ fileprivate struct LogInSceneInternal: View {
       .submitLabel(.done)
     } footer: {
       if vm.passwordErrorMessages.isNotEmpty {
-        AuthFieldErrorMessages(vm.passwordErrorMessages)
+        FormFieldErrorMessages(vm.passwordErrorMessages)
       }
     }
   }

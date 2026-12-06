@@ -19,5 +19,29 @@ enum UserAPI {
                                    method: .get,
                                    authenticationToken: token)
     }
+    
+    func updateEmail(_ payload: UserAPI.UpdateUserEmailRequest,
+                     token: String) async throws {
+      _ = try await baseClient.perform(path: "users/update-email",
+                                       method: .patch,
+                                       body: payload,
+                                       authenticationToken: token)
+    }
+    
+    func updatePassword(_ payload: UserAPI.UpdateUserPasswordRequest,
+                        token: String) async throws -> AuthAPI.AuthResponse {
+      try await baseClient.request(path: "users/update-password",
+                                       method: .patch,
+                                       body: payload,
+                                       authenticationToken: token)
+    }
+    
+    func updateProfile(_ payload: UserAPI.UpdateUserProfileRequest,
+                       token: String) async throws {
+      _ = try await baseClient.perform(path: "users/me",
+                                       method: .patch,
+                                       body: payload,
+                                       authenticationToken: token)
+    }
   }
 }

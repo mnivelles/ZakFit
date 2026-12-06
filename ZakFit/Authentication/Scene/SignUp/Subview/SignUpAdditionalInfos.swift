@@ -38,7 +38,7 @@ struct SignUpAdditionalInfos: View {
       Picker("Année de naissance_PLC",
              selection: $vm.birthYear) {
         ForEach(Constraints.User.BirthYear.range, id: \.self) { current in
-          Text(verbatim: "\(current)")
+          Text("\(current)")
             .tag(current)
         }
       }

@@ -59,7 +59,7 @@ struct SignUpMainInfos: View {
       .textContentType(.name)
       .submitLabel(.next)
     } footer: {
-      AuthFieldErrorMessages(vm.firstNameErrorMessages)
+      FormFieldErrorMessages(vm.firstNameErrorMessages)
     }
   }
   
@@ -73,7 +73,7 @@ struct SignUpMainInfos: View {
       .textContentType(.familyName)
       .submitLabel(.next)
     } footer: {
-      AuthFieldErrorMessages(vm.lastNameErrorMessages)
+      FormFieldErrorMessages(vm.lastNameErrorMessages)
     }
   }
   
@@ -88,7 +88,7 @@ struct SignUpMainInfos: View {
       .keyboardType(.emailAddress)
       .submitLabel(.next)
     } footer: {
-      AuthFieldErrorMessages(vm.emailErrorMessages)
+      FormFieldErrorMessages(vm.emailErrorMessages)
     }
   }
   
@@ -117,24 +117,24 @@ struct SignUpMainInfos: View {
   private var passwordRulesView: some View {
     VStack(alignment: .leading,
            spacing: Styles.rulesSpacing) {
-      PasswordValidationRuleView(label: "Une lettre majuscule_PLC",
+      FormPasswordValidationRuleView(label: "Une lettre majuscule_PLC",
                                  isValid: vm.hasUppercaseLetter)
       
-      PasswordValidationRuleView(label: "Une lettre minuscule_PLC",
+      FormPasswordValidationRuleView(label: "Une lettre minuscule_PLC",
                                  isValid: vm.hasLowercaseLetter)
       
-      PasswordValidationRuleView(label: "Un chiffre_PLC",
+      FormPasswordValidationRuleView(label: "Un chiffre_PLC",
                                  isValid: vm.hasAtLeastOneNumber)
       
-      PasswordValidationRuleView(label: "Au moins \(Constraints.User.Password.length.lowerBound) caractères_PLC",
+      FormPasswordValidationRuleView(label: "Au moins \(Constraints.User.Password.length.lowerBound) caractères_PLC",
                                  isValid: vm.hasAtLeastXcharacters)
       
       if vm.password.count >= Constraints.User.Password.length.lowerBound {
-        PasswordValidationRuleView(label: "Au maximum \(Constraints.User.Password.length.upperBound) caractères_PLC",
+        FormPasswordValidationRuleView(label: "Au maximum \(Constraints.User.Password.length.upperBound) caractères_PLC",
                                    isValid: vm.hasAtMostXcharacters)
       }
       
-      PasswordValidationRuleView(label: "Les mots de passe sont identiques_PLC",
+      FormPasswordValidationRuleView(label: "Les mots de passe sont identiques_PLC",
                                  isValid: vm.hasPasswordMatch)
     }
   }

@@ -23,9 +23,9 @@ enum AuthAPI {
     }
     
     func logIn(_ payload: AuthAPI.LogInRequest) async throws -> AuthAPI.AuthResponse {
-      return try await baseClient.request(path: "auth/login",
-                                          method: .post,
-                                          body: payload)
+      try await baseClient.request(path: "auth/login",
+                                   method: .post,
+                                   body: payload)
     }
   }
 }
