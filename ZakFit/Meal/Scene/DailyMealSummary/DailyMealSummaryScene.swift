@@ -39,6 +39,11 @@ struct DailyMealSummarySceneInternal: View {
           }
         }
       }
+      .overlay {
+        if vm.days.isEmpty {
+          emptyView
+        }
+      }
       .navigationTitle("Bilan quotidien_PLC")
       .toolbar {
         if vm.isLoggedIn {
@@ -71,6 +76,11 @@ struct DailyMealSummarySceneInternal: View {
     .task {
       await vm.fetchDays()
     }
+  }
+  
+  private var emptyView: some View {
+    ContentUnavailableView("Aucune donnée_PLC",
+                           systemImage: AppImage.Icon.tabMeal.systemName)
   }
 }
 

@@ -28,6 +28,11 @@ fileprivate struct WorkoutListSceneInternal: View {
     NavigationStack {
       ZStack {
         mainView
+          .overlay {
+            if vm.workouts.isEmpty {
+              emptyView
+            }
+          }
       }
       .navigationTitle("Activités_PLC")
       .toolbar {
@@ -88,6 +93,11 @@ fileprivate struct WorkoutListSceneInternal: View {
     case .physicalActivity:
       WorkoutPhysicalActivityList(workouts: vm.workouts)
     }
+  }
+  
+  private var emptyView: some View {
+    ContentUnavailableView("Aucune activité_PLC",
+                           systemImage: AppImage.Icon.tabWorkout.systemName)
   }
 }
 
