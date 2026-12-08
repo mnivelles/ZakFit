@@ -28,12 +28,27 @@ fileprivate struct GoalListSceneInternal: View {
     NavigationStack {
       List {
         dailyCalorieGoalSection
+        
+        physicalActivityGoalsSection
       }
       .navigationTitle("Objectifs_PLC")
+      .toolbar {
+        ToolbarItem(placement: .primaryAction) {
+          addButton
+        }
+      }
     }
     .task {
       await vm.fetchUser()
       await vm.fetchDailyCalorieGoal()
+      await vm.fetchPhysicalActivityGoals()
+    }
+    .fullScreenCover(isPresented: $vm.isCreatePhysicalActivityGoalPresented, onDismiss: {
+      Task {
+        await vm.fetchPhysicalActivityGoals()
+      }
+    }) {
+      PhysicalActivityGoalFormScene()
     }
     .fullScreenCover(isPresented: $vm.isCreateDailyCalorieGoalPresented, onDismiss: {
       Task {
@@ -54,6 +69,17 @@ fileprivate struct GoalListSceneInternal: View {
     }
   }
   
+  private var addButton: some View {
+    Menu("",
+         systemImage: AppImage.Icon.add.systemName) {
+      Button("Ajouter un objectif calorique_PLC",
+             action: vm.openCreateDailyCalorieGoal)
+      
+      Button("Ajouter un objectif d’activité physique_PLC",
+             action: vm.openCreatePhysicalActivityGoal)
+    }
+  }
+  
   @ContentBuilder
   private var dailyCalorieGoalSection: some View {
     if vm.hasUser,
@@ -69,18 +95,31 @@ fileprivate struct GoalListSceneInternal: View {
             }
           }
       }
-    } else if vm.hasUser {
-      Button("Ajouter un objectif calorique_PLC",
-             action: vm.openCreateDailyCalorieGoal)
-      .buttonStyle(.glass)
-      .buttonSizing(.flexible)
-      .controlSize(.large)
-      .listRowInsets(EdgeInsets())
-      .listRowBackground(Color.clear)
-    } else {
-      Text("Erreur : une erreur s'est produite lors de la récupération de l'objectif de calorie quotidien.")
     }
   }
+  
+  private var physicalActivityGoalsSection: some View {
+    Section {
+      ForEach(vm.physicalActivityGoals) { goal in
+        PhysicalActivityGoalCell(goal: goal)
+          .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            Button(role: .destructive,
+                   action: { vm.deletePhysicakActivityGoal(id: goal.id) }) {
+              Label("Supprimer",
+                    systemImage: AppImage.Icon.delete.systemName)
+            }
+          }
+      }
+    } header: {
+      Text("Objectifs d’activité physique_PLC")
+        .font(Styles.sectionHeaderFont)
+    }
+  }
+}
+
+fileprivate enum Styles {
+  
+  static let sectionHeaderFont: Font = .headline
 }
 
 #Preview {

@@ -24,7 +24,7 @@ extension DailyCalorieGoalAPI {
         return localizedMessage(code: code, reason: reason)
         
       case .encoding, .decoding:
-        return "Impossible de traiter les données des activités."
+        return "Impossible de traiter les données de l'objectif de calorie quotidien."
       }
     }
     

@@ -12,8 +12,10 @@ import SwiftUI
 final class GoalListViewModel {
   
   var dailyCalorieGoal: DailyCalorieGoalAPI.DailyCalorieGoalResponse?
+  var physicalActivityGoals: [PhysicalActivityGoalAPI.PhysicalActivityGoalResponse]
   
   var isCreateDailyCalorieGoalPresented: Bool
+  var isCreatePhysicalActivityGoalPresented: Bool
   
   var warningMessage: String?
   
@@ -23,11 +25,14 @@ final class GoalListViewModel {
   
   private let userClient: UserAPI.Client
   private let dailyGoalCalorieClient: DailyCalorieGoalAPI.Client
+  private let physicalActivityGoalClient: PhysicalActivityGoalAPI.Client
   
   init(userStore: UserStore) {
     self.dailyCalorieGoal = nil
+    self.physicalActivityGoals = []
     
     self.isCreateDailyCalorieGoalPresented = false
+    self.isCreatePhysicalActivityGoalPresented = false
     self.warningMessage = nil
     
     self.user = nil
@@ -35,6 +40,7 @@ final class GoalListViewModel {
     
     self.userClient = .init()
     self.dailyGoalCalorieClient = .init()
+    self.physicalActivityGoalClient = .init()
   }
   
   var hasUser: Bool {
@@ -43,6 +49,10 @@ final class GoalListViewModel {
   
   func openCreateDailyCalorieGoal() {
     isCreateDailyCalorieGoalPresented = true
+  }
+  
+  func openCreatePhysicalActivityGoal() {
+    isCreatePhysicalActivityGoalPresented = true
   }
   
   func fetchDailyCalorieGoal() async {
@@ -118,6 +128,36 @@ final class GoalListViewModel {
         dailyCalorieGoal = nil
       } catch {
         warningMessage = "L'objectif de calorie quotiden n'a pas pu être supprimé_PLC"
+      }
+    }
+  }
+  
+  func fetchPhysicalActivityGoals() async {
+    physicalActivityGoals = []
+    
+    guard let token = userStore.token else {
+      return
+    }
+    
+    do {
+      physicalActivityGoals = try await physicalActivityGoalClient.fetchAll(token: token)
+    } catch {
+    }
+  }
+  
+  func deletePhysicakActivityGoal(id: UUID) {
+    Task {
+      guard let token = userStore.token else {
+        return
+      }
+      
+      do {
+        try await physicalActivityGoalClient.delete(id: id,
+                                                    token: token)
+        
+        await fetchPhysicalActivityGoals()
+      } catch {
+        warningMessage = error.localizedDescription
       }
     }
   }

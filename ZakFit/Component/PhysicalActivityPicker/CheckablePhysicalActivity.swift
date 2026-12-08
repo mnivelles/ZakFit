@@ -1,38 +1,14 @@
 //
-//  PhysicalActivityPicker.swift
+//  CheckablePhysicalActivity.swift
 //  ZakFit
 //  
-//  Created by Mathieu Nivelles on 24/11/2026.
+//  Created by Mathieu Nivelles on 07/12/2026.
 //  Copyright © 2026 Mathieu Nivelles. All rights reserved.
 //  
 
 import SwiftUI
 
-struct PhysicalActivityPicker: View {
-  @Binding var selection: PhysicalActivity
-  
-  var body: some View {
-    NavigationStack {
-      List {
-        ForEach(ActivityCategory.allCases) { category in
-          Section(category.name) {
-            ForEach(category.activities) { activity in
-              CheckablePhysicalActivity(activity,
-                                        isOn: selection == activity) {
-                selection = activity
-              }
-            }
-          }
-          .headerProminence(.increased)
-        }
-      }
-      .navigationTitle("Choisir un type d'activité_PLC")
-      .toolbarTitleDisplayMode(.inline)
-    }
-  }
-}
-
-fileprivate struct CheckablePhysicalActivity: View {
+struct CheckablePhysicalActivity: View {
   private let activity: PhysicalActivity
   private let isOn: Bool
   private let action: () -> Void
@@ -68,8 +44,8 @@ fileprivate struct CheckablePhysicalActivity: View {
                         in: Styles.iconContainerShape)
         }
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .contentShape(.rect)
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .contentShape(.rect)
     }
     .buttonStyle(.plain)
   }
@@ -97,7 +73,13 @@ fileprivate enum Styles {
 }
 
 #Preview {
-  @Previewable @State var selection: PhysicalActivity = .cycling
-  
-  PhysicalActivityPicker(selection: $selection)
+  VStack(spacing: 24) {
+    CheckablePhysicalActivity(.cycling,
+                              isOn: true,
+                              action: {})
+    
+    CheckablePhysicalActivity(.boxing,
+                              isOn: false,
+                              action: {})
+  }
 }

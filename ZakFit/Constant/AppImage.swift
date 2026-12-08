@@ -12,6 +12,7 @@ enum AppImage {
   
   enum Icon {
     case delete
+    case add
     case close
     case back
     case pickerIndicator
@@ -36,11 +37,16 @@ enum AppImage {
     case tabMeal
     case tabGoal
     case tabProfile
+    case goalTrainingFrequency
+    case goalBurnedCalories
+    case goalSessionDuration
     
     var systemName: String {
       switch self {
       case .delete:
         "trash"
+      case .add:
+        "plus"
       case .close:
         "xmark"
       case .back:
@@ -89,6 +95,12 @@ enum AppImage {
         "dot.scope"
       case .tabProfile:
         "person.crop.circle"
+      case .goalTrainingFrequency:
+        "calendar"
+      case .goalBurnedCalories:
+        "flame"
+      case .goalSessionDuration:
+        "stopwatch"
       }
     }
     

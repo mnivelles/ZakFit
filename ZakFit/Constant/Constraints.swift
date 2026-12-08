@@ -108,6 +108,62 @@ enum Constraints {
     }
   }
   
+  enum PhysicalActivityGoal {
+    enum TrainingFrequency {
+      enum Value {
+        static let base: UInt32 = 1
+        static let min: UInt32 = 1
+        static let maxDaily: UInt32 = 24
+        static let maxWeekly: UInt32 = 56
+        static let maxMonthly: UInt32 = 128
+        static let rangeDaily = min...maxDaily
+        static let rangeWeekly = min...maxWeekly
+        static let rangeMontly = min...maxMonthly
+        static let step: UInt32.Stride = 1
+      }
+    }
+    
+    enum BurnedCalories {
+      enum Value {
+        static let base: UInt32 = 100
+        static let min: UInt32 = 10
+        static let maxSession: UInt32 = 8_000
+        static let maxDaily: UInt32 = 16_000
+        static let maxWeekly: UInt32 = 72_000
+        static let maxMonthly: UInt32 = 320_000
+        static let rangeSession = min...maxSession
+        static let rangeDaily = min...maxDaily
+        static let rangeWeekly = min...maxWeekly
+        static let rangeMontly = min...maxMonthly
+        static let stepUnder1_000: UInt32.Stride = 10
+        static let stepUnder5_000: UInt32.Stride = 100
+        static let stepUnder10_000: UInt32.Stride = 200
+        static let stepUnder50_000: UInt32.Stride = 500
+        static let stepUnder100_000: UInt32.Stride = 1_000
+        static let stepMax: UInt32.Stride = 2_000
+      }
+    }
+    
+    enum SessionDuration {
+      enum Value {
+        static let base: UInt32 = 5
+        static let min: UInt32 = 1
+        static let maxDaily: UInt32 = 1_440
+        static let maxWeekly: UInt32 = 7_200
+        static let maxMonthly: UInt32 = 36_000
+        static let rangeDaily = min...maxDaily
+        static let rangeWeekly = min...maxWeekly
+        static let rangeMontly = min...maxMonthly
+        static let stepUnder300: UInt32.Stride = 1
+        static let stepUnder600: UInt32.Stride = 5
+        static let stepUnder1_200: UInt32.Stride = 10
+        static let stepUnder3_000: UInt32.Stride = 20
+        static let stepUnder6_000: UInt32.Stride = 30
+        static let stepMax: UInt32.Stride = 60
+      }
+    }
+  }
+  
   static func isEmail(_ email: String) -> Bool {
     let regex = #/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/#
     
