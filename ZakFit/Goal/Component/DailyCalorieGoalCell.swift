@@ -49,7 +49,7 @@ struct DailyCalorieGoalCell: View {
                   total: Double(target),
                   foregroundColor: Styles.accentColor)
       
-      Text("\(current.formatted()) / \(target.formatted()) kcal")
+      Text("\(current.formatted()) / \(target.formatted()) kcal_PLC")
         .font(Styles.progressFont)
     }
   }

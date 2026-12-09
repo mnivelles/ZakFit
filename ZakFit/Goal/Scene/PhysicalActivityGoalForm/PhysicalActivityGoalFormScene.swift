@@ -74,7 +74,7 @@ struct PhysicalActivityGoalFormSceneInternal: View {
   
   private var categorySection: some View {
     Section {
-      Picker("Type",
+      Picker("Type_PLC",
              selection: $vm.category) {
         ForEach(PhysicalActivityGoal.Category.allCases) {
           Text($0.name)

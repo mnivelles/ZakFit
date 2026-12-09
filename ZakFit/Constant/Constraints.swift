@@ -164,6 +164,18 @@ enum Constraints {
     }
   }
   
+  enum MacronutrientGoal {
+    enum MassInGrams {
+      static let base: UInt16 = 10
+      static let min: UInt16 = 1
+      static let max: UInt16 = 5_000
+      static let range = min...max
+      static let stepUnder500: UInt16.Stride = 1
+      static let stepUnder1_000: UInt16.Stride = 5
+      static let stepMax: UInt32.Stride = 10
+    }
+  }
+  
   static func isEmail(_ email: String) -> Bool {
     let regex = #/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/#
     

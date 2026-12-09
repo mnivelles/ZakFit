@@ -12,9 +12,11 @@ import SwiftUI
 final class GoalListViewModel {
   
   var dailyCalorieGoal: DailyCalorieGoalAPI.DailyCalorieGoalResponse?
+  var dailyMacronutrientGoals: [DailyMacronutrientGoalAPI.DailyMacronutrientGoalResponse]
   var physicalActivityGoals: [PhysicalActivityGoalAPI.PhysicalActivityGoalResponse]
   
   var isCreateDailyCalorieGoalPresented: Bool
+  var isCreateDailyMacronutrientGoalPresented: Bool
   var isCreatePhysicalActivityGoalPresented: Bool
   
   var warningMessage: String?
@@ -24,14 +26,17 @@ final class GoalListViewModel {
   private let userStore: UserStore
   
   private let userClient: UserAPI.Client
-  private let dailyGoalCalorieClient: DailyCalorieGoalAPI.Client
+  private let dailyCalorieGoalClient: DailyCalorieGoalAPI.Client
+  private let dailyMacronutrientGoalClient: DailyMacronutrientGoalAPI.Client
   private let physicalActivityGoalClient: PhysicalActivityGoalAPI.Client
   
   init(userStore: UserStore) {
     self.dailyCalorieGoal = nil
+    self.dailyMacronutrientGoals = []
     self.physicalActivityGoals = []
     
     self.isCreateDailyCalorieGoalPresented = false
+    self.isCreateDailyMacronutrientGoalPresented = false
     self.isCreatePhysicalActivityGoalPresented = false
     self.warningMessage = nil
     
@@ -39,7 +44,8 @@ final class GoalListViewModel {
     self.userStore = userStore
     
     self.userClient = .init()
-    self.dailyGoalCalorieClient = .init()
+    self.dailyCalorieGoalClient = .init()
+    self.dailyMacronutrientGoalClient = .init()
     self.physicalActivityGoalClient = .init()
   }
   
@@ -49,6 +55,10 @@ final class GoalListViewModel {
   
   func openCreateDailyCalorieGoal() {
     isCreateDailyCalorieGoalPresented = true
+  }
+  
+  func openCreateDailyMacronutrientGoal() {
+    isCreateDailyMacronutrientGoalPresented = true
   }
   
   func openCreatePhysicalActivityGoal() {
@@ -63,7 +73,7 @@ final class GoalListViewModel {
     }
     
     do {
-      dailyCalorieGoal = try await dailyGoalCalorieClient.fetchGoal(token: token)
+      dailyCalorieGoal = try await dailyCalorieGoalClient.fetchGoal(token: token)
     } catch {
     }
   }
@@ -136,10 +146,40 @@ final class GoalListViewModel {
       }
       
       do {
-        try await dailyGoalCalorieClient.delete(token: token)
+        try await dailyCalorieGoalClient.delete(token: token)
         dailyCalorieGoal = nil
       } catch {
         warningMessage = "L'objectif de calorie quotiden n'a pas pu être supprimé_PLC"
+      }
+    }
+  }
+  
+  func fetchDailyMacronutrientGoals() async {
+    dailyMacronutrientGoals = []
+    
+    guard let token = userStore.token else {
+      return
+    }
+    
+    do {
+      dailyMacronutrientGoals = try await dailyMacronutrientGoalClient.fetchAll(token: token)
+    } catch {
+    }
+  }
+  
+  func deleteDailyMacronutrientGoal(category: DailyMacronutrientGoal.Category) {
+    Task {
+      guard let token = userStore.token else {
+        return
+      }
+      
+      do {
+        try await dailyMacronutrientGoalClient.delete(category: category,
+                                                      token: token)
+        
+        await fetchDailyMacronutrientGoals()
+      } catch {
+        warningMessage = error.localizedDescription
       }
     }
   }
@@ -157,7 +197,7 @@ final class GoalListViewModel {
     }
   }
   
-  func deletePhysicakActivityGoal(id: UUID) {
+  func deletePhysicalActivityGoal(id: UUID) {
     Task {
       guard let token = userStore.token else {
         return

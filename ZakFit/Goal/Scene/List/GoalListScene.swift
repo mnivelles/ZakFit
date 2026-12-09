@@ -29,7 +29,11 @@ fileprivate struct GoalListSceneInternal: View {
       List {
         dailyCalorieGoalSection
         
-        physicalActivityGoalsSection
+        dailyMacronutrientGoalsSection
+        
+        if vm.physicalActivityGoals.isNotEmpty {
+          physicalActivityGoalsSection
+        }
       }
       .navigationTitle("Objectifs_PLC")
       .toolbar {
@@ -42,6 +46,7 @@ fileprivate struct GoalListSceneInternal: View {
       await vm.fetchUser()
       await vm.fetchDailyCalorieGoal()
       await vm.fetchPhysicalActivityGoals()
+      await vm.fetchDailyMacronutrientGoals()
     }
     .fullScreenCover(isPresented: $vm.isCreatePhysicalActivityGoalPresented, onDismiss: {
       Task {
@@ -49,6 +54,13 @@ fileprivate struct GoalListSceneInternal: View {
       }
     }) {
       PhysicalActivityGoalFormScene()
+    }
+    .fullScreenCover(isPresented: $vm.isCreateDailyMacronutrientGoalPresented, onDismiss: {
+      Task {
+        await vm.fetchDailyMacronutrientGoals()
+      }
+    }) {
+      DailyMacronutrientGoalFormScene()
     }
     .fullScreenCover(isPresented: $vm.isCreateDailyCalorieGoalPresented, onDismiss: {
       Task {
@@ -75,6 +87,9 @@ fileprivate struct GoalListSceneInternal: View {
       Button("Ajouter un objectif calorique_PLC",
              action: vm.openCreateDailyCalorieGoal)
       
+      Button("Ajouter un objectif de macronutriment_PLC",
+             action: vm.openCreateDailyMacronutrientGoal)
+      
       Button("Ajouter un objectif d’activité physique_PLC",
              action: vm.openCreatePhysicalActivityGoal)
     }
@@ -99,13 +114,28 @@ fileprivate struct GoalListSceneInternal: View {
     }
   }
   
+  private var dailyMacronutrientGoalsSection: some View {
+    Section {
+      ForEach(vm.dailyMacronutrientGoals) { goal in
+        DailyMacronutrientGoalCell(goal: goal)
+          .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            Button(role: .destructive,
+                   action: { vm.deleteDailyMacronutrientGoal(category: goal.category) }) {
+              Label("Supprimer",
+                    systemImage: AppImage.Icon.delete.systemName)
+            }
+          }
+      }
+    }
+  }
+  
   private var physicalActivityGoalsSection: some View {
     Section {
       ForEach(vm.physicalActivityGoals) { goal in
         PhysicalActivityGoalCell(goal: goal)
           .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive,
-                   action: { vm.deletePhysicakActivityGoal(id: goal.id) }) {
+                   action: { vm.deletePhysicalActivityGoal(id: goal.id) }) {
               Label("Supprimer",
                     systemImage: AppImage.Icon.delete.systemName)
             }
@@ -115,6 +145,7 @@ fileprivate struct GoalListSceneInternal: View {
       Text("Objectifs d’activité physique_PLC")
         .font(Styles.sectionHeaderFont)
     }
+    .headerProminence(.increased)
   }
 }
 
