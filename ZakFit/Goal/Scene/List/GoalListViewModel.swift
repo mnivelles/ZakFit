@@ -117,6 +117,18 @@ final class GoalListViewModel {
     }
   }
   
+  func getCurrentKilocalories() -> UInt16 {
+    guard let user else {
+      return 0
+    }
+    
+    guard let dailyCalorieGoal else {
+      return 0
+    }
+    
+    return dailyCalorieGoal.currentValue ?? 0
+  }
+  
   func deleteDailyCalorieGoal() {
     Task {
       guard let token = userStore.token else {

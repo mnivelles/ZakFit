@@ -85,7 +85,8 @@ fileprivate struct GoalListSceneInternal: View {
     if vm.hasUser,
        let kilocalories = vm.getDailyGoalKilocalories() {
       Section {
-        DailyCalorieGoalCell(kilocalories: kilocalories)
+        DailyCalorieGoalCell(current: vm.getCurrentKilocalories(),
+                             target: kilocalories)
           .onTapGesture(perform: vm.openCreateDailyCalorieGoal)
           .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive,

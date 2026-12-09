@@ -9,39 +9,55 @@
 import SwiftUI
 
 struct DailyCalorieGoalCell: View {
-  let kilocalories: UInt16
+  let current: UInt16
+  let target: UInt16
   
   var body: some View {
-    HStack(alignment: .center,
-           spacing: .zero) {
-      VStack(alignment: .leading,
-             spacing: Styles.cellVerticalSpacing) {
-        Text("Objectif calorique_PLC")
-          .font(Styles.cellTitleFont)
-          .foregroundStyle(Styles.cellTitleColor)
+    VStack(alignment: .leading,
+           spacing: 8) {
+      
+      HStack(alignment: .center,
+             spacing: .zero) {
+        VStack(alignment: .leading,
+               spacing: Styles.cellVerticalSpacing) {
+          Text("Objectif calorique_PLC")
+            .font(Styles.cellTitleFont)
+            .foregroundStyle(Styles.cellTitleColor)
+          
+          Text("Aujourd'hui_PLC")
+            .font(Styles.cellSubtitleFont)
+            .foregroundStyle(Styles.cellSubtitleColor)
+        }
         
-        Text("Par jour_PLC")
-          .font(Styles.cellSubtitleFont)
-          .foregroundStyle(Styles.cellSubtitleColor)
+        Spacer(minLength: Styles.cellHorizontalSpacing)
+        
+        HStack(alignment: .lastTextBaseline,
+               spacing: Styles.caloriesUnitSpacing) {
+          Text(target.formatted())
+            .font(Styles.caloriesFont)
+            .foregroundStyle(Styles.caloriesColor)
+            .fixedSize(horizontal: true, vertical: false)
+          
+          Text("kcal_PLC")
+            .font(Styles.caloriesUnitFont)
+            .foregroundStyle(Styles.caloriesUnitColor)
+            .fixedSize(horizontal: true, vertical: false)
+        }
       }
       
-      Spacer(minLength: Styles.cellHorizontalSpacing)
+      ProgressBar(current: Double(current),
+                  total: Double(target),
+                  foregroundColor: Styles.accentColor)
       
-      HStack(alignment: .lastTextBaseline,
-             spacing: Styles.caloriesUnitSpacing) {
-        Text("\(kilocalories)")
-          .font(Styles.caloriesFont)
-          .foregroundStyle(Styles.caloriesColor)
-        
-        Text("kcal_PLC")
-          .font(Styles.caloriesUnitFont)
-          .foregroundStyle(Styles.caloriesUnitColor)
-      }
+      Text("\(current.formatted()) / \(target.formatted()) kcal")
+        .font(Styles.progressFont)
     }
   }
 }
 
 fileprivate enum Styles {
+  
+  static let accentColor = AppColor.calories
   
   static let cellHorizontalSpacing = AppToken.Primitive.spacing2
   static let cellVerticalSpacing = AppToken.Primitive.spacing1
@@ -63,9 +79,12 @@ fileprivate enum Styles {
                                               design: .rounded,
                                               weight: .semibold)
   static let caloriesUnitColor: Color = .secondary
+  
+  static let progressFont: Font = .system(.subheadline,
+                                          weight: .regular)
 }
 
 #Preview {
-  DailyCalorieGoalCell(kilocalories: 2050)
+  DailyCalorieGoalCell(current: 1800, target: 2050)
     .padding()
 }

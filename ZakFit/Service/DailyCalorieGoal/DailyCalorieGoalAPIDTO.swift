@@ -20,5 +20,6 @@ extension DailyCalorieGoalAPI {
     let category: DailyCalorieGoal.Category
     let physicalActivityLevel: PhysicalActivityLevel?
     let customEnergyInKilocalories: UInt16?
+    let currentValue: UInt16?
   }
 }
