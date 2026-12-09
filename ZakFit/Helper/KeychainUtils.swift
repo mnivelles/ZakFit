@@ -10,17 +10,32 @@ import Foundation
 
 enum KeychainUtils {
   static func save(_ value: String, for key: String, in account: String) throws {
-    let query: [String: AnyObject] = [
+    guard let data = value.data(using: .utf8) else {
+      throw KeychainUtilsError.parsing
+    }
+    
+    let query: [String: Any] = [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: key as AnyObject,
-      kSecAttrAccount as String: account as AnyObject,
-      kSecValueData as String: value.data(using: .utf8)! as AnyObject,
+      kSecAttrService as String: key,
+      kSecAttrAccount as String: account
     ]
     
-    // Add a the new item to the keychain.
-    let status = SecItemAdd(query as CFDictionary, nil)
+    let attributes: [String: Any] = [
+      kSecValueData as String: data,
+      kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock
+    ]
     
-    guard status == noErr else {
+    // 1. Tente de mettre à jour l'item existant
+    var status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
+    
+    // 2. S'il n'existe pas, on le crée
+    if status == errSecItemNotFound {
+      var newItem = query
+      newItem.merge(attributes) { $1 }
+      status = SecItemAdd(newItem as CFDictionary, nil)
+    }
+    
+    guard status == errSecSuccess else {
       throw KeychainUtilsError.unexpectedStatus
     }
   }
