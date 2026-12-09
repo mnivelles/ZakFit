@@ -22,5 +22,7 @@ extension PhysicalActivityGoalAPI {
     let physicalActivities: Set<PhysicalActivity>
     let period: PhysicalActivityGoal.Period
     let targetValue: UInt32
+    let currentValue: UInt32
+    let progress: Double
   }
 }

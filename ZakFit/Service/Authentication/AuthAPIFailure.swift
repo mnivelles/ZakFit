@@ -18,13 +18,13 @@ extension AuthAPI {
     var errorDescription: String? {
       switch self {
       case .invalidResponse:
-        return "La communication avec le serveur d'authentification a échoué."
+        return "La communication avec le serveur d'authentification a échoué._PLC"
         
       case .badStatus(let code, let reason):
         return localizedMessage(code: code, reason: reason)
         
       case .encoding, .decoding:
-        return "Impossible de traiter les informations de connexion."
+        return "Impossible de traiter les informations de connexion._PLC"
       }
     }
     
@@ -38,10 +38,12 @@ extension AuthAPI {
       }
       
       switch reason {
+      case "User not authenticated.":
+        return "Tu n'es pas connecté_PLC"
       case "Invalid credentials":
-        return "Identifiants non valides"
+        return "Identifiants non valides_PLC"
       default:
-        return "Une erreur inconnue est survenue"
+        return "Une erreur inconnue est survenue_PLC"
       }
     }
   }

@@ -1,10 +1,10 @@
 //
 //  PhysicalActivityGoalCell.swift
 //  ZakFit
-//  
+//
 //  Created by Mathieu Nivelles on 08/12/2026.
 //  Copyright © 2026 Mathieu Nivelles. All rights reserved.
-//  
+//
 
 import SwiftUI
 
@@ -24,7 +24,7 @@ struct PhysicalActivityGoalCell: View {
         Text(subtitleString)
           .font(Styles.subtitleFont)
         
-        ProgressBar(value: 0.72,
+        ProgressBar(value: goal.progress,
                     foregroundColor: categoryColor)
         
         Text(progressString)
@@ -148,20 +148,23 @@ struct PhysicalActivityGoalCell: View {
   }
   
   private func getTrainingFrequencyProgress() -> String {
+    let current = goal.currentValue.formatted()
+    let total = goal.targetValue.formatted()
+    
     switch goal.period {
     case .daily:
-      "X / \(goal.targetValue.formatted()) aujourd'hui_PLC"
+      return "\(current) / \(total) aujourd'hui_PLC"
     case .weekly:
-      "X / \(goal.targetValue.formatted()) cette semaine_PLC"
+      return "\(current) / \(total) cette semaine_PLC"
     case .monthly:
-      "X / \(goal.targetValue.formatted()) ce mois-ci_PLC"
+      return "\(current) / \(total) ce mois-ci_PLC"
     default:
-      "N/A_PLC"
+      return "N/A_PLC"
     }
   }
   
   private func getBurnedCaloriesProgress() -> String {
-    let current = 77.formatted()
+    let current = goal.currentValue.formatted()
     let total = goal.targetValue.formatted()
     
     switch goal.period {
@@ -177,7 +180,7 @@ struct PhysicalActivityGoalCell: View {
   }
   
   private func getSessionDurationProgress() -> String {
-    let current = 77.formatted()
+    let current = goal.currentValue.formatted()
     let total = goal.targetValue.formatted()
     
     switch goal.period {
@@ -216,18 +219,32 @@ fileprivate enum Styles {
                                          category: .trainingFrequency,
                                          physicalActivities: [.cycling, .running, .swimming],
                                          period: .weekly,
-                                         targetValue: 3))
+                                         targetValue: 3,
+                                         currentValue: 2,
+                                         progress: 0.66))
     
     PhysicalActivityGoalCell(goal: .init(id: UUID(),
                                          category: .burnedCalories,
                                          physicalActivities: [],
                                          period: .monthly,
-                                         targetValue: 10_000))
+                                         targetValue: 10_000,
+                                         currentValue: 10_500,
+                                         progress: 1))
+    
+    PhysicalActivityGoalCell(goal: .init(id: UUID(),
+                                         category: .burnedCalories,
+                                         physicalActivities: [.boxing, .climbing, .crossTraining],
+                                         period: .session,
+                                         targetValue: 1000,
+                                         currentValue: 320,
+                                         progress: 0.32))
     
     PhysicalActivityGoalCell(goal: .init(id: UUID(),
                                          category: .sessionDuration,
                                          physicalActivities: [.cycling, .running, .swimming],
                                          period: .daily,
-                                         targetValue: 30))
+                                         targetValue: 30,
+                                         currentValue: 28,
+                                         progress: 0.88))
   }
 }

@@ -9,10 +9,10 @@
 
 enum PhysicalActivityLevel: String, Codable, Identifiable, CaseIterable {
   case sedentary
-  case lightlyActive
-  case moderatelyActive
-  case veryActive
-  case extraActive
+  case lightlyActive = "lightly_active"
+  case moderatelyActive = "moderately_active"
+  case veryActive = "very_active"
+  case extraActive = "extra_active"
   
   var id: String {
     rawValue

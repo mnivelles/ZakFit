@@ -18,13 +18,13 @@ extension UserAPI {
     var errorDescription: String? {
       switch self {
       case .invalidResponse:
-        return "La communication avec le serveur a échoué."
+        return "La communication avec le serveur a échoué._PLC"
         
       case .badStatus(let code, let reason):
         return localizedMessage(code: code, reason: reason)
         
       case .encoding, .decoding:
-        return "Impossible de traiter les informations de l'utilisateur."
+        return "Impossible de traiter les informations de l'utilisateur._PLC"
       }
     }
     
@@ -32,14 +32,16 @@ extension UserAPI {
       if reason == "Incorrect email or password" {
         return "Le courriel ou le mot de passe est incorrect_PLC"
       } else if reason == "Password is not valid" {
-        return "Le mot de passe est invalide"
+        return "Le mot de passe est invalide_PLC"
+      } else if reason == "User not authenticated." {
+        return "Tu n'es pas connecté_PLC"
       }
       
       if code == 400 {
         return "Les informations saisies sont invalides. \(reason)_PLC"
       }
       
-      return "Une erreur inconnue est survenue"
+      return "Une erreur inconnue est survenue_PLC"
     }
   }
 }

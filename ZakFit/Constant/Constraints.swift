@@ -52,7 +52,7 @@ enum Constraints {
     
     enum DurationInMinutes {
       static let min: UInt16 = 1
-      static let max: UInt16 = 720 // 12 h
+      static let max: UInt16 = 1440 // 24 h
       static let range = min...max
     }
     
@@ -101,7 +101,7 @@ enum Constraints {
   
   enum CalorieGoal {
     enum EnergyInKilocalories {
-      static let min: UInt16 = 500
+      static let min: UInt16 = 100
       static let max: UInt16 = 8_000
       static let range = min...max
       static let step: UInt16.Stride = 10
