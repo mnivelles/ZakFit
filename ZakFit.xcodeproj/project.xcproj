@@ -5,10 +5,7 @@
     "Release",
   ],
   "localizations": {
-    "development": "en",
-    "supported": [
-      "Base",
-    ],
+    "development": "fr",
   },
   "packages": [
     {

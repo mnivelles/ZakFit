@@ -78,7 +78,7 @@ final class DailyCalorieGoalFormViewModel {
         massKg: Double(user.massInKilograms),
         heightCm: Double(user.heightInCentimeters),
         activityLevel: activityLevel
-      ).rounded(.up)
+      ).rounded()
       
       guard result < Double(UInt16.max) else {
         return 0

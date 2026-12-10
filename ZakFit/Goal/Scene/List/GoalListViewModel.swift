@@ -113,7 +113,7 @@ final class GoalListViewModel {
         age: user.age,
         massKg: Double(user.massInKilograms),
         heightCm: Double(user.heightInCentimeters),
-        activityLevel: activityLevel).rounded(.up) else {
+        activityLevel: activityLevel).rounded() else {
         return nil
       }
       

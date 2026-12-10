@@ -50,7 +50,7 @@ final class MealFormViewModel {
           let kcalDouble = NutritionUtils.getKilocalories(quantityInGrams: Double(ciqual.quantityInGrams),
                                                          kcalPer100g: kcalPer100g)
           
-          let rounded = kcalDouble.rounded(.up)
+          let rounded = kcalDouble.rounded()
           if rounded < Double(UInt16.max) {
             kcal = UInt16(rounded)
           }
