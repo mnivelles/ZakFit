@@ -81,7 +81,7 @@ struct UpdateProfileSceneInternal: View {
           }
         }
       }
-      .navigationTitle("Mise à jour du profil_PLC")
+      .navigationTitle("Mise à jour du profil")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -109,7 +109,7 @@ struct UpdateProfileSceneInternal: View {
   
   private var firstNameSection: some View {
     Section {
-      TextField("Prénom_PLC",
+      TextField("Prénom",
                 text: $vm.firstName)
       .focused($focusedField, equals: .firstName)
       .autocorrectionDisabled(true)
@@ -117,7 +117,7 @@ struct UpdateProfileSceneInternal: View {
       .textContentType(.name)
       .submitLabel(.next)
     } header: {
-      Text("Prénom_PLC")
+      Text("Prénom")
         .font(Styles.sectionHeaderFont)
     } footer: {
       if vm.firstNameErrorMessages.isNotEmpty {
@@ -129,7 +129,7 @@ struct UpdateProfileSceneInternal: View {
   
   private var lastNameSection: some View {
     Section {
-      TextField("Nom_PLC",
+      TextField("Nom",
                 text: $vm.lastName)
       .focused($focusedField, equals: .lastName)
       .autocorrectionDisabled(true)
@@ -137,7 +137,7 @@ struct UpdateProfileSceneInternal: View {
       .textContentType(.familyName)
       .submitLabel(.next)
     } header: {
-      Text("Nom_PLC")
+      Text("Nom")
         .font(Styles.sectionHeaderFont)
     } footer: {
       if vm.lastNameErrorMessages.isNotEmpty {
@@ -149,7 +149,7 @@ struct UpdateProfileSceneInternal: View {
   
   private var genderSection: some View {
     Section {
-      Picker("Genre_PLC",
+      Picker("Genre",
              selection: $vm.personGender) {
         ForEach(PersonGender.allCases) { current in
           Text(current.name)
@@ -161,7 +161,7 @@ struct UpdateProfileSceneInternal: View {
   
   private var birthYearSection: some View {
     Section {
-      Picker("Année de naissance_PLC",
+      Picker("Année de naissance",
              selection: $vm.birthYear) {
         ForEach(Constraints.User.BirthYear.range, id: \.self) { current in
           Text("\(current)")
@@ -173,7 +173,7 @@ struct UpdateProfileSceneInternal: View {
   
   private var massHeightSection: some View {
     Section {
-      Picker("Masse_PLC",
+      Picker("Masse",
              selection: $vm.massInKilograms) {
         ForEach(Constraints.User.MassInKilograms.range, id: \.self) { current in
           let measurement = Measurement(value: Double(current), unit: UnitMass.kilograms)
@@ -182,7 +182,7 @@ struct UpdateProfileSceneInternal: View {
         }
       }
       
-      Picker("Taille_PLC",
+      Picker("Taille",
              selection: $vm.heightInCentimeters) {
         ForEach(Constraints.User.HeightInCentimeters.range, id: \.self) { current in
           let measurement = Measurement(value: Double(current), unit: UnitLength.centimeters)
@@ -195,7 +195,7 @@ struct UpdateProfileSceneInternal: View {
   
   private var healthGoalSection: some View {
     Section {
-      Picker("Objectif de santé_PLC",
+      Picker("Objectif de santé",
              selection: $vm.healthGoal) {
         ForEach(HealthGoal.allCases) { current in
           Text(current.name)

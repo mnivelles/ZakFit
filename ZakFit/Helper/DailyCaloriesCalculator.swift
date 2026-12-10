@@ -18,11 +18,11 @@ enum DailyCaloriesCalculator {
     var errorDescription: String? {
       switch self {
       case .invalidAge:
-        return "L'âge doit être compris entre 1 et 120._PLC"
+        return "L'âge doit être compris entre 1 et 120."
       case .invalidMass:
-        return "La masse doit être supérieure à 0 kg._PLC"
+        return "La masse doit être supérieure à 0 kg."
       case .invalidHeight:
-        return "La taille doit être supérieure à 0 cm._PLC"
+        return "La taille doit être supérieure à 0 cm."
       }
     }
   }

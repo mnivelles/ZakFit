@@ -56,7 +56,7 @@ final class UpdatePasswordViewModel {
     }
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté._PLC"
+      warningMessage = "Tu n'es pas connecté."
       return
     }
     
@@ -87,7 +87,7 @@ final class UpdatePasswordViewModel {
     var messages: [String] = []
     
     if !isCurrentPasswordValid {
-      messages.append("Le mot de passe est requis_PLC")
+      messages.append("Le mot de passe est requis")
     }
     
     return messages

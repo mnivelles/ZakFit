@@ -19,9 +19,9 @@ extension Meal {
     var name: String {
       switch self {
       case .gram:
-        "g_PLC"
+        "g"
       case .unit:
-        "unité_PLC"
+        "unité"
       }
     }
   }

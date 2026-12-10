@@ -18,19 +18,19 @@ extension CiqualFoodAPI {
     var errorDescription: String? {
       switch self {
       case .invalidResponse:
-        return "La communication avec le serveur a échoué._PLC"
+        return "La communication avec le serveur a échoué."
         
       case .badStatus(_, let reason):
         if reason == "The search term must be at least 2 characters long, excluding spaces" {
-          return "Le terme recherché doit comporter au moins 2 caractères, espaces non compris._PLC"
+          return "Le terme recherché doit comporter au moins 2 caractères, espaces non compris."
         } else if reason == "User not authenticated." {
-          return "Tu n'es pas connecté_PLC"
+          return "Tu n'es pas connecté"
         } else {
-          return "Une erreur inconnue est survenue._PLC"
+          return "Une erreur inconnue est survenue."
         }
         
       case .encoding, .decoding:
-        return "Impossible de traiter les données des aliments._PLC"
+        return "Impossible de traiter les données des aliments."
       }
     }
   }

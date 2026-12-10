@@ -19,9 +19,9 @@ extension DailyCalorieGoal {
     var name: String {
       switch self {
       case .automatic:
-        "Automatique_PLC"
+        "Automatique"
       case .custom:
-        "Personnalisé_PLC"
+        "Personnalisé"
       }
     }
   }

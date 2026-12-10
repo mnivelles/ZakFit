@@ -20,11 +20,11 @@ extension PhysicalActivityGoal {
     var name: String {
       switch self {
       case .trainingFrequency:
-        "Fréquence d'entraînement_PLC"
+        "Fréquence d'entraînement"
       case .burnedCalories:
-        "Calories brûlées_PLC"
+        "Calories brûlées"
       case .sessionDuration:
-        "Durée des séances_PLC"
+        "Durée des séances"
       }
     }
   }

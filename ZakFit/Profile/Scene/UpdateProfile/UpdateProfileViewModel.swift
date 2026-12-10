@@ -71,7 +71,7 @@ final class UpdateProfileViewModel {
     }
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté._PLC"
+      warningMessage = "Tu n'es pas connecté."
       return
     }
     
@@ -111,13 +111,13 @@ final class UpdateProfileViewModel {
     let trimmed = firstName.trimmed
     
     if trimmed.isEmpty {
-      return ["Le prénom est requis_PLC"]
+      return ["Le prénom est requis"]
     }
     
     if !Constraints.User.FirstName.length.contains(trimmed.count) {
       let min = Constraints.User.FirstName.length.lowerBound
       let max = Constraints.User.FirstName.length.upperBound
-      return ["Le prénom doit faire entre \(min) et \(max) caractères_PLC"]
+      return ["Le prénom doit faire entre \(min) et \(max) caractères"]
     }
     
     return []
@@ -127,13 +127,13 @@ final class UpdateProfileViewModel {
     let trimmed = lastName.trimmed
     
     if trimmed.isEmpty {
-      return ["Le nom est requis_PLC"]
+      return ["Le nom est requis"]
     }
     
     if !Constraints.User.LastName.length.contains(trimmed.count) {
       let min = Constraints.User.LastName.length.lowerBound
       let max = Constraints.User.LastName.length.upperBound
-      return ["Le nom doit faire entre \(min) et \(max) caractères_PLC"]
+      return ["Le nom doit faire entre \(min) et \(max) caractères"]
     }
     
     return []

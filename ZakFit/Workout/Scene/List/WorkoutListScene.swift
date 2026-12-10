@@ -34,7 +34,7 @@ fileprivate struct WorkoutListSceneInternal: View {
             }
           }
       }
-      .navigationTitle("Activités_PLC")
+      .navigationTitle("Activités")
       .toolbar {
         if vm.isLoggedIn {
           ToolbarItem(placement: .topBarLeading) {
@@ -96,7 +96,7 @@ fileprivate struct WorkoutListSceneInternal: View {
   }
   
   private var emptyView: some View {
-    ContentUnavailableView("Aucune activité_PLC",
+    ContentUnavailableView("Aucune activité",
                            systemImage: AppImage.Icon.tabWorkout.systemName)
   }
 }
@@ -126,7 +126,7 @@ extension WorkoutListScene {
     }
     
     var name: String {
-      rawValue.capitalized.split(separator: "_").joined(separator: " ") + "_PLC"
+      rawValue.capitalized.split(separator: "_").joined(separator: " ") + ""
     }
   }
 }

@@ -58,7 +58,7 @@ fileprivate struct LogInSceneInternal: View {
     }
     .scrollBounceBehavior(.basedOnSize)
     .navigationBarBackButtonHidden()
-    .navigationTitle("Connexion_PLC")
+    .navigationTitle("Connexion")
     .toolbarTitleDisplayMode(.inline)
     .toolbar {
       ToolbarItem(placement: .cancellationAction) {
@@ -105,7 +105,7 @@ fileprivate struct LogInSceneInternal: View {
   
   private var emailSection: some View {
     Section {
-      TextField("Courriel_PLC",
+      TextField("Courriel",
                 text: $vm.email)
       .focused($focusedField, equals: .email)
       .autocorrectionDisabled(true)
@@ -122,7 +122,7 @@ fileprivate struct LogInSceneInternal: View {
   
   private var passwordSection: some View {
     Section {
-      SecureField("Mot de passe_PLC",
+      SecureField("Mot de passe",
                   text: $vm.password)
       .focused($focusedField, equals: .password)
       .autocorrectionDisabled(true)
@@ -138,7 +138,7 @@ fileprivate struct LogInSceneInternal: View {
   
   private var footerView: some View {
     VStack(spacing: Styles.actionsVerticalSpacing) {
-      Button("Se connecter_PLC") {
+      Button("Se connecter") {
         hideKeyboard()
         vm.actionButtonPerform()
       }
@@ -147,8 +147,8 @@ fileprivate struct LogInSceneInternal: View {
       .controlSize(.large)
       .disabled(vm.isActionButtonDisabled)
       
-      AuthMessageWithAction(message: "Tu n’as pas de compte ?_PLC",
-                            actionMessage: "Créer un compte_PLC",
+      AuthMessageWithAction(message: "Tu n’as pas de compte ?",
+                            actionMessage: "Créer un compte",
                             action: vm.openSignUp)
     }
     .padding(.horizontal)

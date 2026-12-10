@@ -18,28 +18,28 @@ extension PhysicalActivityGoalAPI {
     var errorDescription: String? {
       switch self {
       case .invalidResponse:
-        return "La communication avec le serveur a échoué._PLC"
+        return "La communication avec le serveur a échoué."
         
       case .badStatus(let code, let reason):
         return localizedMessage(code: code, reason: reason)
         
       case .encoding, .decoding:
-        return "Impossible de traiter les données des objectifs._PLC"
+        return "Impossible de traiter les données des objectifs."
       }
     }
     
     private func localizedMessage(code: Int, reason: String) -> String {
       if code == 400 {
         if reason.contains("targetValue") {
-          return "Le valeur chosie est incorrecte_PLC"
+          return "Le valeur chosie est incorrecte"
         }
       } else if reason == "User not authenticated." {
-        return "Tu n'es pas connecté_PLC"
+        return "Tu n'es pas connecté"
       } else if reason == "Physical activity goal not found" {
-        return "L'objectif d'activité physique est introuvable_PLC"
+        return "L'objectif d'activité physique est introuvable"
       }
       
-      return "Une erreur inconnue est survenue_PLC"
+      return "Une erreur inconnue est survenue"
     }
   }
 }

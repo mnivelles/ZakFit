@@ -57,7 +57,7 @@ final class UpdateEmailViewModel {
     }
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté._PLC"
+      warningMessage = "Tu n'es pas connecté."
       return
     }
     
@@ -88,12 +88,12 @@ final class UpdateEmailViewModel {
     var messages: [String] = []
     
     if newEmail.isEmpty {
-      messages.append("Le courriel est requis_PLC")
+      messages.append("Le courriel est requis")
       return messages
     }
     
     if !Constraints.isEmail(newEmail) {
-      messages.append("Le courriel n'est pas valide_PLC")
+      messages.append("Le courriel n'est pas valide")
     }
     
     return messages
@@ -103,7 +103,7 @@ final class UpdateEmailViewModel {
     var messages: [String] = []
     
     if !isCurrentPasswordValid {
-      messages.append("Le mot de passe est requis_PLC")
+      messages.append("Le mot de passe est requis")
     }
     
     return messages

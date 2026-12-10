@@ -96,7 +96,7 @@ fileprivate struct SignUpSceneInternal: View {
                       action: vm.topActionButtonPerform)
       .disabled(vm.isTopActionButtonDisabled)
       
-      StepProgress(title: "Création de compte_PLC",
+      StepProgress(title: "Création de compte",
                    current: hasAppeared ? vm.currentStep : 0,
                    total: vm.totalStep)
     }
@@ -128,8 +128,8 @@ fileprivate struct SignUpSceneInternal: View {
       .controlSize(.large)
       .disabled(vm.isActionButtonDisabled)
       
-      AuthMessageWithAction(message: "As-tu déjà un compte ?_PLC",
-                            actionMessage: "Se connecter_PLC",
+      AuthMessageWithAction(message: "As-tu déjà un compte ?",
+                            actionMessage: "Se connecter",
                             action: vm.openLogIn)
     }
     .padding(.top, Styles.actionsTopPadding)

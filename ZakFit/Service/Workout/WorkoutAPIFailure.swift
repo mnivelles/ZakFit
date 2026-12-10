@@ -18,17 +18,17 @@ extension WorkoutAPI {
     var errorDescription: String? {
       switch self {
       case .invalidResponse:
-        return "La communication avec le serveur a échoué._PLC"
+        return "La communication avec le serveur a échoué."
         
       case .badStatus(_, let reason):
         if reason == "User not authenticated." {
-          return "Tu n'es pas connecté_PLC"
+          return "Tu n'es pas connecté"
         }
         
-        return "Une erreur inconnue est survenue._PLC"
+        return "Une erreur inconnue est survenue."
         
       case .encoding, .decoding:
-        return "Impossible de traiter les données des activités._PLC"
+        return "Impossible de traiter les données des activités."
       }
     }
   }

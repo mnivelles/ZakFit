@@ -21,13 +21,13 @@ enum AppTab: String, Identifiable, CaseIterable {
   var name: String {
     switch self {
     case .workout:
-      "Activités_PLC"
+      "Activités"
     case .meal:
-      "Repas_PLC"
+      "Repas"
     case .goal:
-      "Objectif_PLC"
+      "Objectif"
     case .profile:
-      "Profil_PLC"
+      "Profil"
     }
   }
 

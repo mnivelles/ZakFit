@@ -41,7 +41,7 @@ fileprivate struct WorkoutFormSceneInternal: View {
           caloriesBurnedSection
         }
       }
-      .navigationTitle("Nouvelle activité physique_PLC")
+      .navigationTitle("Nouvelle activité physique")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -72,7 +72,7 @@ fileprivate struct WorkoutFormSceneInternal: View {
       NavigationLink {
         PhysicalActivityPicker(selection: $vm.physicalActivity)
       } label: {
-        LabeledContent("Type d'activité_PLC",
+        LabeledContent("Type d'activité",
                        value: vm.physicalActivity.name)
       }
     }
@@ -87,7 +87,7 @@ fileprivate struct WorkoutFormSceneInternal: View {
   }
   
   private var durationInMinutesSection: some View {
-    Section("Durée de l'activité_PLC") {
+    Section("Durée de l'activité") {
       Stepper(durationString,
               value: $vm.durationInMinutes,
               in: Constraints.Workout.DurationInMinutes.range)
@@ -101,7 +101,7 @@ fileprivate struct WorkoutFormSceneInternal: View {
   }
   
   private var caloriesBurnedSection: some View {
-    Section("Calories brûlées_PLC") {
+    Section("Calories brûlées") {
       Stepper(energyBurnedString,
               value: $vm.energyBurnedInKilocalories,
               in: Constraints.Workout.EnergyBurnedInKilocalories.range,

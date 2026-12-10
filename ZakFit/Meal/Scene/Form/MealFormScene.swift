@@ -44,7 +44,7 @@ struct MealFormSceneInternal: View {
         }
       }
       .scrollBounceBehavior(.basedOnSize)
-      .navigationTitle("Nouveau repas_PLC")
+      .navigationTitle("Nouveau repas")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -77,7 +77,7 @@ struct MealFormSceneInternal: View {
   
   private var categorySection: some View {
     Section {
-      Picker("Type de repas_PLC",
+      Picker("Type de repas",
              selection: $vm.category) {
         ForEach(Meal.Category.allCases) { category in
           Text(category.name)
@@ -111,7 +111,7 @@ struct MealFormSceneInternal: View {
       }
       .onDelete(perform: vm.removeFoodItems)
       
-      Button("Ajouter un aliment_PLC",
+      Button("Ajouter un aliment",
              action: vm.showSearchFoodItem)
     } header: {
       if vm.foodItems.isNotEmpty {
@@ -226,7 +226,7 @@ fileprivate struct CiqualFoodItemView: View {
   
   private var kilocaloriesString: String {
     guard let kcalPer100g = selection.kilocaloriesPer100g else {
-      return "Non disponible_PLC"
+      return "Non disponible"
     }
     
     let value: Double = NutritionUtils.getKilocalories(quantityInGrams: Double(selection.quantityInGrams),
@@ -253,7 +253,7 @@ fileprivate struct CustomFoodItemView: View {
             .font(Styles.cellTitleFont)
             .foregroundStyle(Styles.cellTitleColor)
           
-          Text("Personnalisé_PLC")
+          Text("Personnalisé")
             .font(Styles.cellSubtitleFont)
             .foregroundStyle(Styles.cellSubtitleColor)
         }
@@ -323,7 +323,7 @@ fileprivate struct CustomFoodItemView: View {
   }
   
   private var quantityInUnitString: String {
-    "\(selection.quantityInUnit) unité\(selection.quantityInUnit > 1 ? "s" : "")_PLC"
+    "\(selection.quantityInUnit) unité\(selection.quantityInUnit > 1 ? "s" : "")"
   }
   
   private var quantityInGramString: String {

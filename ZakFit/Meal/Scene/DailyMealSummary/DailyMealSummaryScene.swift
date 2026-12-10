@@ -44,7 +44,7 @@ struct DailyMealSummarySceneInternal: View {
           emptyView
         }
       }
-      .navigationTitle("Bilan quotidien_PLC")
+      .navigationTitle("Bilan quotidien")
       .toolbar {
         if vm.isLoggedIn {
           ToolbarItem(placement: .primaryAction) {
@@ -79,7 +79,7 @@ struct DailyMealSummarySceneInternal: View {
   }
   
   private var emptyView: some View {
-    ContentUnavailableView("Aucune donnée_PLC",
+    ContentUnavailableView("Aucune donnée",
                            systemImage: AppImage.Icon.tabMeal.systemName)
   }
 }

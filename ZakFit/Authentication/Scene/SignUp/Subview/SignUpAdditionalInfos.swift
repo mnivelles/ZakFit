@@ -25,7 +25,7 @@ struct SignUpAdditionalInfos: View {
   
   private var genderSection: some View {
     Section {
-      Picker("Genre_PLC",
+      Picker("Genre",
              selection: $vm.personGender) {
         ForEach(PersonGender.allCases) { current in
           Text(current.name)
@@ -37,7 +37,7 @@ struct SignUpAdditionalInfos: View {
   
   private var birthYearSection: some View {
     Section {
-      Picker("Année de naissance_PLC",
+      Picker("Année de naissance",
              selection: $vm.birthYear) {
         ForEach(Constraints.User.BirthYear.range, id: \.self) { current in
           Text("\(current)")
@@ -49,7 +49,7 @@ struct SignUpAdditionalInfos: View {
   
   private var massHeightSection: some View {
     Section {
-      Picker("Masse_PLC",
+      Picker("Masse",
              selection: $vm.massInKilograms) {
         ForEach(Constraints.User.MassInKilograms.range, id: \.self) { current in
           let measurement = Measurement(value: Double(current), unit: UnitMass.kilograms)
@@ -58,7 +58,7 @@ struct SignUpAdditionalInfos: View {
         }
       }
       
-      Picker("Taille_PLC",
+      Picker("Taille",
              selection: $vm.heightInCentimeters) {
         ForEach(Constraints.User.HeightInCentimeters.range, id: \.self) { current in
           let measurement = Measurement(value: Double(current), unit: UnitLength.centimeters)
@@ -71,7 +71,7 @@ struct SignUpAdditionalInfos: View {
   
   private var healthGoalSection: some View {
     Section {
-      Picker("Objectif de santé_PLC",
+      Picker("Objectif de santé",
              selection: $vm.healthGoal) {
         ForEach(HealthGoal.allCases) { current in
           Text(current.name)

@@ -59,7 +59,7 @@ fileprivate struct DailyCalorieGoalFormSceneInternal: View {
           }
           
           if true || vm.isExisting {
-            Button("Supprimer_PLC",
+            Button("Supprimer",
                    role: .destructive,
                    action: vm.deleteCalorieGoal)
               .buttonStyle(.glass)
@@ -71,7 +71,7 @@ fileprivate struct DailyCalorieGoalFormSceneInternal: View {
           }
         }
       }
-      .navigationTitle("Objectif calorique journalier_PLC")
+      .navigationTitle("Objectif calorique journalier")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -100,7 +100,7 @@ fileprivate struct DailyCalorieGoalFormSceneInternal: View {
   private var automaticSubview: some View {
     Group {
       Section {
-        Picker("Niveau d'activité physique_PLC",
+        Picker("Niveau d'activité physique",
                selection: $vm.activityLevel) {
           ForEach(PhysicalActivityLevel.allCases) { level in
             Text(level.name)
@@ -114,7 +114,7 @@ fileprivate struct DailyCalorieGoalFormSceneInternal: View {
       Section {
         AutoCalorieGoalCell(kilocalories: vm.autoKilocalories)
       } footer: {
-        Text("L’objectif calorique est calculé grâce à vos informations personnelles (âge, genre, taille et masse)_PLC")
+        Text("L’objectif calorique est calculé grâce à vos informations personnelles (âge, genre, taille et masse)")
           .font(Styles.autoCaloriesFooterFont)
       }
     }
@@ -137,11 +137,11 @@ fileprivate struct AutoCalorieGoalCell: View {
            spacing: .zero) {
       VStack(alignment: .leading,
              spacing: Styles.cellVerticalSpacing) {
-        Text("Objectif calorique_PLC")
+        Text("Objectif calorique")
           .font(Styles.cellTitleFont)
           .foregroundStyle(Styles.cellTitleColor)
         
-        Text("Par jour_PLC")
+        Text("Par jour")
           .font(Styles.cellSubtitleFont)
           .foregroundStyle(Styles.cellSubtitleColor)
       }
@@ -154,7 +154,7 @@ fileprivate struct AutoCalorieGoalCell: View {
           .font(Styles.caloriesFont)
           .foregroundStyle(Styles.caloriesColor)
         
-        Text("kcal_PLC")
+        Text("kcal")
           .font(Styles.caloriesUnitFont)
           .foregroundStyle(Styles.caloriesUnitColor)
       }
@@ -172,7 +172,7 @@ fileprivate struct CustomCalorieGoalCell: View {
            spacing: .zero) {
       VStack(alignment: .leading,
              spacing: Styles.cellVerticalSpacing) {
-        Text("Objectif calorique_PLC")
+        Text("Objectif calorique")
           .font(Styles.cellTitleFont)
           .foregroundStyle(Styles.cellTitleColor)
         
@@ -182,7 +182,7 @@ fileprivate struct CustomCalorieGoalCell: View {
             .font(Styles.cellCalorieSubtitleFont)
             .foregroundStyle(Styles.cellCalorieSubtitleColor)
           
-          Text("kcal par jour_PLC")
+          Text("kcal par jour")
             .font(Styles.cellSubtitleFont)
             .foregroundStyle(Styles.cellSubtitleColor)
         }

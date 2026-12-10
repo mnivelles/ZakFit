@@ -36,7 +36,7 @@ struct GramsLegendItem: View {
   
   private var massString: String {
     if grams < 1 {
-      return "N/A_PLC"
+      return "N/A"
     }
     
     let measurement = Measurement(value: grams,

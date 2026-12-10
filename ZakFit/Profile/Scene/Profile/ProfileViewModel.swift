@@ -80,7 +80,7 @@ final class ProfileViewModel {
       user = response.toModel()
       
       if withMessage {
-        infoMessage = "Ton profil a été chargé_PLC"
+        infoMessage = "Ton profil a été chargé"
       }
     } catch {
       user = nil
@@ -91,7 +91,7 @@ final class ProfileViewModel {
   func logInUser(response: AuthAPI.AuthResponse) {
     store.addToken(response.token)
     
-    successMessage = "Content de te revoir, \(response.user.firstName) !_PLC"
+    successMessage = "Content de te revoir, \(response.user.firstName) !"
     
     Task {
       await fetchUser(withMessage: false)
@@ -102,7 +102,7 @@ final class ProfileViewModel {
     store.removeToken()
     
     user = nil
-    infoMessage = "Tu es maintenant déconnecté_PLC"
+    infoMessage = "Tu es maintenant déconnecté"
   }
   
   func showSignUpUser() {

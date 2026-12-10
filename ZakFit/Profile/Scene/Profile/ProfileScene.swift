@@ -39,7 +39,7 @@ fileprivate struct ProfileSceneInternal: View {
           emptyView
         }
       }
-      .navigationTitle("Profil_PLC")
+      .navigationTitle("Profil")
       .toolbar {
         if true || !vm.isLoading && vm.hasUser {
           ToolbarItem(placement: .primaryAction) {
@@ -144,16 +144,16 @@ fileprivate struct ProfileSceneInternal: View {
   private var emptyView: some View {
     VStack(alignment: .center,
            spacing: .zero) {
-      ContentUnavailableView("Non connecté_PLC",
+      ContentUnavailableView("Non connecté",
                              systemImage: AppImage.Icon.notLoggedIn.systemName,
-                             description: Text("Connecte-toi pour retrouver ton historique d’activités, tes repas, tes objectifs et tes paramètres._PLC"))
+                             description: Text("Connecte-toi pour retrouver ton historique d’activités, tes repas, tes objectifs et tes paramètres."))
       
       VStack(alignment: .center,
              spacing: Styles.actionsSpacing) {
-        Button("Créer un compte_PLC", action: vm.showSignUpUser)
+        Button("Créer un compte", action: vm.showSignUpUser)
           .buttonStyle(.glassProminent)
         
-        Button("Se connecter_PLC", action: vm.showLogInUser)
+        Button("Se connecter", action: vm.showLogInUser)
           .buttonStyle(.glass)
       }
       .buttonSizing(.flexible)
@@ -166,15 +166,15 @@ fileprivate struct ProfileSceneInternal: View {
   private var editUserButton: some View {
     Menu("",
          systemImage: AppImage.Icon.editProfile.systemName) {
-      Button("Modifier le courriel_PLC",
+      Button("Modifier le courriel",
              systemImage: AppImage.Icon.editEmail.systemName,
              action: vm.openEditEmail)
       
-      Button("Modifier le mot de passe_PLC",
+      Button("Modifier le mot de passe",
              systemImage: AppImage.Icon.editPassword.systemName,
              action: vm.openEditPassword)
       
-      Button("Modifier le profil_PLC",
+      Button("Modifier le profil",
              systemImage: AppImage.Icon.editUserProfile.systemName,
              action: vm.openEditProfile)
     }
@@ -193,38 +193,38 @@ fileprivate struct UserProfileView: View {
                       lastName: user.lastName,
                       email: user.email)
         
-        ProfileSection(title: "Informations personnelles_PLC") {
+        ProfileSection(title: "Informations personnelles") {
           ProfileLabelValueSection(items: [
-            .init(label: "Genre_PLC",
+            .init(label: "Genre",
                   value: user.personGender.name),
-            .init(label: "Année de naissance_PLC",
+            .init(label: "Année de naissance",
                   value: "\(user.birthYear)")
           ])
         }
         
-        ProfileSection(title: "Mesures physiques_PLC") {
+        ProfileSection(title: "Mesures physiques") {
           ProfileLabelValueSection(items: [
-            .init(label: "Masse_PLC",
+            .init(label: "Masse",
                   value: massString),
-            .init(label: "Taille_PLC",
+            .init(label: "Taille",
                   value: heightString)
           ])
         }
         
         ProfileLabelValueSection(items: [
-          .init(label: "Objectif de santé_PLC",
+          .init(label: "Objectif de santé",
                 value: user.healthGoal.name)
         ])
         
-        ProfileSection(title: "Préférences alimentaires_PLC") {
+        ProfileSection(title: "Préférences alimentaires") {
           ProfileChipSection(items: dietaryPreferencesList)
         }
         
-        ProfileSection(title: "Allergènes_PLC") {
+        ProfileSection(title: "Allergènes") {
           ProfileChipSection(items: allergensList)
         }
         
-        Button("Se déconnecter_PLC",
+        Button("Se déconnecter",
                role: .destructive,
                action: logUserOut)
         .buttonStyle(.glass)

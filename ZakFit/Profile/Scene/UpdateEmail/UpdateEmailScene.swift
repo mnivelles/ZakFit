@@ -62,7 +62,7 @@ struct UpdateEmailSceneInternal: View {
         }
         .disabled(vm.isLoading)
       }
-      .navigationTitle("Mise à jour du courriel_PLC")
+      .navigationTitle("Mise à jour du courriel")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -92,7 +92,7 @@ struct UpdateEmailSceneInternal: View {
     Section {
       Text(vm.currentEmail)
     } header: {
-      Text("Courriel actuel_PLC")
+      Text("Courriel actuel")
         .font(Styles.sectionHeaderFont)
     }
     .headerProminence(.increased)
@@ -100,7 +100,7 @@ struct UpdateEmailSceneInternal: View {
   
   private var newEmailSection: some View {
     Section {
-      TextField("Courriel_PLC",
+      TextField("Courriel",
                 text: $vm.newEmail)
       .focused($focusedField, equals: .email)
       .autocorrectionDisabled(true)
@@ -109,7 +109,7 @@ struct UpdateEmailSceneInternal: View {
       .keyboardType(.emailAddress)
       .submitLabel(.next)
     } header: {
-      Text("Nouveau courriel_PLC")
+      Text("Nouveau courriel")
         .font(Styles.sectionHeaderFont)
     } footer: {
       if vm.newEmailErrorMessages.isNotEmpty {
@@ -121,7 +121,7 @@ struct UpdateEmailSceneInternal: View {
   
   private var passwordSection: some View {
     Section {
-      SecureField("Mot de passe_PLC",
+      SecureField("Mot de passe",
                   text: $vm.currentPassword)
       .focused($focusedField, equals: .password)
       .autocorrectionDisabled(true)
@@ -129,7 +129,7 @@ struct UpdateEmailSceneInternal: View {
       .textContentType(.password)
       .submitLabel(.done)
     } header: {
-      Text("Mot de passe pour confirmation_PLC")
+      Text("Mot de passe pour confirmation")
         .font(Styles.sectionHeaderFont)
     } footer: {
       if vm.currentPasswordErrorMessages.isNotEmpty {

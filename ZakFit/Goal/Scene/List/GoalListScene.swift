@@ -35,7 +35,7 @@ fileprivate struct GoalListSceneInternal: View {
           physicalActivityGoalsSection
         }
       }
-      .navigationTitle("Objectifs_PLC")
+      .navigationTitle("Objectifs")
       .toolbar {
         ToolbarItem(placement: .primaryAction) {
           addButton
@@ -84,13 +84,13 @@ fileprivate struct GoalListSceneInternal: View {
   private var addButton: some View {
     Menu("",
          systemImage: AppImage.Icon.add.systemName) {
-      Button("Ajouter un objectif calorique_PLC",
+      Button("Ajouter un objectif calorique",
              action: vm.openCreateDailyCalorieGoal)
       
-      Button("Ajouter un objectif de macronutriment_PLC",
+      Button("Ajouter un objectif de macronutriment",
              action: vm.openCreateDailyMacronutrientGoal)
       
-      Button("Ajouter un objectif d’activité physique_PLC",
+      Button("Ajouter un objectif d’activité physique",
              action: vm.openCreatePhysicalActivityGoal)
     }
   }
@@ -142,7 +142,7 @@ fileprivate struct GoalListSceneInternal: View {
           }
       }
     } header: {
-      Text("Objectifs d’activité physique_PLC")
+      Text("Objectifs d’activité physique")
         .font(Styles.sectionHeaderFont)
     }
     .headerProminence(.increased)

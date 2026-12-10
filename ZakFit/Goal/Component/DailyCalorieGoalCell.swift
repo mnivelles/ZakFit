@@ -20,11 +20,11 @@ struct DailyCalorieGoalCell: View {
              spacing: .zero) {
         VStack(alignment: .leading,
                spacing: Styles.cellVerticalSpacing) {
-          Text("Objectif calorique_PLC")
+          Text("Objectif calorique")
             .font(Styles.cellTitleFont)
             .foregroundStyle(Styles.cellTitleColor)
           
-          Text("Aujourd'hui_PLC")
+          Text("Aujourd'hui")
             .font(Styles.cellSubtitleFont)
             .foregroundStyle(Styles.cellSubtitleColor)
         }
@@ -38,7 +38,7 @@ struct DailyCalorieGoalCell: View {
             .foregroundStyle(Styles.caloriesColor)
             .fixedSize(horizontal: true, vertical: false)
           
-          Text("kcal_PLC")
+          Text("kcal")
             .font(Styles.caloriesUnitFont)
             .foregroundStyle(Styles.caloriesUnitColor)
             .fixedSize(horizontal: true, vertical: false)
@@ -49,7 +49,7 @@ struct DailyCalorieGoalCell: View {
                   total: Double(target),
                   foregroundColor: Styles.accentColor)
       
-      Text("\(current.formatted()) / \(target.formatted()) kcal_PLC")
+      Text("\(current.formatted()) / \(target.formatted()) kcal")
         .font(Styles.progressFont)
     }
   }

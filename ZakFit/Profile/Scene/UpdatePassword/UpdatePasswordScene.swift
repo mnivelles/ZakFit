@@ -54,7 +54,7 @@ struct UpdatePasswordSceneInternal: View {
           newPasswordSection
         }
       }
-      .navigationTitle("Mise à jour du mot de passe_PLC")
+      .navigationTitle("Mise à jour du mot de passe")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -82,7 +82,7 @@ struct UpdatePasswordSceneInternal: View {
   
   private var currentPasswordSection: some View {
     Section {
-      SecureField("Mot de passe_PLC",
+      SecureField("Mot de passe",
                   text: $vm.currentPassword)
       .focused($focusedField, equals: .currentPassword)
       .autocorrectionDisabled(true)
@@ -90,7 +90,7 @@ struct UpdatePasswordSceneInternal: View {
       .textContentType(.password)
       .submitLabel(.next)
     } header: {
-      Text("Mot de passe actuel_PLC")
+      Text("Mot de passe actuel")
         .font(Styles.sectionHeaderFont)
     } footer: {
       if vm.currentPasswordErrorMessages.isNotEmpty {
@@ -102,7 +102,7 @@ struct UpdatePasswordSceneInternal: View {
   
   private var newPasswordSection: some View {
     Section {
-      SecureField("Mot de passe_PLC",
+      SecureField("Mot de passe",
                   text: $vm.newPassword)
       .focused($focusedField, equals: .newPassword)
       .autocorrectionDisabled(true)
@@ -110,7 +110,7 @@ struct UpdatePasswordSceneInternal: View {
       .textContentType(.password)
       .submitLabel(.next)
       
-      SecureField("Confirmer le mot de passe_PLC",
+      SecureField("Confirmer le mot de passe",
                   text: $vm.confirmNewPassword)
       .focused($focusedField, equals: .confirmNewPassword)
       .autocorrectionDisabled(true)
@@ -118,7 +118,7 @@ struct UpdatePasswordSceneInternal: View {
       .textContentType(.password)
       .submitLabel(.done)
     } header: {
-      Text("Nouveau mot de passe_PLC")
+      Text("Nouveau mot de passe")
         .font(Styles.sectionHeaderFont)
     } footer: {
       passwordRulesView
@@ -129,24 +129,24 @@ struct UpdatePasswordSceneInternal: View {
   private var passwordRulesView: some View {
     VStack(alignment: .leading,
            spacing: Styles.rulesSpacing) {
-      FormPasswordValidationRuleView(label: "Une lettre majuscule_PLC",
+      FormPasswordValidationRuleView(label: "Une lettre majuscule",
                                  isValid: vm.hasUppercaseLetter)
       
-      FormPasswordValidationRuleView(label: "Une lettre minuscule_PLC",
+      FormPasswordValidationRuleView(label: "Une lettre minuscule",
                                  isValid: vm.hasLowercaseLetter)
       
-      FormPasswordValidationRuleView(label: "Un chiffre_PLC",
+      FormPasswordValidationRuleView(label: "Un chiffre",
                                  isValid: vm.hasAtLeastOneNumber)
       
-      FormPasswordValidationRuleView(label: "Au moins \(Constraints.User.Password.length.lowerBound) caractères_PLC",
+      FormPasswordValidationRuleView(label: "Au moins \(Constraints.User.Password.length.lowerBound) caractères",
                                  isValid: vm.hasAtLeastXcharacters)
       
       if vm.newPassword.count >= Constraints.User.Password.length.lowerBound {
-        FormPasswordValidationRuleView(label: "Au maximum \(Constraints.User.Password.length.upperBound) caractères_PLC",
+        FormPasswordValidationRuleView(label: "Au maximum \(Constraints.User.Password.length.upperBound) caractères",
                                    isValid: vm.hasAtMostXcharacters)
       }
       
-      FormPasswordValidationRuleView(label: "Les mots de passe sont identiques_PLC",
+      FormPasswordValidationRuleView(label: "Les mots de passe sont identiques",
                                  isValid: vm.hasPasswordMatch)
     }
   }

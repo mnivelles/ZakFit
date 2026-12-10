@@ -32,7 +32,7 @@ struct CustomFoodItemCell: View {
               .font(Styles.caloriesFont)
               .foregroundStyle(Styles.caloriesColor)
             
-            Text("kcal_PLC")
+            Text("kcal")
               .font(Styles.caloriesUnitFont)
               .foregroundStyle(Styles.caloriesUnitColor)
           }

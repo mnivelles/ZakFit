@@ -36,30 +36,30 @@ enum PhysicalActivityLevel: String, Codable, Identifiable, CaseIterable {
   var name: String {
     switch self {
     case .sedentary:
-      "Sédentaire_PLC"
+      "Sédentaire"
     case .lightlyActive:
-      "Légèrement actif_PLC"
+      "Légèrement actif"
     case .moderatelyActive:
-      "Modérément actif_PLC"
+      "Modérément actif"
     case .veryActive:
-      "Très actif_PLC"
+      "Très actif"
     case .extraActive:
-      "Extrêmement actif_PLC"
+      "Extrêmement actif"
     }
   }
   
   var description: String {
     switch self {
     case .sedentary:
-      "Peu ou pas d'exercice, travail de bureau_PLC"
+      "Peu ou pas d'exercice, travail de bureau"
     case .lightlyActive:
-      "Exercice léger 1 à 3 jours par semaine_PLC"
+      "Exercice léger 1 à 3 jours par semaine"
     case .moderatelyActive:
-      "Exercice modéré 3 à 5 jours par semaine_PLC"
+      "Exercice modéré 3 à 5 jours par semaine"
     case .veryActive:
-      "Exercice intense 6 à 7 jours par semaine_PLC"
+      "Exercice intense 6 à 7 jours par semaine"
     case .extraActive:
-      "Exercice très intense et travail physique, ou entraînement deux fois par jour_PLC"
+      "Exercice très intense et travail physique, ou entraînement deux fois par jour"
     }
   }
 }

@@ -18,26 +18,26 @@ extension DailyMacronutrientGoalAPI {
     var errorDescription: String? {
       switch self {
       case .invalidResponse:
-        return "La communication avec le serveur a échoué._PLC"
+        return "La communication avec le serveur a échoué."
         
       case .badStatus(let code, let reason):
         return localizedMessage(code: code, reason: reason)
         
       case .encoding, .decoding:
-        return "Impossible de traiter les données de l'objectif de macronutriments._PLC"
+        return "Impossible de traiter les données de l'objectif de macronutriments."
       }
     }
     
     private func localizedMessage(code: Int, reason: String) -> String {
       switch reason {
       case "User not authenticated.":
-        return "Tu n'es pas connecté_PLC"
+        return "Tu n'es pas connecté"
       case "Daily macronutrient goal not found":
-        return "L'objectif de macrunutriment est introuvable_PLC"
+        return "L'objectif de macrunutriment est introuvable"
       case "Invalid category parameter":
-        return "La catégorie du macronutriment est invalide_PLC"
+        return "La catégorie du macronutriment est invalide"
       default:
-        return "Une erreur inconnue est survenue_PLC"
+        return "Une erreur inconnue est survenue"
       }
     }
   }

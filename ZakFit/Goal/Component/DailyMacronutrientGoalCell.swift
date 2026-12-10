@@ -23,7 +23,7 @@ struct DailyMacronutrientGoalCell: View {
             .font(Styles.cellTitleFont)
             .foregroundStyle(Styles.cellTitleColor)
           
-          Text("Aujourd'hui_PLC")
+          Text("Aujourd'hui")
             .font(Styles.cellSubtitleFont)
             .foregroundStyle(Styles.cellSubtitleColor)
         }
@@ -37,7 +37,7 @@ struct DailyMacronutrientGoalCell: View {
             .foregroundStyle(Styles.caloriesColor)
             .fixedSize(horizontal: true, vertical: false)
           
-          Text("g_PLC")
+          Text("g")
             .font(Styles.caloriesUnitFont)
             .foregroundStyle(Styles.caloriesUnitColor)
             .fixedSize(horizontal: true, vertical: false)
@@ -48,7 +48,7 @@ struct DailyMacronutrientGoalCell: View {
                   total: Double(goal.targetMassInGrams),
                   foregroundColor: categoryColor)
       
-      Text("\(goal.currentMassInGrams.formatted()) / \(goal.targetMassInGrams.formatted()) g_PLC")
+      Text("\(goal.currentMassInGrams.formatted()) / \(goal.targetMassInGrams.formatted()) g")
         .font(Styles.progressFont)
     }
   }
@@ -56,11 +56,11 @@ struct DailyMacronutrientGoalCell: View {
   private var titleString: String {
     switch goal.category {
     case .carbohydrates:
-      "Objectif de glucides_PLC"
+      "Objectif de glucides"
     case .fat:
-      "Objectif de lipides_PLC"
+      "Objectif de lipides"
     case .proteins:
-      "Objectif de protéines_PLC"
+      "Objectif de protéines"
     }
   }
   

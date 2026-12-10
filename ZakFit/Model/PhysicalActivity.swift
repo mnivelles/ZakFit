@@ -22,15 +22,15 @@ enum ActivityCategory: String, CaseIterable, Identifiable, Codable {
   var name: String {
     switch self {
     case .cardio:
-      return "Cardio_PLC"
+      return "Cardio"
     case .strengthTraining:
-      return "Musculation_PLC"
+      return "Musculation"
     case .mobilityAndWellness:
-      return "Mobilité & Bien-être_PLC"
+      return "Mobilité & Bien-être"
     case .combatAndExpression:
-      return "Sports de combat & Expression_PLC"
+      return "Sports de combat & Expression"
     case .other:
-      return "Autre_PLC"
+      return "Autre"
     }
   }
   
@@ -92,63 +92,63 @@ enum PhysicalActivity: String, CaseIterable, Identifiable, Codable {
     switch self {
       // Cardio
     case .running:
-      return "Course à pied_PLC"
+      return "Course à pied"
     case .cycling:
-      return "Vélo_PLC"
+      return "Vélo"
     case .swimming:
-      return "Natation_PLC"
+      return "Natation"
     case .briskWalking:
-      return "Marche rapide_PLC"
+      return "Marche rapide"
     case .hiking:
-      return "Randonnée_PLC"
+      return "Randonnée"
     case .jumpRope:
-      return "Corde à sauter_PLC"
+      return "Corde à sauter"
     case .rowing:
-      return "Rameur_PLC"
+      return "Rameur"
     case .elliptical:
-      return "Elliptique_PLC"
+      return "Elliptique"
     case .hiit:
-      return "HIIT_PLC"
+      return "HIIT"
       
       // Strength Training
     case .weightlifting:
-      return "Haltérophilie_PLC"
+      return "Haltérophilie"
     case .freeWeights:
-      return "Musculation libre (haltères, barres, kettlebells)_PLC"
+      return "Musculation libre (haltères, barres, kettlebells)"
     case .resistanceTraining:
-      return "Exercices de résistance (élastiques, machines)_PLC"
+      return "Exercices de résistance (élastiques, machines)"
     case .bodyweightTraining:
-      return "Entraînement au poids du corps (pompes, tractions, squats)_PLC"
+      return "Entraînement au poids du corps (pompes, tractions, squats)"
     case .crossTraining:
-      return "Cross-training / CrossFit_PLC"
+      return "Cross-training / CrossFit"
     case .coreTraining:
-      return "Gainage_PLC"
+      return "Gainage"
       
       // Mobility & Wellness
     case .yoga:
-      return "Yoga_PLC"
+      return "Yoga"
     case .pilates:
-      return "Pilates_PLC"
+      return "Pilates"
     case .stretching:
-      return "Étirements_PLC"
+      return "Étirements"
     case .taiChiQiGong:
-      return "Tai-chi / Qi Gong_PLC"
+      return "Tai-chi / Qi Gong"
       
       // Combat & Expression
     case .boxing:
-      return "Boxe_PLC"
+      return "Boxe"
     case .martialArts:
-      return "Arts martiaux_PLC"
+      return "Arts martiaux"
     case .dance:
-      return "Danse_PLC"
+      return "Danse"
       
       // Other
     case .walking:
-      return "Marche (promenade, balade quotidienne)_PLC"
+      return "Marche (promenade, balade quotidienne)"
     case .climbing:
-      return "Escalade_PLC"
+      return "Escalade"
     case .activeGardening:
-      return "Jardinage actif_PLC"
+      return "Jardinage actif"
     }
   }
 

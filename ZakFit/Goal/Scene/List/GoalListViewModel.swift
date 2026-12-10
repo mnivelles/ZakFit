@@ -149,7 +149,7 @@ final class GoalListViewModel {
         try await dailyCalorieGoalClient.delete(token: token)
         dailyCalorieGoal = nil
       } catch {
-        warningMessage = "L'objectif de calorie quotiden n'a pas pu être supprimé_PLC"
+        warningMessage = "L'objectif de calorie quotiden n'a pas pu être supprimé"
       }
     }
   }

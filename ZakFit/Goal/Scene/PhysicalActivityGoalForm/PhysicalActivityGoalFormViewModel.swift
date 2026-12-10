@@ -89,7 +89,7 @@ final class PhysicalActivityGoalFormViewModel {
   var physicalActivitiesString: String {
     if physicalActivities.count == PhysicalActivity.allCases.count
         || physicalActivities.isEmpty {
-      return "Toutes_PLC"
+      return "Toutes"
     }
     
     return physicalActivities
@@ -101,11 +101,11 @@ final class PhysicalActivityGoalFormViewModel {
   var trainingFrequencyValueString: String {
     switch trainingFrequencyPeriod {
     case .daily:
-      "\(trainingFrequencyValue) par jour_PLC"
+      "\(trainingFrequencyValue) par jour"
     case .weekly:
-      "\(trainingFrequencyValue) par semaine_PLC"
+      "\(trainingFrequencyValue) par semaine"
     case .monthly:
-      "\(trainingFrequencyValue) par mois_PLC"
+      "\(trainingFrequencyValue) par mois"
     case .session:
       "[error]"
     }
@@ -209,7 +209,7 @@ final class PhysicalActivityGoalFormViewModel {
     }
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté._PLC"
+      warningMessage = "Tu n'es pas connecté."
       return
     }
     

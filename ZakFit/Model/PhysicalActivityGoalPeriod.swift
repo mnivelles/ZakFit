@@ -21,13 +21,13 @@ extension PhysicalActivityGoal {
     var name: String {
       switch self {
       case .daily:
-        "jour_PLC"
+        "jour"
       case .weekly:
-        "semaine_PLC"
+        "semaine"
       case .monthly:
-        "mois_PLC"
+        "mois"
       case .session:
-        "séance_PLC"
+        "séance"
       }
     }
     

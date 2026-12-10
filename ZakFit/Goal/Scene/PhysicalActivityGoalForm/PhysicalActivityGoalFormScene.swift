@@ -46,7 +46,7 @@ struct PhysicalActivityGoalFormSceneInternal: View {
           physicalActivitiesSection
         }
       }
-      .navigationTitle("Objectif d’activité physique_PLC")
+      .navigationTitle("Objectif d’activité physique")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -74,7 +74,7 @@ struct PhysicalActivityGoalFormSceneInternal: View {
   
   private var categorySection: some View {
     Section {
-      Picker("Type_PLC",
+      Picker("Type",
              selection: $vm.category) {
         ForEach(PhysicalActivityGoal.Category.allCases) {
           Text($0.name)
@@ -89,7 +89,7 @@ struct PhysicalActivityGoalFormSceneInternal: View {
       NavigationLink {
         PhysicalActivityMultiplePicker(selection: $vm.physicalActivities)
       } label: {
-        LabeledContent("Types d'activité_PLC",
+        LabeledContent("Types d'activité",
                        value: vm.physicalActivitiesString)
       }
     }
@@ -97,7 +97,7 @@ struct PhysicalActivityGoalFormSceneInternal: View {
   
   private var trainingFrequencySection: some View {
     Section {
-      Picker("Récurrence_PLC",
+      Picker("Récurrence",
              selection: $vm.trainingFrequencyPeriod) {
         ForEach(PhysicalActivityGoal.Period.trainingFrequencyPeriods) {
           Text($0.name)
@@ -114,7 +114,7 @@ struct PhysicalActivityGoalFormSceneInternal: View {
   
   private var burnedCaloriesSection: some View {
     Section {
-      Picker("Période_PLC",
+      Picker("Période",
              selection: $vm.burnedCaloriesPeriod) {
         ForEach(PhysicalActivityGoal.Period.burnedCaloriesPeriods) {
           Text($0.name)
@@ -131,7 +131,7 @@ struct PhysicalActivityGoalFormSceneInternal: View {
   
   private var sessionDurationSection: some View {
     Section {
-      Picker("Période_PLC",
+      Picker("Période",
              selection: $vm.sessionDurationPeriod) {
         ForEach(PhysicalActivityGoal.Period.sessionDurationPeriods) {
           Text($0.name)

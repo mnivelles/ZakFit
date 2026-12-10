@@ -20,11 +20,11 @@ extension DailyMacronutrientGoal {
     var name: String {
       switch self {
       case .proteins:
-        "Protéines_PLC"
+        "Protéines"
       case .carbohydrates:
-        "Glucides_PLC"
+        "Glucides"
       case .fat:
-        "Lipides_PLC"
+        "Lipides"
       }
     }
   }

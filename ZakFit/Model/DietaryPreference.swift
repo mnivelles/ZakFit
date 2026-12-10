@@ -21,6 +21,19 @@ enum DietaryPreference: String, Codable, Identifiable, CaseIterable {
   }
   
   var name: String {
-    rawValue.capitalized
+    switch self {
+    case .vegetarianDiet:
+      "Régime végétarien"
+    case .lowAddedSugars:
+      "Faible en sucres ajoutés"
+    case .lowSalt:
+      "Faible en sel"
+    case .highIron:
+      "Riche en fer"
+    case .highFiber:
+      "Riche en fibres"
+    case .highProtein:
+      "Riche en protéines"
+    }
   }
 }

@@ -27,40 +27,37 @@ enum Allergen: String, Codable, Identifiable, CaseIterable {
   var id: String {
     rawValue
   }
-  
+
   var name: String {
-    rawValue.capitalized
+    switch self {
+    case .cerealsContainingGluten:
+      "Céréales contenant du gluten"
+    case .crustaceans:
+      "Crustacés"
+    case .eggs:
+      "Œufs"
+    case .fish:
+      "Poissons"
+    case .peanuts:
+      "Arachides"
+    case .soybeans:
+      "Soja"
+    case .milk:
+      "Lait"
+    case .nuts:
+      "Fruits à coque"
+    case .celery:
+      "Céleri"
+    case .mustard:
+      "Moutarde"
+    case .sesameSeeds:
+      "Graines de sésame"
+    case .sulphurDioxideAndSulphites:
+      "Anhydride sulfureux et sulfites"
+    case .lupin:
+      "Lupin"
+    case .molluscs:
+      "Mollusques"
+    }
   }
-//  var name: String {
-//    switch self {
-//    case .cerealsContainingGluten:
-//      String(localized: .allergenCerealsContainingGluten)
-//    case .crustaceans:
-//      String(localized: .allergenCrustaceans)
-//    case .eggs:
-//      String(localized: .allergenEggs)
-//    case .fish:
-//      String(localized: .allergenFish)
-//    case .peanuts:
-//      String(localized: .allergenPeanuts)
-//    case .soybeans:
-//      String(localized: .allergenSoybeans)
-//    case .milk:
-//      String(localized: .allergenMilk)
-//    case .nuts:
-//      String(localized: .allergenNuts)
-//    case .celery:
-//      String(localized: .allergenCelery)
-//    case .mustard:
-//      String(localized: .allergenMustard)
-//    case .sesameSeeds:
-//      String(localized: .allergenSesameSeeds)
-//    case .sulphurDioxideAndSulphites:
-//      String(localized: .allergenSulphurDioxideAndSulphites)
-//    case .lupin:
-//      String(localized: .allergenLupin)
-//    case .molluscs:
-//      String(localized: .allergenMolluscs)
-//    }
-//  }
 }

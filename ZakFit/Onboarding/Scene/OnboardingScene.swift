@@ -23,10 +23,10 @@ struct OnboardingScene: View {
       }
       .safeAreaInset(edge: .bottom) {
         VStack(spacing: Styles.actionsSpacing) {
-          Button("Créer un compte_PLC", action: vm.openSignUp)
+          Button("Créer un compte", action: vm.openSignUp)
             .buttonStyle(.glassProminent)
           
-          Button("Se connecter_PLC", action: vm.openLogIn)
+          Button("Se connecter", action: vm.openLogIn)
             .buttonStyle(.glass)
         }
         .buttonSizing(.flexible)

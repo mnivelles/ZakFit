@@ -50,7 +50,7 @@ final class MealDetailViewModel {
     foodItems = []
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté._PLC"
+      warningMessage = "Tu n'es pas connecté."
       return
     }
     

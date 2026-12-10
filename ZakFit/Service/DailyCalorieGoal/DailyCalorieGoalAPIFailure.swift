@@ -18,32 +18,32 @@ extension DailyCalorieGoalAPI {
     var errorDescription: String? {
       switch self {
       case .invalidResponse:
-        return "La communication avec le serveur a échoué._PLC"
+        return "La communication avec le serveur a échoué."
         
       case .badStatus(let code, let reason):
         return localizedMessage(code: code, reason: reason)
         
       case .encoding, .decoding:
-        return "Impossible de traiter les données de l'objectif de calorie quotidien._PLC"
+        return "Impossible de traiter les données de l'objectif de calorie quotidien."
       }
     }
     
     private func localizedMessage(code: Int, reason: String) -> String {
       if code == 400 {
         if reason.contains("customEnergyInKilocalories") {
-          return "Le nombre de calories personnalisé est invalide_PLC"
+          return "Le nombre de calories personnalisé est invalide"
         }
       }
       
       switch reason {
       case "User not authenticated.":
-        return "Tu n'es pas connecté_PLC"
+        return "Tu n'es pas connecté"
       case "A daily calorie goal already exists for this user":
-        return "Un objectif de calorie quotidien existe déjà pour cet utilisateur_PLC"
+        return "Un objectif de calorie quotidien existe déjà pour cet utilisateur"
       case "Daily calorie goal not found":
-        return "L'objectif de calorie quotidien de l'utilisateur est introuvable_PLC"
+        return "L'objectif de calorie quotidien de l'utilisateur est introuvable"
       default:
-        return "Une erreur inconnue est survenue_PLC"
+        return "Une erreur inconnue est survenue"
       }
     }
   }

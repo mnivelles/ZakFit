@@ -155,9 +155,9 @@ final class SignUpViewModel {
   
   var actionButtonLabel: String {
     if step.isLast {
-      "Créer_PLC"
+      "Créer"
     } else {
-      "Continuer_PLC"
+      "Continuer"
     }
   }
   
@@ -212,13 +212,13 @@ final class SignUpViewModel {
     let trimmed = firstName.trimmed
     
     if trimmed.isEmpty {
-      return ["Le prénom est requis_PLC"]
+      return ["Le prénom est requis"]
     }
     
     if !Constraints.User.FirstName.length.contains(trimmed.count) {
       let min = Constraints.User.FirstName.length.lowerBound
       let max = Constraints.User.FirstName.length.upperBound
-      return ["Le prénom doit faire entre \(min) et \(max) caractères_PLC"]
+      return ["Le prénom doit faire entre \(min) et \(max) caractères"]
     }
     
     return []
@@ -228,13 +228,13 @@ final class SignUpViewModel {
     let trimmed = lastName.trimmed
     
     if trimmed.isEmpty {
-      return ["Le nom est requis_PLC"]
+      return ["Le nom est requis"]
     }
     
     if !Constraints.User.LastName.length.contains(trimmed.count) {
       let min = Constraints.User.LastName.length.lowerBound
       let max = Constraints.User.LastName.length.upperBound
-      return ["Le nom doit faire entre \(min) et \(max) caractères_PLC"]
+      return ["Le nom doit faire entre \(min) et \(max) caractères"]
     }
     
     return []
@@ -244,12 +244,12 @@ final class SignUpViewModel {
     var messages: [String] = []
     
     if email.isEmpty {
-      messages.append("Le courriel est requis_PLC")
+      messages.append("Le courriel est requis")
       return messages
     }
     
     if !Constraints.isEmail(email) {
-      messages.append("Le courriel n'est pas valide_PLC")
+      messages.append("Le courriel n'est pas valide")
     }
     
     return messages

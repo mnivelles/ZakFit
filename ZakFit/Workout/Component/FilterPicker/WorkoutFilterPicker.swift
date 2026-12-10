@@ -28,7 +28,7 @@ struct WorkoutFilterPicker: View {
         
         fromToDatesSection
       }
-      .navigationTitle("Filtres d'activité_PLC")
+      .navigationTitle("Filtres d'activité")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
@@ -56,10 +56,10 @@ struct WorkoutFilterPicker: View {
   }
   
   private var sortSection: some View {
-    Section("Tri_PLC") {
-      Picker("Trier par_PLC",
+    Section("Tri") {
+      Picker("Trier par",
              selection: $vm.sort) {
-        Text("Par défaut_PLC")
+        Text("Par défaut")
           .tag(Optional<WorkoutListScene.Sort>.none)
         
         ForEach(WorkoutListScene.Sort.allCases) { sort in
@@ -71,8 +71,8 @@ struct WorkoutFilterPicker: View {
   }
   
   private var physicalActivitySection: some View {
-    Section("Activité_PLC") {
-      Toggle("Type d'activité_PLC",
+    Section("Activité") {
+      Toggle("Type d'activité",
              isOn: $vm.hasPhysicalActivity)
       
       if vm.hasPhysicalActivity {
@@ -86,8 +86,8 @@ struct WorkoutFilterPicker: View {
   }
   
   private var minimumDurationInMinutesSection: some View {
-    Section("Durée_PLC") {
-      Toggle("Durée minimale_PLC",
+    Section("Durée") {
+      Toggle("Durée minimale",
              isOn: $vm.hasMinimumDurationInMinutes)
       
       if vm.hasMinimumDurationInMinutes {
@@ -105,8 +105,8 @@ struct WorkoutFilterPicker: View {
   }
   
   private var fromToDatesSection: some View {
-    Section("Période_PLC") {
-      Toggle("À partir du_PLC",
+    Section("Période") {
+      Toggle("À partir du",
              isOn: $vm.hasFromDateTime)
       
       if vm.hasFromDateTime {
@@ -116,7 +116,7 @@ struct WorkoutFilterPicker: View {
                    displayedComponents: [.date])
       }
       
-      Toggle("Jusqu'au_PLC",
+      Toggle("Jusqu'au",
              isOn: $vm.hasToDateTime)
       
       if vm.hasToDateTime {

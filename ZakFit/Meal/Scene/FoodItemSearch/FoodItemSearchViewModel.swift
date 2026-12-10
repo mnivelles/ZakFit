@@ -104,7 +104,7 @@ final class FoodItemSearchViewModel {
     warningMessage = nil
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté. Tu ne peux pas récupérer les catégories._PLC"
+      warningMessage = "Tu n'es pas connecté. Tu ne peux pas récupérer les catégories."
       return
     }
     
@@ -153,7 +153,7 @@ final class FoodItemSearchViewModel {
     categories = []
     
     guard let token = userStore.token else {
-      warningMessage = "Tu n'es pas connecté. Tu ne peux pas récupérer les catégories._PLC"
+      warningMessage = "Tu n'es pas connecté. Tu ne peux pas récupérer les catégories."
       return
     }
     

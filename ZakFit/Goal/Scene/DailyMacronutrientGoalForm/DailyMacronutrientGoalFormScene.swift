@@ -37,7 +37,7 @@ struct DailyMacronutrientGoalFormSceneInternal: View {
           massInGramsSection
         }
       }
-      .navigationTitle("Objectif de macronutriments_PLC")
+      .navigationTitle("Objectif de macronutriments")
       .toolbarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -65,7 +65,7 @@ struct DailyMacronutrientGoalFormSceneInternal: View {
   
   private var categorySection: some View {
     Section {
-      Picker("Type_PLC",
+      Picker("Type",
              selection: $vm.category) {
         ForEach(DailyMacronutrientGoal.Category.allCases) {
           Text($0.name)

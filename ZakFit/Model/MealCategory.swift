@@ -21,13 +21,13 @@ extension Meal {
     var name: String {
       switch self {
       case .breakfast:
-        "Petit-déjeuner_PLC"
+        "Petit-déjeuner"
       case .lunch:
-        "Déjeuner_PLC"
+        "Déjeuner"
       case .dinner:
-        "Dîner_PLC"
+        "Dîner"
       case .snack:
-        "Collation_PLC"
+        "Collation"
       }
     }
   }

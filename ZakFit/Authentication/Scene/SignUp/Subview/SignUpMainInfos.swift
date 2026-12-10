@@ -51,7 +51,7 @@ struct SignUpMainInfos: View {
   
   private var firstNameSection: some View {
     Section {
-      TextField("Prénom_PLC",
+      TextField("Prénom",
                 text: $vm.firstName)
       .focused($focusedField, equals: .firstName)
       .autocorrectionDisabled(true)
@@ -65,7 +65,7 @@ struct SignUpMainInfos: View {
   
   private var lastNameSection: some View {
     Section {
-      TextField("Nom_PLC",
+      TextField("Nom",
                 text: $vm.lastName)
       .focused($focusedField, equals: .lastName)
       .autocorrectionDisabled(true)
@@ -79,7 +79,7 @@ struct SignUpMainInfos: View {
   
   private var emailSection: some View {
     Section {
-      TextField("Courriel_PLC",
+      TextField("Courriel",
                 text: $vm.email)
       .focused($focusedField, equals: .email)
       .autocorrectionDisabled(true)
@@ -94,7 +94,7 @@ struct SignUpMainInfos: View {
   
   private var passwordSection: some View {
     Section {
-      SecureField("Mot de passe_PLC",
+      SecureField("Mot de passe",
                   text: $vm.password)
       .focused($focusedField, equals: .password)
       .autocorrectionDisabled(true)
@@ -102,7 +102,7 @@ struct SignUpMainInfos: View {
       .textContentType(.password)
       .submitLabel(.next)
       
-      SecureField("Confirmer le mot de passe_PLC",
+      SecureField("Confirmer le mot de passe",
                   text: $vm.confirmPassword)
       .focused($focusedField, equals: .confirmPassword)
       .autocorrectionDisabled(true)
@@ -117,24 +117,24 @@ struct SignUpMainInfos: View {
   private var passwordRulesView: some View {
     VStack(alignment: .leading,
            spacing: Styles.rulesSpacing) {
-      FormPasswordValidationRuleView(label: "Une lettre majuscule_PLC",
+      FormPasswordValidationRuleView(label: "Une lettre majuscule",
                                  isValid: vm.hasUppercaseLetter)
       
-      FormPasswordValidationRuleView(label: "Une lettre minuscule_PLC",
+      FormPasswordValidationRuleView(label: "Une lettre minuscule",
                                  isValid: vm.hasLowercaseLetter)
       
-      FormPasswordValidationRuleView(label: "Un chiffre_PLC",
+      FormPasswordValidationRuleView(label: "Un chiffre",
                                  isValid: vm.hasAtLeastOneNumber)
       
-      FormPasswordValidationRuleView(label: "Au moins \(Constraints.User.Password.length.lowerBound) caractères_PLC",
+      FormPasswordValidationRuleView(label: "Au moins \(Constraints.User.Password.length.lowerBound) caractères",
                                  isValid: vm.hasAtLeastXcharacters)
       
       if vm.password.count >= Constraints.User.Password.length.lowerBound {
-        FormPasswordValidationRuleView(label: "Au maximum \(Constraints.User.Password.length.upperBound) caractères_PLC",
+        FormPasswordValidationRuleView(label: "Au maximum \(Constraints.User.Password.length.upperBound) caractères",
                                    isValid: vm.hasAtMostXcharacters)
       }
       
-      FormPasswordValidationRuleView(label: "Les mots de passe sont identiques_PLC",
+      FormPasswordValidationRuleView(label: "Les mots de passe sont identiques",
                                  isValid: vm.hasPasswordMatch)
     }
   }

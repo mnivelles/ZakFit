@@ -79,13 +79,13 @@ struct PhysicalActivityGoalCell: View {
   private func getTrainingFrequencyTitle() -> String {
     switch goal.period {
     case .daily:
-      "\(goal.targetValue) entraînement(s) par jour_PLC"
+      "\(goal.targetValue) entraînement(s) par jour"
     case .weekly:
-      "\(goal.targetValue) entraînement(s) par semaine_PLC"
+      "\(goal.targetValue) entraînement(s) par semaine"
     case .monthly:
-      "\(goal.targetValue) entraînement(s) par mois_PLC"
+      "\(goal.targetValue) entraînement(s) par mois"
     default:
-      "N/A_PLC"
+      "N/A"
     }
   }
   
@@ -97,13 +97,13 @@ struct PhysicalActivityGoalCell: View {
     
     switch goal.period {
     case .session:
-      return "\(kcal) par séance_PLC"
+      return "\(kcal) par séance"
     case .daily:
-      return "\(kcal) par jour_PLC"
+      return "\(kcal) par jour"
     case .weekly:
-      return "\(kcal) par semaine_PLC"
+      return "\(kcal) par semaine"
     case .monthly:
-      return "\(kcal) par mois_PLC"
+      return "\(kcal) par mois"
     }
   }
   
@@ -113,19 +113,19 @@ struct PhysicalActivityGoalCell: View {
     
     switch goal.period {
     case .daily:
-      return "\(durationString) par jour_PLC"
+      return "\(durationString) par jour"
     case .weekly:
-      return "\(durationString) par semaine_PLC"
+      return "\(durationString) par semaine"
     case .monthly:
-      return "\(durationString) par mois_PLC"
+      return "\(durationString) par mois"
     default:
-      return "N/A_PLC"
+      return "N/A"
     }
   }
   
   private var subtitleString: String {
     if goal.physicalActivities.isEmpty || goal.physicalActivities.count == PhysicalActivity.allCases.count {
-      return "Toutes les activités physiques_PLC"
+      return "Toutes les activités physiques"
     } else {
       return goal.physicalActivities
         .map(\.name)
@@ -153,13 +153,13 @@ struct PhysicalActivityGoalCell: View {
     
     switch goal.period {
     case .daily:
-      return "\(current) / \(total) aujourd'hui_PLC"
+      return "\(current) / \(total) aujourd'hui"
     case .weekly:
-      return "\(current) / \(total) cette semaine_PLC"
+      return "\(current) / \(total) cette semaine"
     case .monthly:
-      return "\(current) / \(total) ce mois-ci_PLC"
+      return "\(current) / \(total) ce mois-ci"
     default:
-      return "N/A_PLC"
+      return "N/A"
     }
   }
   
@@ -169,13 +169,13 @@ struct PhysicalActivityGoalCell: View {
     
     switch goal.period {
     case .session:
-      return "Dernière séance : \(current) / \(total) kcal_PLC"
+      return "Dernière séance : \(current) / \(total) kcal"
     case .daily:
-      return "\(current) / \(total) kcal aujourd'hui_PLC"
+      return "\(current) / \(total) kcal aujourd'hui"
     case .weekly:
-      return "\(current) / \(total) kcal cette semaine_PLC"
+      return "\(current) / \(total) kcal cette semaine"
     case .monthly:
-      return "\(current) / \(total) kcal ce mois-ci_PLC"
+      return "\(current) / \(total) kcal ce mois-ci"
     }
   }
   
@@ -185,13 +185,13 @@ struct PhysicalActivityGoalCell: View {
     
     switch goal.period {
     case .daily:
-      return "\(current) / \(total) minutes aujourd'hui_PLC"
+      return "\(current) / \(total) minutes aujourd'hui"
     case .weekly:
-      return "\(current) / \(total) minutes cette semaine_PLC"
+      return "\(current) / \(total) minutes cette semaine"
     case .monthly:
-      return "\(current) / \(total) minutes ce mois-ci_PLC"
+      return "\(current) / \(total) minutes ce mois-ci"
     default:
-      return "N/A_PLC"
+      return "N/A"
     }
   }
 }

@@ -18,11 +18,11 @@ enum HealthGoal: String, Codable, Identifiable, CaseIterable {
   var name: String {
     switch self {
     case .massLoss:
-      "Perte de masse_PLC"
+      "Perte de masse"
     case .muscleGain:
-      "Prise de masse musculaire_PLC"
+      "Prise de masse musculaire"
     case .massMaintenance:
-      "Maintien de masse_PLC"
+      "Maintien de masse"
     }
   }
 }

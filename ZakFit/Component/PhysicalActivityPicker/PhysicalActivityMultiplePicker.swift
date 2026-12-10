@@ -26,7 +26,7 @@ struct PhysicalActivityMultiplePicker: View {
           .headerProminence(.increased)
         }
       }
-      .navigationTitle("Choisir un type d'activité_PLC")
+      .navigationTitle("Choisir un type d'activité")
       .toolbarTitleDisplayMode(.inline)
     }
   }

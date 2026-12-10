@@ -47,12 +47,12 @@ struct CiqualFoodItemCell: View {
               .font(Styles.caloriesFont)
               .foregroundStyle(Styles.caloriesColor)
             
-            Text("kcal_PLC")
+            Text("kcal")
               .font(Styles.caloriesUnitFont)
               .foregroundStyle(Styles.caloriesUnitColor)
           }
           
-          Text("\(massInGrams) g_PLC")
+          Text("\(massInGrams) g")
             .font(Styles.trailingSubtitleFont)
             .foregroundStyle(Styles.trailingSubtitleColor)
         }
@@ -62,19 +62,19 @@ struct CiqualFoodItemCell: View {
       
       HStack(alignment: .top,
              spacing: Styles.horizontalSpacing) {
-        GramsLegendItem(label: "Glucides_PLC",
+        GramsLegendItem(label: "Glucides",
                         grams: carbohydrates,
                         color: carbohydratesColor)
         .frame(maxWidth: .infinity,
                alignment: .leading)
         
-        GramsLegendItem(label: "Lipides_PLC",
+        GramsLegendItem(label: "Lipides",
                         grams: fat,
                         color: fatColor)
         .frame(maxWidth: .infinity,
                alignment: .leading)
         
-        GramsLegendItem(label: "Protéines_PLC",
+        GramsLegendItem(label: "Protéines",
                         grams: proteins,
                         color: proteinsColor)
         .frame(maxWidth: .infinity,

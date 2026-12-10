@@ -18,11 +18,11 @@ enum PersonGender: String, Codable, Identifiable, CaseIterable {
   var name: String {
     switch self {
     case .male:
-      "Homme_PLC"
+      "Homme"
     case .female:
-      "Femme_PLC"
+      "Femme"
     case .other:
-      "Autre_PLC"
+      "Autre"
     }
   }
 }

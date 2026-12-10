@@ -75,12 +75,12 @@ final class LogInViewModel {
     var messages: [String] = []
     
     if email.isEmpty {
-      messages.append("Le courriel est requis_PLC")
+      messages.append("Le courriel est requis")
       return messages
     }
     
     if !isEmailValid {
-      messages.append("Le courriel n'est pas valide_PLC")
+      messages.append("Le courriel n'est pas valide")
     }
     
     return messages
@@ -90,7 +90,7 @@ final class LogInViewModel {
     var messages: [String] = []
     
     if !isPasswordValid {
-      messages.append("Le mot de passe est requis_PLC")
+      messages.append("Le mot de passe est requis")
     }
     
     return messages

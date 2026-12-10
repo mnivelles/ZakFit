@@ -59,7 +59,7 @@ fileprivate struct FoodItemSearchSceneInternal: View {
             SearchAddCustomItemCell(text: vm.searchText,
                                     action: vm.addCustomFood)
           } footer: {
-            Text("Le nom peut faire \(Constraints.Meal.Food.Name.length.upperBound) caractères au maximum_PLC")
+            Text("Le nom peut faire \(Constraints.Meal.Food.Name.length.upperBound) caractères au maximum")
           }
         }
       }
@@ -90,7 +90,7 @@ fileprivate struct FoodItemSearchSceneInternal: View {
       .searchable(text: $vm.searchText,
                   isPresented: $vm.isSearchPresented,
                   placement: .navigationBarDrawer,
-                  prompt: Text("Rechercher un aliment_PLC"))
+                  prompt: Text("Rechercher un aliment"))
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
           Button(role: .cancel, action: vm.closeSearch)
@@ -115,9 +115,9 @@ fileprivate struct SearchCategoryPicker: View {
   
   var body: some View {
     Menu {
-      Picker("Catégorie_PLC",
+      Picker("Catégorie",
              selection: $selection) {
-        Text("Toutes les catégories_PLC")
+        Text("Toutes les catégories")
           .tag(Optional<String>.none)
         
         ForEach(items, id: \.self) { item in
@@ -130,7 +130,7 @@ fileprivate struct SearchCategoryPicker: View {
         if let selection {
           Text(selection)
         } else {
-          Text("Toutes les catégories_PLC")
+          Text("Toutes les catégories")
         }
         
         AppImage.Icon.pickerIndicator.image
