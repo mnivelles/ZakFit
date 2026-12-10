@@ -128,7 +128,7 @@ final class GoalListViewModel {
   }
   
   func getCurrentKilocalories() -> UInt16 {
-    guard let user else {
+    guard user != nil else {
       return 0
     }
     

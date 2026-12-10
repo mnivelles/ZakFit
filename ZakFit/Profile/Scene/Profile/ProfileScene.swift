@@ -211,6 +211,11 @@ fileprivate struct UserProfileView: View {
           ])
         }
         
+        ProfileLabelValueSection(items: [
+          .init(label: "Objectif de santé_PLC",
+                value: user.healthGoal.name)
+        ])
+        
         ProfileSection(title: "Préférences alimentaires_PLC") {
           ProfileChipSection(items: dietaryPreferencesList)
         }

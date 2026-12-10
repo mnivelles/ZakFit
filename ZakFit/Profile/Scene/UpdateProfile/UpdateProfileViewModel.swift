@@ -17,6 +17,7 @@ final class UpdateProfileViewModel {
   var birthYear: UInt16
   var massInKilograms: UInt8
   var heightInCentimeters: UInt8
+  var healthGoal: HealthGoal
   var dietaryPreferences: Set<DietaryPreference>
   var allergens: Set<Allergen>
   
@@ -40,6 +41,7 @@ final class UpdateProfileViewModel {
     self.birthYear = 2001
     self.massInKilograms = 70
     self.heightInCentimeters = 175
+    self.healthGoal = .massLoss
     self.dietaryPreferences = []
     self.allergens = []
     
@@ -80,6 +82,7 @@ final class UpdateProfileViewModel {
       birthYear: birthYear,
       massInKilograms: massInKilograms,
       heightInCentimeters: heightInCentimeters,
+      healthGoal: healthGoal,
       dietaryPreferences: dietaryPreferences,
       allergens: allergens
     )
@@ -155,6 +158,7 @@ final class UpdateProfileViewModel {
     birthYear = user.birthYear
     massInKilograms = user.massInKilograms
     heightInCentimeters = user.heightInCentimeters
+    healthGoal = user.healthGoal
     dietaryPreferences = user.dietaryPreferences
     allergens = user.allergens
   }

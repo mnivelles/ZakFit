@@ -18,6 +18,8 @@ struct SignUpAdditionalInfos: View {
       birthYearSection
       
       massHeightSection
+      
+      healthGoalSection
     }
   }
   
@@ -61,6 +63,18 @@ struct SignUpAdditionalInfos: View {
         ForEach(Constraints.User.HeightInCentimeters.range, id: \.self) { current in
           let measurement = Measurement(value: Double(current), unit: UnitLength.centimeters)
           Text(measurement.formatted(.measurement(width: .narrow, usage: .personHeight)))
+            .tag(current)
+        }
+      }
+    }
+  }
+  
+  private var healthGoalSection: some View {
+    Section {
+      Picker("Objectif de santé_PLC",
+             selection: $vm.healthGoal) {
+        ForEach(HealthGoal.allCases) { current in
+          Text(current.name)
             .tag(current)
         }
       }

@@ -18,6 +18,7 @@ extension UserAPI {
     let birthYear: UInt16
     let massInKilograms: UInt8
     let heightInCentimeters: UInt8
+    let healthGoal: HealthGoal
     let dietaryPreferences: Set<DietaryPreference>
     let allergens: Set<Allergen>
   }
@@ -39,6 +40,7 @@ extension UserAPI {
     let birthYear: UInt16
     let massInKilograms: UInt8
     let heightInCentimeters: UInt8
+    let healthGoal: HealthGoal
     let dietaryPreferences: Set<DietaryPreference>
     let allergens: Set<Allergen>
   }
@@ -55,6 +57,7 @@ extension UserAPI.UserResponse {
       birthYear: birthYear,
       massInKilograms: massInKilograms,
       heightInCentimeters: heightInCentimeters,
+      healthGoal: healthGoal,
       dietaryPreferences: dietaryPreferences,
       allergens: allergens
     )

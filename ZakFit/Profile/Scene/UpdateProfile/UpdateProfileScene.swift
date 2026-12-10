@@ -64,6 +64,8 @@ struct UpdateProfileSceneInternal: View {
           
           massHeightSection
           
+          healthGoalSection
+          
           dietaryPreferencesSection
           
           allergensSection
@@ -191,6 +193,18 @@ struct UpdateProfileSceneInternal: View {
     }
   }
   
+  private var healthGoalSection: some View {
+    Section {
+      Picker("Objectif de santé_PLC",
+             selection: $vm.healthGoal) {
+        ForEach(HealthGoal.allCases) { current in
+          Text(current.name)
+            .tag(current)
+        }
+      }
+    }
+  }
+  
   private var dietaryPreferencesSection: some View {
     Section {
       ForEach(DietaryPreference.allCases) { current in
@@ -258,6 +272,7 @@ fileprivate enum Styles {
       birthYear: 2005,
       massInKilograms: 65,
       heightInCentimeters: 180,
+      healthGoal: .muscleGain,
       dietaryPreferences: [.highFiber, .highIron],
       allergens: [.sulphurDioxideAndSulphites]
     ),

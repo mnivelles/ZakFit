@@ -28,6 +28,7 @@ final class SignUpViewModel {
   var birthYear: UInt16
   var massInKilograms: UInt8
   var heightInCentimeters: UInt8
+  var healthGoal: HealthGoal
   
   // Food
   var dietaryPreferences: Set<DietaryPreference>
@@ -114,6 +115,7 @@ final class SignUpViewModel {
     self.birthYear = 2001
     self.massInKilograms = 70
     self.heightInCentimeters = 175
+    self.healthGoal = .massLoss
     
     // Food
     self.dietaryPreferences = []
@@ -361,6 +363,7 @@ final class SignUpViewModel {
       birthYear: birthYear,
       massInKilograms: massInKilograms,
       heightInCentimeters: heightInCentimeters,
+      healthGoal: healthGoal,
       dietaryPreferences: dietaryPreferences,
       allergens: allergens
     )
