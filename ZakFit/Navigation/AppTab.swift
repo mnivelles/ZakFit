@@ -9,6 +9,7 @@
 import SwiftUI
 
 enum AppTab: String, Identifiable, CaseIterable {
+  case summary
   case workout
   case meal
   case goal
@@ -20,6 +21,8 @@ enum AppTab: String, Identifiable, CaseIterable {
   
   var name: String {
     switch self {
+    case .summary:
+      "Résumé"
     case .workout:
       "Activités"
     case .meal:
@@ -33,6 +36,8 @@ enum AppTab: String, Identifiable, CaseIterable {
 
   var iconName: String {
     switch self {
+    case .summary:
+      AppImage.Icon.tabSummary.systemName
     case .workout:
       AppImage.Icon.tabWorkout.systemName
     case .meal:
@@ -47,6 +52,8 @@ enum AppTab: String, Identifiable, CaseIterable {
   @ContentBuilder
   var rootView: some View {
     switch self {
+    case .summary:
+      SummaryScene()
     case .workout:
       WorkoutListScene()
     case .meal:

@@ -15,6 +15,7 @@ enum AppImage {
     case add
     case close
     case back
+    case next
     case pickerIndicator
     case formBack
     case passwordRuleIsValid
@@ -33,6 +34,7 @@ enum AppImage {
     case editPassword
     case editUserProfile
     case addSearchFoodItem
+    case tabSummary
     case tabWorkout
     case tabMeal
     case tabGoal
@@ -40,6 +42,11 @@ enum AppImage {
     case goalTrainingFrequency
     case goalBurnedCalories
     case goalSessionDuration
+    case summaryCalorie
+    case summaryWorkout
+    case summaryMeal
+    case summaryWeek
+    case summaryMonth
     
     var systemName: String {
       switch self {
@@ -51,6 +58,8 @@ enum AppImage {
         "xmark"
       case .back:
         "chevron.left"
+      case .next:
+        "chevron.right"
       case .pickerIndicator:
         "chevron.up.chevron.down"
       case .formBack:
@@ -87,6 +96,8 @@ enum AppImage {
         "person.crop.circle"
       case .addSearchFoodItem:
         "plus.circle.fill"
+      case .tabSummary:
+        "chart.line.text.clipboard"
       case .tabWorkout:
         "figure.run"
       case .tabMeal:
@@ -101,6 +112,17 @@ enum AppImage {
         "flame"
       case .goalSessionDuration:
         "stopwatch"
+      case .summaryCalorie:
+        "flame.fill"
+      case .summaryWorkout:
+        "figure.run"
+      case .summaryMeal:
+        "fork.knife"
+      case .summaryWeek:
+        "calendar"
+      case .summaryMonth:
+        "calendar"
+
       }
     }
     
