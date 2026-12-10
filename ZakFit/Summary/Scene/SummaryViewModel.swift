@@ -15,9 +15,11 @@ final class SummaryViewModel {
   
   var weeks: [StatsAPI.WeeklyStatsResponse]
   var selectedWeekIndex: Int
+  var maxWeekDailyCalories: UInt
   
   var months: [StatsAPI.MonthlyStatsResponse]
   var selectedMonthIndex: Int
+  var maxMonthDailyCalories: UInt
   
   var warningMessage: String?
   private let statsClient: StatsAPI.Client
@@ -47,9 +49,11 @@ final class SummaryViewModel {
     
     self.weeks = []
     self.selectedWeekIndex = 0
+    self.maxWeekDailyCalories = 0
     
     self.months = []
     self.selectedMonthIndex = 0
+    self.maxMonthDailyCalories = 0
     
     self.warningMessage = nil
     self.statsClient = .init()
@@ -140,9 +144,11 @@ final class SummaryViewModel {
       let (weeksResult, monthsResult) = try await (fetchedWeeks, fetchedMonths)
       self.weeks = weeksResult
       self.selectedWeekIndex = max(0, weeksResult.count - 1)
+      self.maxWeekDailyCalories = weeks.flatMap(\.dailyCaloriesBurned).max() ?? 0
       
       self.months = monthsResult
       self.selectedMonthIndex = max(0, monthsResult.count - 1)
+      self.maxMonthDailyCalories = months.flatMap(\.dailyCaloriesBurned).max() ?? 0
     } catch {
       warningMessage = error.localizedDescription
     }

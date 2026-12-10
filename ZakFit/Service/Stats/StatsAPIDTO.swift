@@ -16,6 +16,7 @@ extension StatsAPI {
     let workoutsCount: UInt
     let mealsCount: UInt
     let caloriesConsumed: UInt
+    let dailyCaloriesBurned: [UInt]
   }
   
   struct MonthlyStatsResponse: Decodable {
@@ -24,5 +25,6 @@ extension StatsAPI {
     let workoutsCount: UInt
     let mealsCount: UInt
     let caloriesConsumed: UInt
+    let dailyCaloriesBurned: [UInt]
   }
 }

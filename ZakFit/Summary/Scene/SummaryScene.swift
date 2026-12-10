@@ -82,7 +82,10 @@ fileprivate struct SummarySceneInternal: View {
         GridRow {
           SummaryHeroCalorieTile(icon: AppImage.Icon.summaryCalorie.image,
                                  value: week.caloriesBurned,
-                                 label: "Calories brûlées")
+                                 label: "Calories brûlées",
+                                 dailyCalories: week.dailyCaloriesBurned,
+                                 maxDailyCalories: vm.maxWeekDailyCalories,
+                                 labels: DailyCaloriesBarChart.weekdayLabels())
           .gridCellColumns(2)
         }
         
@@ -125,7 +128,10 @@ fileprivate struct SummarySceneInternal: View {
         GridRow {
           SummaryHeroCalorieTile(icon: AppImage.Icon.summaryCalorie.image,
                                  value: month.caloriesBurned,
-                                 label: "Calories brûlées")
+                                 label: "Calories brûlées",
+                                 dailyCalories: month.dailyCaloriesBurned,
+                                 maxDailyCalories: vm.maxMonthDailyCalories,
+                                 labels: DailyCaloriesBarChart.monthMilestoneLabels)
           .gridCellColumns(2)
         }
         
