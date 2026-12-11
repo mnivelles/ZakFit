@@ -59,7 +59,7 @@ struct DailyCaloriesBarChart: View {
                 
                 Text(label)
                   .font(labelFont)
-                  .foregroundStyle(value > 0 ? activeColor : zeroColor)
+                  .foregroundStyle(activeColor)
                   .fixedSize(horizontal: true, vertical: false)
                   .position(x: barCenterX, y: labelLineHeight / 2)
               }

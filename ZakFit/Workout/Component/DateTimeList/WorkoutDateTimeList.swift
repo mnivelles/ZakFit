@@ -11,29 +11,50 @@ import SwiftUI
 struct WorkoutDateTimeList: View {
   let workouts: [Workout]
   
+  @State private var hasScrolledToLatest = false
+  
   var body: some View {
-    ScrollView {
-      LazyVStack(alignment: .leading,
-                 spacing: Styles.sectionsVerticalSpacing) {
-        ForEach(groupedWorkouts, id: \.key) { group in
-          VStack(alignment: .leading,
-                 spacing: Styles.sectionVerticalSpacing) {
-            SectionHeader(date: group.key)
-            
-            WorkoutCellGroupForDateTime(workouts: group.values)
-              .padding(.trailing, Styles.horizontalPadding)
-              .padding(.leading, Styles.horizontalPadding * 2)
+    ScrollViewReader { proxy in
+      ScrollView {
+        LazyVStack(alignment: .leading,
+                   spacing: Styles.sectionsVerticalSpacing) {
+          ForEach(groupedWorkouts, id: \.key) { group in
+            VStack(alignment: .leading,
+                   spacing: Styles.sectionVerticalSpacing) {
+              SectionHeader(date: group.key)
+              
+              WorkoutCellGroupForDateTime(workouts: group.values)
+                .padding(.trailing, Styles.horizontalPadding)
+                .padding(.leading, Styles.horizontalPadding * 2)
+            }
+                   .id(group.key)
           }
         }
+                   .padding(.bottom)
+                   .background(alignment: .leading) {
+                     Rectangle()
+                       .fill(Styles.lineColor)
+                       .frame(width: Styles.lineWidth)
+                       .frame(maxHeight: .infinity)
+                       .padding(.leading, Styles.horizontalPadding - Styles.lineWidth / 2)
+                   }
       }
-                 .padding(.bottom)
-                 .background(alignment: .leading) {
-                   Rectangle()
-                     .fill(Styles.lineColor)
-                     .frame(width: Styles.lineWidth)
-                     .frame(maxHeight: .infinity)
-                     .padding(.leading, Styles.horizontalPadding - Styles.lineWidth / 2)
-                 }
+      .onChange(of: workouts.isEmpty, initial: true) { _, isEmpty in
+        if isEmpty {
+          hasScrolledToLatest = false
+        } else if !hasScrolledToLatest {
+          hasScrolledToLatest = true
+          scrollToLatest(proxy)
+        }
+      }
+    }
+  }
+  
+  private func scrollToLatest(_ proxy: ScrollViewProxy) {
+    guard let latestDay = groupedWorkouts.map(\.key).max() else { return }
+    
+    DispatchQueue.main.async {
+      proxy.scrollTo(latestDay, anchor: .bottom)
     }
   }
   

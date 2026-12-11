@@ -252,11 +252,15 @@ fileprivate struct UserProfileView: View {
   }
   
   private var dietaryPreferencesList: [String] {
-    user.dietaryPreferences.map(\.name)
+    user.dietaryPreferences
+      .map(\.name)
+      .sorted(by: { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending })
   }
   
   private var allergensList: [String] {
-    user.allergens.map(\.name)
+    user.allergens
+      .map(\.name)
+      .sorted(by: { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending })
   }
 }
 

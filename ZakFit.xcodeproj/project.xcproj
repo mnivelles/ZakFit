@@ -24,7 +24,6 @@
   ],
   "files": [
     { "path": "BUG.md", "target-membership": [ "ZakFit/resources" ] },
-    { "path": "TODO.md", "target-membership": [ "ZakFit/resources" ] },
     { "path": "README.md", "target-membership": [ "ZakFit/resources" ] },
     { "kind": "folder", "path": "ZakFit", "target-membership": [ "ZakFit" ] },
     {

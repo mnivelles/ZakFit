@@ -110,7 +110,7 @@ fileprivate struct SummarySceneInternal: View {
   }
   
   private var emptyWeeksView: some View {
-    ContentUnavailableView("Aucune stats hebdomadaire",
+    ContentUnavailableView("Aucune stats hebdomadaires",
                            systemImage: AppImage.Icon.summaryWeek.systemName)
   }
   
@@ -156,7 +156,7 @@ fileprivate struct SummarySceneInternal: View {
   }
   
   private var emptyMonthsView: some View {
-    ContentUnavailableView("Aucune stats mensuel",
+    ContentUnavailableView("Aucune stats mensuelles",
                            systemImage: AppImage.Icon.summaryMonth.systemName)
   }
   
