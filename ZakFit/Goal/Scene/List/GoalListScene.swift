@@ -43,10 +43,7 @@ fileprivate struct GoalListSceneInternal: View {
       }
     }
     .task {
-      await vm.fetchUser()
-      await vm.fetchDailyCalorieGoal()
-      await vm.fetchPhysicalActivityGoals()
-      await vm.fetchDailyMacronutrientGoals()
+      await vm.fetchAllGoals()
     }
     .fullScreenCover(isPresented: $vm.isCreatePhysicalActivityGoalPresented, onDismiss: {
       Task {

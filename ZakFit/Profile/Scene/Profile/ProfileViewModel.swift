@@ -61,7 +61,7 @@ final class ProfileViewModel {
     user != nil
   }
   
-  func fetchUser(withMessage: Bool = true) async {
+  func fetchUser() async {
     errorMessage = nil
     infoMessage = nil
     user = nil
@@ -78,10 +78,6 @@ final class ProfileViewModel {
     do {
       let response = try await userClient.fetchOne(token: token)
       user = response.toModel()
-      
-      if withMessage {
-        infoMessage = "Ton profil a été chargé"
-      }
     } catch {
       user = nil
       errorMessage = error.localizedDescription
@@ -94,7 +90,7 @@ final class ProfileViewModel {
     successMessage = "Content de te revoir, \(response.user.firstName) !"
     
     Task {
-      await fetchUser(withMessage: false)
+      await fetchUser()
     }
   }
   

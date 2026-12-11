@@ -65,6 +65,16 @@ final class GoalListViewModel {
     isCreatePhysicalActivityGoalPresented = true
   }
   
+  func fetchAllGoals() async {
+    await fetchUser()
+    
+    async let calorieGoal: Void = fetchDailyCalorieGoal()
+    async let macronutrientGoals: Void = fetchDailyMacronutrientGoals()
+    async let physicalActivityGoals: Void = fetchPhysicalActivityGoals()
+    
+    _ = await (calorieGoal, macronutrientGoals, physicalActivityGoals)
+  }
+  
   func fetchDailyCalorieGoal() async {
     dailyCalorieGoal = nil
     

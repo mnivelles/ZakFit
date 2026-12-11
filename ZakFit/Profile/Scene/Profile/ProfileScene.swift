@@ -55,7 +55,7 @@ fileprivate struct ProfileSceneInternal: View {
           Task {
             vm.selectedEditForm = nil
             
-            await vm.fetchUser(withMessage: false)
+            await vm.fetchUser()
           }
         }
       case .updatePassword:
@@ -69,7 +69,7 @@ fileprivate struct ProfileSceneInternal: View {
           Task {
             vm.selectedEditForm = nil
             
-            await vm.fetchUser(withMessage: false)
+            await vm.fetchUser()
           }
         }
       }

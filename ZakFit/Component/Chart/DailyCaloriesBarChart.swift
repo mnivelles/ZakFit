@@ -112,7 +112,9 @@ extension DailyCaloriesBarChart {
   
   static let monthMilestoneLabels: [Int: String] = [
     0: "1",
-    14: "15",
+    6: "7",
+    13: "14",
+    20: "21",
     27: "28"
   ]
 }
