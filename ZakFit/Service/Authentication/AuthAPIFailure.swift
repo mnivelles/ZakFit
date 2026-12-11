@@ -30,8 +30,8 @@ extension AuthAPI {
     
     private func localizedMessage(code: Int, reason: String) -> String {
       if code == 400 {
-        if reason == "Incorrect email or password" {
-          return "Le courriel ou le mot de passe est incorrect"
+        if reason == "Unable to create account" {
+          return "Impossible de créer un compte"
         } else {
           return "Les informations saisies sont invalides. Vérifie les différents champs."
         }
