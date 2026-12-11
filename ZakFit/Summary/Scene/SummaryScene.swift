@@ -92,7 +92,7 @@ fileprivate struct SummarySceneInternal: View {
         GridRow {
           SummaryMediumNumberTile(icon: AppImage.Icon.summaryWorkout.image,
                                   value: week.workoutsCount,
-                                  label: "Entraînements")
+                                  label: "Activités")
           
           SummaryMediumNumberTile(icon: AppImage.Icon.summaryMeal.image,
                                   value: week.mealsCount,
@@ -138,7 +138,7 @@ fileprivate struct SummarySceneInternal: View {
         GridRow {
           SummaryMediumNumberTile(icon: AppImage.Icon.summaryWorkout.image,
                                   value: month.workoutsCount,
-                                  label: "Entraînements")
+                                  label: "Activités")
           
           SummaryMediumNumberTile(icon: AppImage.Icon.summaryMeal.image,
                                   value: month.mealsCount,
